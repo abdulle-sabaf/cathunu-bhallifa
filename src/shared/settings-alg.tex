@@ -35,6 +35,11 @@
     \mathrm{Comm\,\left(#1\right)}
 }
 
+% 余势：[G:H]
+\newcommand\cod[2]{
+    \left[\,#1 \,:\, #2\,\right]
+}
+
 % 商结构：两个代数结构的商结构
 
 % ================= 可调参数（在导言区修改） =================
@@ -94,6 +99,16 @@
     \mathord{
         \tikz[baseline=0pt, trim left=-0.2em, trim right=0.8em] \draw (0,.35em) -- (.45em,0.6em) -- (.45em,0.1em)  -- cycle (0,.35em) -- (0.45em,.35em) (0,.0em) -- (0.5em,.0em);
     }}
+
+\newcommand{\cen}[2]{  % 交心集 
+    \text{心}_{#1}\left(#2\right)
+}
+\newcommand{\nom}[2]{  % 交往集
+    \text{合}_{#1}\left(#2\right)
+}
+\newcommand{\fix}[2]{  % 定子集
+    \text{定}_{#1}\left(#2\right)
+}
 
 \newcommand{\sgn}{  % 置换的signature
     \mathord{

@@ -130,10 +130,10 @@
         % ------------------------------------------
 
         % Integer range of the two translation indices
-        \def\AminI{-4}
-        \def\AmaxI{2}
+        \def\AminI{-3}
+        \def\AmaxI{1}
 
-        \def\AminJ{-4}
+        \def\AminJ{-2}
         \def\AmaxJ{6}
 
         % ------------------------------------------
@@ -141,9 +141,9 @@
         % ------------------------------------------
 
         \def\BminI{-4}
-        \def\BmaxI{6}
+        \def\BmaxI{3}
 
-        \def\BminJ{-6}
+        \def\BminJ{-2}
         \def\BmaxJ{7}
 
         % ------------------------------------------
@@ -155,7 +155,7 @@
         \ShowHtrue
         % 纹样背景
         \begin{scope}[shift={(current page.center)}]
-            \begin{scope}[scale=\PatternScale,shift={(-10,-8)}]
+            \begin{scope}[scale=\PatternScale,shift={(-9.5,-8)}]
 
 
                 % ------------------------------------------
@@ -197,10 +197,10 @@
                     \foreach \j in {\BminJ,...,\BmaxJ} {
 
                         \pgfmathsetmacro{\ShiftX}
-                            {4+2.81633*\i+0.03944*\j}
+                            {4+2.81633*\i+2.85577*\j}
 
                         \pgfmathsetmacro{\ShiftY}
-                            {2.5-3.88577*\i+5.95558*\j}
+                            {2.5-3.88577*\i+2.06981*\j}
 
                         \begin{scope}[shift={(\ShiftX,\ShiftY)}]
                             \DrawPatternB
@@ -209,29 +209,26 @@
                     }
                 }
 
-                \ifShowH
+                \begin{scope}[shift={(4,2.5)}]
 
-                    \begin{scope}[shift={(4,2.5)}]
+                    \filldraw[
+                        white,
+                        draw=Dandelion,
+                        very thick
+                    ]
+                        (0.00000,0.00000) --
+                        (1.00000,0.00000) --
+                        (1.83993,0.54270) --
+                        (2.01585,1.52711) --
+                        (1.04611,1.77127)
+                        (0.00000,0.00000) --
+                        (-0.48279,0.87574) --
+                        (-0.41303,1.87330) --
+                        (0.36411,2.50262) --
+                        (1.04611,1.77127);
 
-                        \filldraw[
-                            white,
-                            draw=Dandelion,
-                            very thick
-                        ]
-                            (0.00000,0.00000) --
-                            (1.00000,0.00000) --
-                            (1.83993,0.54270) --
-                            (2.01585,1.52711) --
-                            (1.04611,1.77127)
-                            (0.00000,0.00000) --
-                            (-0.48279,0.87574) --
-                            (-0.41303,1.87330) --
-                            (0.36411,2.50262) --
-                            (1.04611,1.77127);
+                \end{scope}
 
-                    \end{scope}
-
-                \fi
             \end{scope}
         \end{scope}
 
@@ -268,7 +265,6 @@
 
     \end{tikzpicture}
 
-    % \clearpage
 }
 
 % \begin{document}

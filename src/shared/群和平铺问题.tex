@@ -1,0 +1,478 @@
+\documentclass[12pt,UTF8,fontset=none]{ctexbook}
+
+% 导入设定
+\input{../shared/settings_test2}
+\input{../shared/settings-alg}
+\input{../shared/tikz-assets}
+
+\geometry{a4paper,top=3.33cm, bottom=3.43cm, left=2.5cm, right=2.5cm, headheight=15pt, includehead}
+
+
+\begin{document}
+
+\chapter{欧几里得群}
+
+给定内积空间$\mathbb{V}=\mathbb{R}^n$，可以定义保距变换。
+\begin{df}[保距变换]
+    设$f$是$\mathbb{V}\longrightarrow\mathbb{V}$的维直变换。如果
+    $$\forall \,\mathbf{u},\mathbf{v}\in\mathbb{V}, \quad \|f(\mathbf{u}) - f(\mathbf{v})\| = \|\mathbf{u} - \mathbf{v}\|,$$
+    就说$f$是\textbf{保距变换}。
+\end{df}
+
+\begin{tm}
+    $\mathbb{V}$中所有保距变换关于变换的复合构成群，记为$\mathsf{B}(n)$。
+\end{tm}
+
+设$f(\mathbf{x})=A\mathbf{x}+\mathbf{b}$是保距变换，其中$A\in\mathfrak{gl}(\mathbf{V})$，$\mathbf{b}\in\mathbb{V}$。那么根据定义：
+$$\forall \,\mathbf{u},\mathbf{v}\in\mathbb{V}, \quad \|\mathbf{u} - \mathbf{v}\| = \|f(\mathbf{u}) - f(\mathbf{v})\| = \|A\mathbf{u} - A\mathbf{v}\| = \|A(\mathbf{u} - \mathbf{v})\|.$$
+即
+$$ A^{\tr}A = AA^{\tr} = \mathbb{I}_n. $$
+这样的矩阵称为\textbf{正交矩阵}。对应的变换$\mathbf{x}\mapsto A\mathbf{x}$称为\textbf{正交变换}。
+
+对于平面（$n=2$）的情形，把$A=\begin{bmatrix}
+    a & b \\ c & d
+\end{bmatrix}$代入以上方程可以得出：
+\begin{align*}
+    a^2 + c^2 = 1, \qquad b^2 + d^2 = 1, \qquad ab + cd = 0.\\
+    a^2 + b^2 = 1, \qquad c^2 + d^2 = 1, \qquad ac + bd = 0.
+\end{align*}
+因此
+\begin{align*}
+    b = \pm c,\qquad a = \pm d, 
+\end{align*}
+其中$b=-c,\,a=d$和$b=c,\,a=-d$分别满足所有条件。我们可以分别将其参数化为：
+\[
+\left\{\begin{array}{ll}
+    a = \;d &= \cos{\theta} \\
+    c = -b &= \sin{\theta}
+\end{array}\right.\qquad\mbox{以及}\;\quad\left\{\begin{array}{ll}
+    a = -d &= \cos{\theta} \\
+    b = \;c &= \sin{\theta}
+\end{array}\right.\qquad \theta\in\mathbb{R}.
+\]
+对应的矩阵分别为：
+\[
+A = \begin{bmatrix}
+    \cos{\theta} & -\sin{\theta} \\
+    \sin{\theta} & \cos{\theta}
+\end{bmatrix}\qquad \mbox{和} \quad A = \begin{bmatrix}
+    \cos{\theta} & \sin{\theta} \\
+    \sin{\theta} & -\cos{\theta}
+\end{bmatrix} 
+\]
+前者表示角度为$\theta$的逆时针旋转，记为$R_{\theta}$。后者表示以$\displaystyle\mathbf{w}_{\theta}=\left(\cos{\frac{\theta}{2}} ,\, \sin{\frac{\theta}{2}}\right)$为对称轴方向的镜面反射，记为$S_{\frac{\theta}{2}}$。
+
+另有$b=c,a=d$以及$b=-c,a=-d$的情况，代入其他方程可解得
+\[
+\left\{\begin{array}{ll}
+    a = d &= \pm 1 \\
+    b = c &= 0
+\end{array}\right.\qquad\mbox{以及}\;\quad\left\{\begin{array}{ll}
+    a = -d &= 0 \\
+    b = -c &= \pm 1
+\end{array}\right.\qquad \theta\in\mathbb{R}.
+\]
+这些情况都已经包括在上两种情况中。
+
+综上，我们知道平面情形下，$A$只能是旋转变换和反射变换。再加上关于$\mathbf{b}$的平移变换。即$f$总是旋转或反射和平移的复合变换。
+
+注意到
+\[
+\begin{bmatrix}
+    \cos{\theta} & \sin{\theta} \\
+    \sin{\theta} & -\cos{\theta}
+\end{bmatrix} \cdot \begin{bmatrix}
+    \cos{0} & \sin{0} \\
+    \sin{0} & -\cos{0}
+\end{bmatrix}  = 
+\begin{bmatrix}
+    \cos{\theta} & \sin{\theta} \\
+    \sin{\theta} & -\cos{\theta}
+\end{bmatrix} \cdot \begin{bmatrix}
+    1 & 0 \\
+    0 & -1
+\end{bmatrix} 
+ = \begin{bmatrix}
+    \cos{\theta} & -\sin{\theta} \\
+    \sin{\theta} & \cos{\theta}
+\end{bmatrix} = R_{\theta}.
+\]
+即$R_{\theta} = S_{\frac{\theta}{2}}\circ S\left(0\right)$。直观来说，就是先以$x$轴为对称轴方向反射，再以$\mathbf{w}_{\theta}$为对称轴方向反射，就得到逆时针旋转$\theta$的效果。
+
+容易证明，
+\begin{tm}[正交群]
+    $\mathsf{B}(n)$中所有$\mathbf{b}=0$的保距变换构成$\mathsf{B}(n)$的子群，记为$\mathsf{O}(n)$。
+\end{tm}
+$\mathsf{O}(n)$中的变换都是平直变换，写为$\mathbf{x}\mapsto A\mathbf{x}$，其中$A$是正交矩阵。因此$\mathsf{O}(n)$也称为\textbf{正交群}。
+
+$\mathsf{O}(n)$中的元素可分为$R_{\theta}$和$S_{\theta}$两类。
+
+\begin{tm}[平移群]
+    $\mathsf{B}(n)$中所有$A=\mathbb{I}_n$的保距变换构成$\mathsf{B}(n)$的子群，称为\textbf{平移群}，记为$\mathsf{T}(n)$。其中的变换称为\textbf{平移变换}。
+\end{tm}
+
+$\mathsf{T}(n)$中，沿向量$\mathbf{v}$的平移变换可以记为$\tau_{\mathbf{v}}$。
+
+我们显然可以定义群同构：
+\begin{align*}
+    (\mathbb{V},+) &\longrightarrow \; (\mathsf{T}(n),\circ) \\
+    \mathbf{v} &\longmapsto \; \tau_{\mathbf{v}}
+\end{align*}
+因此$\mathsf{T}(n)\cong \mathbb{V}$是交换群。具体来说：
+\begin{pp}
+    平移群$\mathsf{T}(n)$是交换群：$\forall \, \mathbf{u}, \mathbf{v}\in\mathbb{V}$，$\tau_{\mathbf{u}} \circ \tau_{\mathbf{v}}= \tau_{\mathbf{u}+\mathbf{v}} = \tau_{\mathbf{v}}\circ\tau_{\mathbf{u}}$。
+\end{pp}
+
+\begin{tm}
+    所有的旋转变换$R_{\theta}$构成群。它是$\mathsf{O}(2)$和$\mathsf{B}(2)$的子群，记为$\mathsf{R}(2)$。$\mathsf{R}(2)$是交换群：$\forall \, \alpha, \beta \in \mathbb{R}$，$R_{\alpha}\circ R_{\beta} = R_{\alpha+\beta} = R_{\beta}\circ R_{\alpha}$。
+\end{tm}
+
+\begin{tm}
+    所有的反射变换$S_{\theta}$的集合记为$\mathsf{S}(2)$。它不构成群：$\forall \, \alpha, \beta \in \mathbb{R}$，$\displaystyle S_{\frac{\alpha}{2}}\circ S_{\frac{\beta}{2}} = R_{\alpha-\beta}$。
+\end{tm}
+\begin{proof}
+    计算矩阵：
+    \begin{align*}
+        \begin{bmatrix}
+            \cos{\alpha} & \sin{\alpha} \\
+            \sin{\alpha} & -\cos{\alpha}
+        \end{bmatrix} \cdot \begin{bmatrix}
+            \cos{\beta} & \sin{\beta} \\
+            \sin{\beta} & -\cos{\beta}
+        \end{bmatrix}&= \begin{bmatrix}
+            \cos{\alpha}\cos{\beta}+\sin{\alpha}\sin{\beta} & -\sin{\alpha}\cos{\beta}+\cos{\alpha}\sin{\beta} \\
+            \sin{\alpha}\cos{\beta}-\cos{\alpha}\sin{\beta} & \cos{\alpha}\cos{\beta}+\sin{\alpha}\sin{\beta}
+        \end{bmatrix}  \\
+        &= \begin{bmatrix}
+            \cos{(\alpha-\beta)} & -\sin{(\alpha-\beta)} \\
+            \sin{(\alpha-\beta)} & \cos{(\alpha-\beta)}
+        \end{bmatrix} = R_{\alpha -\beta}.
+    \end{align*}
+\end{proof}
+
+$f(\mathbf{x})=A\mathbf{x}+\mathbf{b}$可以写为$f(\mathbf{x})=\sigma(\mathbf{x})+\mathbf{b}=(\tau(\mathbf{b})\circ \sigma((\mathbf{x}))$，其中$\sigma$是正交变换。所以我们可以把$\mathsf{B}(n)$写为：
+\[
+  \mathsf{B}(n) \; = \; \mathsf{T}(n)\mathsf{O}(n) = \{\tau \sigma \,|\,\tau\in\mathsf{T}(n),\,\sigma\in\mathsf{O}(n)\}. 
+\]
+
+显然，$\mathsf{O}(n)$和$\mathsf{T}(n)$的交集只有恒等变换$e$。
+
+\begin{tm}
+    设$\sigma$是正交变换，$\tau_{\mathbf{v}}$是沿$\mathbf{v}$的平移变换，则$\sigma\tau_{\mathbf{v}}\sigma^{-1}$是沿$\sigma(\mathbf{v})$的平移变换：
+    \[ \sigma\tau_{\mathbf{v}}\sigma^{-1} = \tau_{\sigma(\mathbf{v})}.\]
+\end{tm}
+\begin{proof}
+    只需把其意义写出来。$\forall \mathbf{x}\in\mathbb{V}$，
+    \begin{align*}
+        \left(\sigma\tau_{\mathbf{v}}\sigma^{-1}\right)(\mathbf{x}) &= \sigma(\sigma^{-1}(\mathbf{x}) + \mathbf{v}) \\
+        &= \sigma(\sigma^{-1}(\mathbf{x})) + \sigma(\mathbf{v}) \\
+        &= \mathbf{x} + \sigma(\mathbf{v}) = \tau_{\sigma(\mathbf{v})}(\mathbf{x}).
+    \end{align*}
+\end{proof}
+
+$\forall f\in\mathsf{B}(n)$，$f$写为$\mathbf{x}\mapsto A\mathbf{x}+\mathbf{b}=\tau_{\mathbf{b}}\circ\sigma(\mathbf{x})$，其中$\sigma\in\mathsf{O}(n)$是$A$对应的正交变换。考虑把$f$映射到$\sigma$：
+\begin{align*}
+    \phi:\;\mathsf{B}(n) &\longrightarrow \mathsf{O}(n) \\
+    f\; &\longmapsto \; \sigma
+\end{align*}
+那么，$\forall \mathbf{x}$，
+\begin{align*}
+    (f_1\circ f_2)(\mathbf{x}) &= \sigma_1(\sigma_2(\mathbf{x}) + \mathbf{b_2}) + \mathbf{b}_1 \\
+    &= \sigma_1(\sigma_2(\mathbf{x})) + \sigma_1(\mathbf{b_2})+ \mathbf{b}_1 \\
+    &= \tau_{\mathbf{u}}\circ(\sigma_1\circ\sigma_2)(\mathbf{x})
+\end{align*}
+其中$\mathbf{u} = \sigma_1(\mathbf{b_2})+ \mathbf{b}_1$。因此，
+\[
+    \phi(f_1\circ f_2) = \sigma_1\circ\sigma_2 = \phi(f_1) \circ \phi(f_2).
+\]
+因此，映射$\phi$是群同态。根据群同态基本定理，它的核是往合子群。$\Ker\phi$是什么呢？是满足$\phi(f) = e$的变换$f$，即所有的平移变换。因此$\Ker\phi=\mathsf{T}(n)$，也就是说，
+\[
+    \quotient{\mathsf{B}(n)\quad}{\quad\mathsf{T}(n)} \; \cong \;\mathsf{O}(n).
+\]
+这个结果把保距映射更明确地分为两个部分：正交部分和平移部分。如果我们用有序对$(\mathbf{b},\,A)$记录一个保距变换$f:\mathbf{x}\mapsto A\mathbf{x}+\mathbf{b}$，那么，平面的保距变换可以写为以下几个典型变换的复合。
+\begin{itemize}
+    \item 沿向量$\mathbf{v}$的平移变换：$(\mathbf{v},\mathbb{I}_2)$；
+    \item 以原点为中心的旋转变换：$(\mathbf{0},R_{\theta})$；
+    \item 以向量$\mathbf{w}_{\theta}$为对称轴的反射变换：$(\mathbf{0},S_{\frac{\theta}{2}})$。
+\end{itemize}
+于是，
+\begin{itemize}
+    \item 以$\mathbf{u}$为中心的旋转变换为$R_{\mathbf{u},\theta} = (\mathbf{u}-R_{\theta}(\mathbf{u}),\,R_{\theta})$。
+    \item 以垂直于$\mathbf{w}_{\theta}$的法向量$\mathbf{u}$为起点，$\mathbf{w}_{\theta}$为对称轴方向的反射变换为$S_{\mathbf{u},\theta} = (2\mathbf{u},S_{\frac{\theta}{2}})$。
+\end{itemize}
+分别解释两种变换。第一种变换对任意向量$\mathbf{x}$的效果是：
+\begin{align*}
+    R_{\mathbf{u},\theta}(\mathbf{x}) &= R_{\theta}(\mathbf{x} - \mathbf{u}) + \mathbf{u} \\
+    &= R_{\theta}(\mathbf{x}) + \mathbf{u} - R_{\theta}(\mathbf{u}).
+\end{align*}
+第二种变换的效果是：
+\begin{align*}
+    S_{\mathbf{u},\theta}(\mathbf{x}) &= S_{\frac{\theta}{2}}(\mathbf{x} - \mathbf{u}) + \mathbf{u} \\
+    &= S_{\frac{\theta}{2}}(\mathbf{x}) - S_{\frac{\theta}{2}}(\mathbf{u}) + \mathbf{u} \\
+    &= S_{\frac{\theta}{2}}(\mathbf{x}) + 2\mathbf{u}.
+\end{align*}
+
+我们还可以定义一种新的变换：滑移反射$g_{\mathbf{u},\mathbf{v}}$。它表示先沿轴线方向平移，然后按某轴线反射。沿$\mathbf{v} = v\mathbf{w}_{\theta}$平移，然后按以$\mathbf{u}$为起点的平行轴线反射的滑移反射对任意向量$\mathbf{x}$的效果是：
+\begin{align*}
+    g_{\mathbf{u},\mathbf{v}}(\mathbf{x}) &= S_{\frac{\theta}{2}}(\mathbf{x} - \mathbf{u} + \mathbf{v}) + \mathbf{u} \\
+    &= S_{\frac{\theta}{2}}(\mathbf{x}) - S_{\frac{\theta}{2}}(\mathbf{u}) + S_{\frac{\theta}{2}}(\mathbf{v}) + \mathbf{u} \\
+    &= S_{\frac{\theta}{2}}(\mathbf{x}) + 2\mathbf{u} + \mathbf{v}.
+\end{align*}
+注意：由于$S_{\frac{\theta}{2}}(\mathbf{v}) = \mathbf{v}$，先反射再平移的效果和先平移再反射是一样的：
+\begin{align*}
+    g_{\mathbf{u},\mathbf{v}}(\mathbf{x}) = S_{\frac{\theta}{2}}(\mathbf{x} - \mathbf{u}) + \mathbf{u} + \mathbf{v}.
+\end{align*}
+
+\begin{df}[正变换和负变换]
+    保距变换写成$(\mathbf{b},\,A)$的形式时，如果$A$对应的$\sigma$是旋转变换，就说它是\textbf{正变换}，否则说它是\textbf{负变换}。
+\end{df}
+
+\begin{tm}
+    正变换总是以某点为中心的旋转变换。负变换总是按某轴线的反射变换。
+\end{tm}
+
+\chapter{壁纸群}
+
+往墙上贴壁纸，可以把一个图案重复使用，铺满整个墙壁。往地上铺瓷砖、在布匹上织纹样，也有类似的做法：以一个基本图案为单元，不断重复，铺满一个面，既不重叠也不缺漏。怎样做到这一点呢？并不是任意图案都可以的，其中涉及到对称性。我们把这个问题称为\textbf{平面密铺问题}。用数学的语言来说，如果有一个平面的有界子集$X$，一个由保距变换构成的集合$G$，使得整个平面能表示成$g(X), \, g\in G$的不交并，那么就说我们找到了平面的一种\textbf{密铺}方法，$X$称为\textbf{密铺单元}，$G$称为它的\textbf{密铺法}。
+
+密铺单元$X$和相应集合$G$有什么性质呢？可能并没有什么容易描述的性质。不过，数学家发现，如果$G$是一个群，那么寻找$X$会方便的多。这和我们日常生活的经验是相符的：壁纸、地砖、纹样都是有一定对称性的，利用对称性来找到密铺的方法。比如我们观察方形的瓷砖，会自然地将其上下左右整齐排列，得到密铺方法。而不同的$G$对应了不同的密铺法。
+
+这样的密铺方法有哪些呢？
+
+最简单的$G$是单纯由平移构成的。注意到这样的$G$至少含有两个由直无关向量构成的平移。对应的是密铺单元能够通过在两个不相干的方向上周期性地显现，来铺满平面。要注意的是，密铺单元并不一定仅仅通过平移就能铺满平面，可能借助其他的对称变换，比如反射或旋转。我们可以设想，密铺单元首先通过平移、反射和旋转构成一个更大的“平移单元”，然后仅仅通过平移这个单元，就能不重不漏地铺满整个平面了。而对应的$G$也含有更丰富的元素。我们把这种密铺方法称为\textbf{周期密铺法}，把对应的$G$称为\textbf{壁纸群}或\textbf{周期密铺群}。
+\begin{df}[壁纸群]
+    如果群$G\subgeq \mathsf{B}(2)$的平移群是由沿两个直无关的向量的平移生成的，且$G$的点群是有限群，就称$G$为\textbf{壁纸群}。
+\end{df}
+
+要注意壁纸群的性质有两个：首先，给定密铺单元，壁纸群可以将其生成为密铺整个平面的周期性图案。其次，如果已经有这样的周期性密铺，那么壁纸群中的变换不改变其中的周期性图案。具体来说，这种周期性图案由它在每个密铺单元中的部分经过壁纸群变换生成。举例来说，如果把方砖看作边长为$1$的正方形，把壁纸群设为沿其边的倍数平移构成的群。那么壁纸群对应的周期性图案比如整坐标格点就是从每个正方形取对应顶点，经过壁纸群中的平移生成的。
+
+我们已经知道：$\mathsf{B}(2)$可以写为$\mathsf{B}(2) = \mathsf{T}(2)\mathsf{O}(2)$。而$\mathsf{B}(2)$又可以通过群同态$\phi$分解为同构于$\mathsf{T}(2)$的平移部分以及同构于$\mathsf{O}(2)$的正交部分。对于某些图形，我们希望讨论关于它对称的保距变换构成的群。设我们感兴趣的群是$G\subgeq \mathsf{B}(2)$，那么我们把$G\cap \mathsf{T}(2)$称为$G$的\textbf{平移群}，记为$\mathsf{T}^G$；把$\phi(G)$称为$G$的\textbf{点群}，记为$\mathsf{J}^G$。不严谨地说，点群描述了密铺单元如何构建平移单元，平移群描述了平移单元如何通过平移铺满平面。
+
+举例来说，假设我们感兴趣的是令正三角形形状不变的群$G$，那么$\mathsf{T}^G$是任意的平移，$\mathsf{J}^G$则是映轮群$\mathsf{D}_3$。
+
+我们关心的问题是：壁纸群有多少本质不同的类别？为此，我们首先要定义如何给壁纸群分类。
+
+用一块方形的瓷砖，可以铺满地面。我们知道怎么做：上下左右整齐排列即可。我们称这是一种密铺法。如果瓷砖大一些呢？还是用同样的方法。甚至，我们如果把瓷砖改成平行四边形，也能通过这样的方法排列。但如果把瓷砖换成等腰直角三角形，那么情况就变了。按照方形瓷砖的方法，单纯地平移等腰直角三角形，是不可能密铺平面的。要如何做呢？我们把一块等腰直角三角形旋转$180^circ$，拼在另一块上方，两块等腰直角三角形拼成一个方形，然后就可以按照方砖的方法来铺了。这种方法和之前铺方砖的方法就有本质的区别了。
+
+我们可以这样定义给壁纸群分类的标准：
+\begin{df}
+    给定两个壁纸群$G_1$、$G_2$，如果有可逆的维直变换$f$，让以下关系成立：
+    $$ G_2 = fG_1f^{-1} = \left\{fgf^{-1}\,|\,g\in G_1\right\},$$
+    就说$G_2$由$G_1$（经过$f$）\textbf{往复}得到。
+\end{df}
+
+具体来说：设$X\subseteq \mathbb{V}$是某个周期性图案，而$G_1$是它的对称群，那么$g\in G_1$保持$X$不变：$g(X)=X$。而通过维直变换$f$后，图案$X$变成$f(X)$，则
+$$ (fgf^{-1})(f(X)) = f(g((ff^{-1})(X)))= f(g(X)) = f(X). $$
+因此$fgf^{-1}$是保持$f(X)$不变的变换。于是$G_2$就是把整个平面经过$f$变换后新的周期性图案$f(X)$的对称群。
+
+往复关系是可以相互转换的：如果$G_2 = fG_1f^{-1}$，则$G_1 = f^{-1}G_1f = f^{-1}G_1\left(f^{-1}\right)^{-1}$；而且能通过映射复合：如果$G_2 = fG_1f^{-1}$且$G_3 = hG_2h^{-1}$，那么$G_3 = fhG_1h^-2f^{-1} = (fh)G_1(fh)^{-1}$。这说明“经维直变换往复得到”是一种等价关系，于是可以据此把壁纸群进行分类。
+\begin{df}[壁纸群的分类]
+    相互能经维直变换往复得到的壁纸群是同一类。
+\end{df}
+
+举例来说，如果单位长度的方砖密铺对应的对称群是$G_1$，把方砖放大后，对应的对称群$G_2$就与它同类。因为是经过放缩变换（是维直变换）得到的。但如果把它拉伸并错切为平行四边形，对应的对称群可能就不再是壁纸群了：里面的元素可能不再是保距变换。什么类型的群是壁纸群的同类？怎样的变换能够完整地把一个壁纸群变为它的同类？这就需要对群的结构进行分析。
+
+对一般的$G\subgeq \mathsf{B}(2)$，$\mathsf{T}^G$和$\mathsf{J}^G$是什么样子的呢？
+
+考虑群同态$\phi$限制在$G$中的部分。$G$是子群，所以$\phi$是$G$到$\phi(G)$的满同态。于是它的核是往合子群。$\Ker\phi$是什么呢？与之前同样分析可知，就是令正交部分为恒等变换的变换，也就是平移变换，即
+$$ 
+   \Ker\phi = G\cap \mathsf{T}(2) =\mathsf{T}^G.
+$$
+即：
+\[
+    \quotient{G}{\;\mathsf{T}^G} \; \cong \;\mathsf{J}^G\subgeq\mathsf{O}(2).
+\]
+
+按照壁纸群的定义，$\mathsf{T}^G$作用在平面一点$\mathbf{x}$的轨迹是由两个直无关向量构成的集合：
+\[
+\mathcal{O}_{\mathsf{T}^G}(\mathbf{x}) = \left\{\mathbf{x} + m\mathbf{u}^G + n\mathbf{v}^G\,|\,m,n\in\mathbb{Z}\right\}.
+\]
+其中$\mathbf{u}^G,\mathbf{v}^G$是两个直无关的平面向量。直观上，$\mathcal{O}_{\mathsf{T}^G}(\mathbf{x})$就像一个平行四边形不断平移衍生出来的无限网格。格点就是集合的元素。由于平行四边形网格的特性，$\mathbf{u}^G,\mathbf{v}^G$可以看作$G$中变换能造就的“最小”平移效果，其他平移都是其整数倍的直组合。下面严格证明之：
+
+\begin{tm}\label{tm:wp-10}
+    在$\mathsf{T}^G$中寻找模最短的非平凡平移，记对应向量为$\mathbf{u}^G$。在对应向量与$\mathbf{u}^G$直无关（不同轴）的$\mathsf{T}^G$中平移向量里再找一个模最短的，记为$\mathbf{v}^G$。那么$\mathbf{u}^G,\mathbf{v}^G$对应的平移变换生成$\mathsf{T}^G$。
+\end{tm}
+
+\begin{proof}
+    首先说明可以找到$\mathbf{u}^G,\mathbf{v}^G$。按$G$的定义，$\mathsf{T}^G$由两个直无关向量对应的平移生成。\\
+    考虑把沿向量$\mathbf{v}$的平移变换的有序对$(\mathbf{v},\mathbb{I}_2)$映射到向量$\mathbf{v}$，这个映射是$\mathsf{T}(2)$到$\mathbb{V}=\mathbb{R}^2$的群同构。而它限制在$G$上的部分：$\mathsf{T}^G\rightarrow \mathbb{V}$，也是群同构，且它的像就是$\mathcal{O}_{\mathsf{T}^G}(\mathbf{0})$。因此$\mathcal{O}_{\mathsf{T}^G}(\mathbf{0})$是$\mathbb{V}$的子群。它由两个直无关向量生成，是平行四边形不断平移衍生出来的无限网格。\\
+    考虑这两个向量的模长。设一个较大的数$r$，比如两者模长之和的$10$倍。以原点为圆心，以$r$为半径作圆。由于$\mathcal{O}_{\mathsf{T}^G}(\mathbf{0})$的构造，圆内只有有限个点（至少有两点，对应两个生成向量）。其中必然有一个模长最小，不大于两个生成向量中较小的模长。而圆外的点模长都很大，远超过它。所以它就是我们要找的$\mathbf{u}^G$。去除$\mathbf{u}^G$及其在圆中的同轴向量后，圆中仍然只有有限个点，而且由生成向量的性质，里面至少还有一点，于是又能找到模长最小的，它就是$\mathbf{v}^G$。\\
+    $\mathcal{O}_{\mathsf{T}^G}(\mathbf{0})$是子群，所以$\forall \,m,n\in\mathbb{Z}$，$m\mathbf{u}^G + n\mathbf{v}^G$都在$\mathcal{O}_{\mathsf{T}^G}(\mathbf{0})$中。\\
+    接下来说明$\mathcal{O}_{\mathsf{T}^G}(\mathbf{0})$中没有其他向量。考虑网格集合：
+    \[
+        K = \left\{m\mathbf{u}^G + n\mathbf{v}^G\,|\,m,n\in\mathbb{Z}\right\} = \mathbf{u}^G\mathbb{Z} + \mathbf{v}^G\mathbb{Z}.
+    \]
+    它是周期性重复的平行四边形构成的无限图案，对应的平行四边形可以组成$\mathbb{V}$的分划：$\forall\, \mathbf{x}\in\mathbb{V}$，如果$\mathbf{x}$不在$K$中，那么$\exists!\, m,n\in\mathbb{Z}$，使得$\mathbf{x} = u_x\mathbf{u}^G + v_x\mathbf{v}^G$。其中$u_x,v_x\in\mathbb{R}$，且$m< u_x < m+1$，$n< v_x < n+1$。由于$\mathcal{O}_{\mathsf{T}^G}(\mathbf{0})$是$\mathbb{V}$的子群，所以是交换群。从$\mathbf{x}$出发不断增减$\mathbf{u}^G,\mathbf{v}^G$可得群中$4$个向量：
+    \begin{align*}
+        \mathbf{x}_1 &= r_u\mathbf{u}^G + r_v\mathbf{v}^G, & 
+        \mathbf{x}_2 &= \mathbf{u}^G - \mathbf{x}_1 = (1 - r_u)\mathbf{u}^G - r_v\mathbf{v}^G, \\
+        \mathbf{x}_3 &= \mathbf{v}^G - \mathbf{x}_1 = -r_u\mathbf{u}^G + (1 - r_v)\mathbf{v}^G, & \mathbf{x}_4 &= \mathbf{u}^G + \mathbf{v}^G - \mathbf{x}_1 = (1 - r_u)\mathbf{u}^G + (1 - r_v)\mathbf{v}^G.
+    \end{align*}
+    其中$r_u = u_x - m$，$r_v = v_x - n$都是介于$0$和$1$之间的实数。直观上可以理解为$\mathbf{x}$恰属于某个平行四边形，$\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3,\mathbf{x}_4$四个向量是$\mathbf{x}$到它所在的平行四边形四个顶点的向量。计算它们的模长平方之和，并利用内积不等式，化简后可得：
+    \[
+        \|\mathbf{x}_1\|^2 + \|\mathbf{x}_1\|^2 + \|\mathbf{x}_1\|^2 + \|\mathbf{x}_1\|^2 < \left(\|\mathbf{u}^G\| + \|\mathbf{v}^G\|\right)^2.
+    \]
+    因此$4$个向量中最短的，模长小于$\|\mathbf{u}^G\| + \|\mathbf{v}^G\|$的一半，即小于两者中的较大者。但按取法$\mathcal{O}_{\mathsf{T}^G}(\mathbf{0})$不应该有严格短于两者中较大者的向量。矛盾！
+\end{proof}
+
+我们把以上构成的网格$\mathcal{O}_{\mathsf{T}^G}(\mathbf{0})$记为$K^G$，它是平移群在平面上对应的对象。
+
+接下来我们按照单个平行四边形的外形将网格$K^G$分类。可以设$\mathbf{u}^G$和$\mathbf{v}^G$的夹角不是钝角（否则把$\mathbf{v}^G$换为$-\mathbf{v}^G$）。于是按其定义：
+\[
+    \|\mathbf{u}^G\| \leqslant \|\mathbf{v}^G\| \leqslant \|\mathbf{u}^G - \mathbf{v}^G \| \leqslant \|\mathbf{u}^G + \mathbf{v}^G\|.
+\]
+按照所有可能的相等和不等关系，我们分出以下六类：
+\begin{enumerate}
+    \item \textbf{斜方格}：$\|\mathbf{u}^G\| < \|\mathbf{v}^G\| < \|\mathbf{u}^G - \mathbf{v}^G \| < \|\mathbf{u}^G + \mathbf{v}^G\|.$
+    \item \textbf{矩格}：$\|\mathbf{u}^G\| < \|\mathbf{v}^G\| < \|\mathbf{u}^G - \mathbf{v}^G \| = \|\mathbf{u}^G + \mathbf{v}^G\|.$
+    \item \textbf{矩心格}：$\|\mathbf{u}^G\| < \|\mathbf{v}^G\| = \|\mathbf{u}^G - \mathbf{v}^G \| < \|\mathbf{u}^G + \mathbf{v}^G\|.$
+    \item \textbf{方格}：$\|\mathbf{u}^G\| = \|\mathbf{v}^G\| < \|\mathbf{u}^G - \mathbf{v}^G \| = \|\mathbf{u}^G + \mathbf{v}^G\|.$
+    \item \textbf{六角格}：$\|\mathbf{u}^G\| = \|\mathbf{v}^G\| = \|\mathbf{u}^G - \mathbf{v}^G \| < \|\mathbf{u}^G + \mathbf{v}^G\|.$
+\end{enumerate}
+通过插图可以清楚看出命名的理由。
+
+要注意的是，点群$\mathsf{J}^G$并不一定在$G$中。下面是一个例子：
+% TODO 构造例子。
+
+不过，我们有以下结论：
+\begin{tm}\label{tm:wp-20}
+    可以观$\mathsf{J}^G$于$K^G$。
+\end{tm}
+这个结论告诉我们：虽然$\mathsf{J}^G$不一定在$G$中，但$\mathsf{J}^G$施于$K^G$中的点，轨迹仍然在$K^G$中，即$\mathsf{J}^G$的变换仍然让$K^G$整体不变。
+\begin{proof}
+    观群法为：
+    \begin{align*}
+        \mathsf{J}^G \times K^G \; &\longrightarrow \;K^G \\
+        (\sigma,\, \mathbf{x}) \quad &\longmapsto \sigma(\mathbf{x})
+    \end{align*}
+    关键是说明$\mathsf{J}^G$把$K^G$中的点变为$K^G$中的点，即$\sigma(\mathbf{x})\in K^G$。\\
+    由于$G$到$\mathsf{J}^G$有满同态，所以$\forall \sigma\in\mathsf{J}^G$，总有$f\in G$写为$f:\mathbf{x}\mapsto \sigma(\mathbf{x}) + \mathbf{v}$。于是$f^{-1}(\mathbf{x}) = \sigma^{-1}(\mathbf{x} - \mathbf{v}) = \sigma^{-1}(\mathbf{x}) - \sigma^{-1}(\mathbf{v})$。$\forall \,\mathbf{u}\in\mathbb{V}$，计算$f\circ\tau_{\mathbf{u}}\circ f^{-1}$。$\forall \,\mathbf{x}\in\mathbb{V}$，
+    \begin{align*}
+        \left(f\circ\tau_{\mathbf{u}}\circ f^{-1}\right)(\mathbf{x}) &=  \left(f\circ\tau_{\mathbf{u}}\right)\left( \sigma^{-1}(\mathbf{x}) - \sigma^{-1}(\mathbf{v})\right) \\
+        &= f\left( \sigma^{-1}(\mathbf{x}) - \sigma^{-1}(\mathbf{v}) + \mathbf{u}\right) \\
+        &= \sigma\left( \sigma^{-1}(\mathbf{x}) - \sigma^{-1}(\mathbf{v}) + \mathbf{u}\right) + \mathbf{v} \\
+        &= \mathbf{x} - \mathbf{v} + \sigma(\mathbf{u}) + \mathbf{v} \\
+        &= \mathbf{x} + \sigma(\mathbf{u})
+    \end{align*}
+    这说明$\tau_{\sigma(\mathbf{u})} = f\circ\tau_{\mathbf{u}}\circ f^{-1}\in \mathsf{T}^G$，即$\sigma(\mathbf{u})\in K^G$。
+\end{proof}
+
+把所有保持$K^G$整体不变的正交变换称为$G$的保格集，记为$\mathsf{O}_K^G$。可以验证$\mathsf{O}_K^G$构成群，因此称为$G$的\textbf{保格群}。按定义$\mathsf{O}_K^G\subgeq \mathsf{O}(2)$，并且按定理\ref{tm:wp-20}，$\mathsf{J}^G\subgeq \mathsf{O}_K^G$。$\mathsf{O}_K^G$是由$K^G$的性质决定的。我们可以证明：
+\begin{tm}\label{tm:wp-25}
+    壁纸群的保格群是有限群。
+\end{tm}
+\begin{proof}
+    $\mathsf{O}_K^G\subgeq \mathsf{O}(2)$，因此$\forall \sigma\in\mathsf{O}_K^G$，$\|\sigma(\mathbf{u}^G)\| = \|\mathbf{u}^G\|$。即$\sigma(\mathbf{u}^G)$在以原点为圆心、$\|\mathbf{u}^G\|$为半径的圆上。记$\Omega_{\mathbf{u}}$为此圆和$K^G$的交集，则$\forall \sigma \in \mathsf{O}_K^G$，$\sigma(\mathbf{u}^G)\in\Omega_{\mathbf{u}}$。\\
+    $\Omega_{\mathbf{u}}$里有几个元素？这些元素两两的差都在$K^G$里。但这些差作为向量，模长不小于$\mathbf{u}^G$。因此，$\Omega_{\mathbf{u}}$里至多有有限个点（实际上至多有$6$个点）。\\
+    $\mathsf{O}_K^G\subgeq \mathsf{O}(2)$，而$\mathsf{O}(2)=\mathsf{R}(2)\cup\mathsf{S}(2)$。我们只需要分别说明$\mathsf{R}(2)$（旋转变换）和$\mathsf{S}(2)$（反射变换）中只有有限个元素属于$\mathsf{O}_K^G$即可。给定$\Omega_{\mathbf{u}}$里一个元素，只有一个旋转、一个反射能把$\mathbf{u}^G$变成它。所以$|\mathsf{O}_K^G\cap\mathsf{R}(2)|\leqslant |\Omega_{\mathbf{u}}|$、$|\mathsf{O}_K^G\cap\mathsf{S}(2)|\leqslant |\Omega_{\mathbf{u}}|$。这就说明$\mathsf{O}_K^G$是有限群（实际上至多有$12$个元素）。
+\end{proof}
+
+$\mathsf{O}_K^G$是有限群，所以$\mathsf{J}^G\subgeq \mathsf{O}_K^G$也是有限群。
+
+接着研究$\mathsf{J}^G$自身的性质。
+\begin{tm}\label{tm:wp-30}
+    $\mathsf{O}(2)$的有限子群或者是循环群，或者是矩群，或者是映轮群。
+\end{tm}
+\begin{proof}
+    $\mathsf{O}(2)$可分为子群$\mathsf{R}(2)$和反射变换集合$\mathsf{S}(2)$。设$H$是$\mathsf{O}(2)$的有限子群。如果$H\subseteq \mathsf{R}(2)$，即所有元素均为旋转变换，则它为$\mathsf{R}(2)$的有限子群。如果$H$中没有非平凡旋转，则为平凡群。否则考虑各个$R_{\theta}$中最小的正旋转角$\theta_0$，则其他的旋转角都是它的倍数。于是$H$是循环群，$R_{\theta_0}$是其生成元，$\theta_0$可以写成$\theta_0= \frac{2\pi}{n}$。正整数$n$是$R_{\theta_0}$的阶，也是$H$的势。\\
+    如果$H$不全在$\mathsf{R}(2)$中，即有反射变换。考虑$H_{\mathsf{R}}=H\cap\mathsf{R}(2)$。它是$H$的子群，也是$\mathsf{R}(2)$的有限子群，于是是循环群：$H_{\mathsf{R}}=\displaystyle\left\langle R_{\left(\frac{2\pi}{n}\right)} \right\rangle$。另一方面，可以验证映射
+    \begin{align*}
+        \det :\; \mathsf{O}(2) \; &\longrightarrow \; \{\pm 1\} \\
+        \begin{bmatrix}
+    a & b \\ c & d
+\end{bmatrix}  &\longmapsto ad - bc
+    \end{align*}
+    是满群同态，且核为$\mathsf{R}(2)$。于是余势$\cod{\mathsf{O}(2)}{\mathsf{R}(2)} = 2$。考虑自然投影：
+    \begin{align*}
+        \phi_H: \quad H &\longrightarrow \quotient{\mathsf{O}(2)\quad}{\quad\mathsf{R}(2)} \\
+        h \; &\longmapsto \; h\mathsf{R}(2).
+    \end{align*}
+    它的核为$\Ker\phi_H = H\cap \mathsf{R}(2) = H_{\mathsf{R}}$。而由于$H_{\mathsf{R}}\neq H$，$\quotient{H}{H_{\mathsf{R}}}\cong \phi_H(H) \cong\{\pm 1\}$。所以$\cod{H}{H_{\mathsf{R}}} = 2$。因此作为有限群，$|H| = 2|H_{\mathsf{R}}|$。设$s=S_{\alpha}\in H\setminus H_{\mathsf{R}}$为任何反射变换，则$H = H_{\mathsf{R}}\cup sH_{\mathsf{R}}$。\\
+    $n=1$时，$H=\{e,s\}$为循环群。\\
+    $n=2$时，$H=\{e,r,s,rs\}$为矩群。\\
+    $n>2$时，
+    $$sH_{\mathsf{R}} = \left\{\left.sR_{\left(\frac{2i\pi}{n}\right)} \,\right|\,i=0,1,\cdots,n-1\right\}.$$
+    它们是$n$个两两不同的反射变换。并且经过矩阵运算可知$sR_{\left(\frac{2i\pi}{n}\right)} = R_{\left(-\frac{2i\pi}{n}\right)}s$。这说明$H$为映轮群$\mathsf{D}_n$。
+\end{proof}
+
+根据以上结果，$\mathsf{J}^G$要么是循环群，要么是矩群，要么是映轮群。然而，它还需要满足额外的条件。
+
+\begin{tm}\label{tm:wp-40}
+    壁纸群中的旋转变换的阶数只能是$1,2,3,4,6$之一。
+\end{tm}
+\begin{proof}
+    $\mathsf{J}^G$是有限群，所以旋转变换也是有限阶的。具体来说，可以写为$R_{\left(\frac{2\pi}{n}\right)}$，其中正整数$n$是它的阶数。考虑$\mathsf{J}^G$施于$\mathbf{u}^G$。由定理\ref{tm:wp-20}可知，$R_{\left(\frac{2\pi}{n}\right)}\left(\mathbf{u}^G\right)\in K^G$，$R_{\left(-\frac{2\pi}{n}\right)}\left(\mathbf{u}^G\right)\in K^G$。两者之和也在$K^G$中:
+    \[
+      R_{\left(\frac{2\pi}{n}\right)}\left(\mathbf{u}^G\right) + R_{\left(-\frac{2\pi}{n}\right)}\left(\mathbf{u}^G\right) = 2\cos{\left(\frac{2\pi}{n}\right)} \mathbf{u}^G.
+    \]
+    但按照$\mathbf{u}^G$的定义，这个向量的模长必然是$\mathbf{u}^G$的倍数。因此，只能有：
+    \[
+         \cos{\left(\frac{2\pi}{n}\right)} = -1,\,-\frac{1}{2},\,0,\,\frac{1}{2},\, 1
+    \]
+    这几种选择。对应的$n$只能是$1,2,3,4,6$之一。
+\end{proof}
+
+这个结论告诉我们，壁纸群的点群里的旋转，角度必然是$\frac{\pi}{3},\frac{\pi}{2}$或其倍数。更仔细来说，结合定理\ref{tm:wp-30}可知：壁纸群的点群和保格群只能是以下$10$种群：
+\begin{enumerate}
+    \item 平凡群$\{e\}$。
+    \item $180^\circ$旋转生成的二元群：$\{e,R_{\pi}\}\cong \mathsf{C}_2$。
+    \item $120^\circ$旋转生成的三元群：$\{e,R_{\left(\frac{2\pi}{3}\right)}\}\cong \mathsf{C}_3$。
+    \item $90^\circ$旋转生成的四元群：$\{e,R_{\left(\frac{\pi}{2}\right)}\}\cong \mathsf{C}_4$。
+    \item $60^\circ$旋转生成的六元群：$\{e,R_{\left(\frac{\pi}{3}\right)}\}\cong \mathsf{C}_6$。
+    \item 一个反射生成的二元群：$\mathsf{D}_1=\{e,S_{\theta}\}\cong \mathsf{C}_2$。
+    \item 反射和$180^\circ$旋转生成的四元群：$\mathsf{D}_2=\{e,S_{\theta},R_{\pi},S_{\theta+\pi}\}\cong \mathsf{C}_2\times\mathsf{C}_2$。
+    \item 正三角形的映轮群$\mathsf{D}_3$。
+    \item 正方形的映轮群$\mathsf{D}_4$。
+    \item 正六边形的映轮群$\mathsf{D}_6$。
+\end{enumerate}
+要注意的是，这里为了方便统一描述，用了新的名称：$\mathsf{D}_1,\mathsf{D}_2$，它们其实是已知的群。另外要注意的是抽象层次上的同构并不说明直观上的变换相同。因此我们列出了具体的变换作为元素。比如$\mathsf{D}_1$与$\mathsf{C}_2$同构，但实际上一个是旋转$180^\circ$的变换，另一个是反射变换。效果并不同。
+
+接下来说明各类$K^G$对应的保格群。为了方便说话，不妨设$\mathbf{u}^G=(1,0)$，于是$\mathbf{v}^G=(x,y)$在第一象限。
+\begin{enumerate}
+    \item \textbf{斜方格}：$\|\mathbf{u}^G\| < \|\mathbf{v}^G\| < \|\mathbf{u}^G - \mathbf{v}^G \| < \|\mathbf{u}^G + \mathbf{v}^G\|$。$\forall \sigma\in\mathsf{O}_K^G$，$\sigma(\mathbf{u}^G)$与$\mathbf{u}^G$等长，只可能是$\sigma(\mathbf{u}^G)=\pm\mathbf{u}^G$。于是$\sigma$只能是$e$、$R_{\pi}$、$S_{\pi}$、$S_{2\pi}$之一。其中$S_{\pi}$会把$(x,y)$映射为$(-x,y)$。于是$(2x,0)\in K^G$。这说明$2x$是$\mathbf{u}^G$模长的倍数。要么$x=0$，说明两者相互垂直，这时是矩格；要么$x=0.5$，这时是矩心格；要么$x=1$，这时$\mathbf{v}^G-\mathbf{u}^G\perp\mathbf{u}^G$，于是$\mathbf{v}^G-\mathbf{u}^G$比$\mathbf{v}^G$短，矛盾！于是排除$S_{\pi}$。同理，$S_{2\pi}$会把$(x,y)$映射为$(x,-y)$，后续讨论类同。综上，斜方格对应的保格群$\mathsf{O}_K^G=\{e,R_{\pi}\}$。
+    \item \textbf{矩格}：$\|\mathbf{u}^G\| < \|\mathbf{v}^G\| < \|\mathbf{u}^G - \mathbf{v}^G \| = \|\mathbf{u}^G + \mathbf{v}^G\|$。此时仍然有$\sigma(\mathbf{u}^G)=\pm\mathbf{u}^G$。于是$\sigma$只能是$e$、$R_{\pi}$、$S_{\pi}$、$S_{2\pi}$之一。对$\mathbf{v}^G$的讨论也是这个结果。于是矩格对应的保格群$\mathsf{O}_K^G=\{e,R_{\pi},S_{\pi},S_{2\pi}\}$（即矩群$\mathsf{D}_2$）。
+    \item \textbf{矩心格}：$\|\mathbf{u}^G\| < \|\mathbf{v}^G\| = \|\mathbf{u}^G - \mathbf{v}^G \| < \|\mathbf{u}^G + \mathbf{v}^G\|$。同样有$\sigma(\mathbf{u}^G)=\pm\mathbf{u}^G$。于是$\sigma$只能是$e$、$R_{\pi}$、$S_{\pi}$、$S_{2\pi}$之一。按前面对斜方格的讨论，这$4$个变换确实保格。于是矩心格对应的保格群$\mathsf{O}_K^G=\{e,R_{\pi},S_{\pi},S_{2\pi}\}$。
+    \item \textbf{方格}：$\|\mathbf{u}^G\| = \|\mathbf{v}^G\| < \|\mathbf{u}^G - \mathbf{v}^G \| = \|\mathbf{u}^G + \mathbf{v}^G\|$，这时$\sigma(\mathbf{u}^G)$可以是$\pm\mathbf{u}^G$或$\pm\mathbf{v}^G$。每个可能性都可以通过一个旋转和一个反射达到，合计：$\sigma$只能是$e$、$R_{\left(\frac{\pi}{2}\right)}$、$R_{\pi}$、$R_{\left(\frac{3\pi}{2}\right)}$、$S_{\left(\frac{\pi}{2}\right)}$、$S_{\pi}$、$S_{\left(\frac{3\pi}{2}\right)}$、$S_{2\pi}$之一。讨论$\sigma(\mathbf{v}^G)$也得到同样结果。可验证这$8$个变换确实保格。于是方格对应的保格群即为此$8$个变换构成的群，即$\mathsf{D}_4$。
+    \item \textbf{六角格}：$\|\mathbf{u}^G\| = \|\mathbf{v}^G\| = \|\mathbf{u}^G - \mathbf{v}^G \| < \|\mathbf{u}^G + \mathbf{v}^G\|$。这时$\sigma(\mathbf{u}^G)$可以是$\pm\mathbf{u}^G$、$\pm\mathbf{v}^G$、$\mathbf{u}^G - \mathbf{v}^G$或$\mathbf{v}^G - \mathbf{u}^G$。注意到$\mathbf{u}^G,\mathbf{v}^G$成$60^circ$角，因此$\sigma$只能是$R_{\theta}$和$S_{\theta}$，其中$\theta$是$\frac{\pi}{3}$的倍数。合计$12$个变换。可验证这些变换都保格，于是六角格对应的保格群即为此$12$个变换构成的群，即$\mathsf{D}_6$。
+\end{enumerate}
+以上是各类$K^G$对应的$\mathsf{O}_K^G$。而$\mathsf{J}^G\subgeq\mathsf{O}_K^G$。于是与之相容的$\mathsf{J}^G$的选择也是有限的。对于给定的一类$K^G$，只有其对应的$\mathsf{O}_K^G$的子群能作为与之相容的点群$\mathsf{J}^G$的选择。
+% TODO \mathsf{J}^G、K^G与\mathsf{O}_K^G的对应表格
+
+确定了合格的网格$K=\mathbf{u}\mathbb{Z}+\mathbf{v}\mathbb{Z}$和点群$\mathsf{J}\subg\mathsf{O}_2$，是否就确定了一类壁纸群呢？答案是未必。因为前面已经说过，$\mathsf{J}^G$并非一定是$G$中实际的变换。同一个$\mathsf{J}^G$里的元素可能是不同的保距变换对应的正交变换。
+
+接下来需要具体分析每个给定的合格$(K,\mathsf{J})$能对应哪些种类的壁纸群，即有哪些$G$能够让$\mathsf{T}^G$生成给定的$K$类网格，且点群$\phi(G)$为给定的$\mathsf{J}$？这些$G$相互是否能经维直变换往复得到因而属于同一类，或者说无法得到而分为多类？为此。我们要考虑反过来从点群回到群$G$的方法。
+\begin{df}
+    给正交变换（或更一般的平直变换）$\sigma$复合沿向量$\mathbf{v}$的平移得到的维直变换$\tau_{\mathbf{v}}\circ\sigma$称为其沿$\mathbf{v}$的\textbf{移像}。$\mathbf{v}$称为相应的平移向量。对于点群$\mathsf{J}^G$中的正交变换$\sigma$，按定义$G$中必有其移像，称其为$\sigma$在$G$中的\textbf{移像}。
+\end{df}
+
+显然$\mathsf{J}^G$中的变换$\sigma$在$G$中的移像就是关于$\phi$的原像。$\sigma$可以有不止一个移像，即$\phi^{-1}(\sigma)$可以有多个元素。但这些移像可以通过$\mathsf{T}^G$中的平移变换改变平移向量，因此我们讨论平移向量的时候总可以假设它被“模掉”了$K^G$对应的$\mathbf{u}^G,\mathbf{v}^G$，总在$\mathbf{u}^G,\mathbf{v}^G$构成的平行四边形里。设$f,f'\in G$是同一个$\sigma\in \mathsf{J}^G$的两个移像：
+$f=\tau_{\mathbf{v}}\circ\sigma$，$f'=\tau_{\mathbf{v}'}\circ\sigma$，则由于$f'f^{-1}\in G$，所以
+$$ G\ni \tau_{\mathbf{v}'}\circ\sigma\circ\left(\tau_{\mathbf{v}}\circ\sigma\right)^{-1} = \tau_{\mathbf{v}'}\circ\sigma\circ\sigma^{-1}\circ\tau_{\mathbf{v}} = \tau_{\mathbf{v}' - \mathbf{v}}. $$
+这说明平移$\mathbf{v}' - \mathbf{v}\in K^G$。因此，我们可以说给定$\mathsf{J}^G$中的变换$\sigma$，在$\mathbf{u}^G,\mathbf{v}^G$构成的平行四边形里有唯一一个$\mathbf{b}$，使得它沿$\mathbf{b}$的移像$(\mathbf{x}\mapsto \sigma(\mathbf{x}) + \mathbf{b})\in G$。换句话说，$\mathsf{J}^G$的每个元素$\sigma$在“模掉”$\mathsf{T}^G$的情况下对应唯一的移像$f_{\sigma}:\,\mathbf{x}\mapsto \sigma(\mathbf{x}) + \mathbf{b}$。
+
+\begin{tm}
+    设$\sigma_1,\cdots,\sigma_m$是$\mathsf{J}^G$的生成元，则其移像集合和$\mathsf{T}^G$共同生成$G$。
+\end{tm}
+\begin{proof}
+    $\forall g\in G$，$\phi(g)\in \mathsf{J}^G$。可以将其写为$\phi(g)=\sigma_{i_1}^{\varepsilon_1}\sigma_{i_2}^{\varepsilon_2}\cdots\sigma_{i_N}^{\varepsilon_N}$。其中$i_1,i_2,\cdots,i_N\in\{1,2,\cdots,m\}$；$\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_N\in\{\pm 1\}$。考虑移像集合生成的变换：$F = f_{i_1}^{\varepsilon_1}f_{i_2}^{\varepsilon_2}\cdots f_{i_N}^{\varepsilon_N}$。由于$\phi$（限制在$G$的部分）是群同态，$\phi(F) = \phi(g)$，而
+    \[
+        \quotient{G}{\;\mathsf{T}^G} \cong \mathsf{J}^G = \phi(G).
+    \]
+    所以$F$和$g$只差一个$\Ker\phi = \mathsf{T}^G$中的平移。这说明$g$可以由$F$和$\mathsf{T}^G$中的平移生成。
+\end{proof}
+这说明通过讨论$\mathsf{J}^G$的生成元的移像，就能确认$G$的性质。
+
+现在来讨论$(K,\mathsf{J})$对应的壁纸群。假设有两个壁纸群$G_1,G_2$，使得$K^{G_1}=K^{G_2}=K$，$\mathsf{J}^{G_1}=\mathsf{J}^{G_2} = \mathsf{J}$。我们希望知道是否总有维直变换$f$使得$fG_1f^{-1}=G_2$。或者可能有$G_1,G_2$让这样的$f$不存在。
+
+如果$\mathsf{J}$只是旋转群，$\mathsf{O}_K$也只是旋转群，我们只需要考虑旋转变换的移像。对于生成$\mathsf{J}$的旋转变换$r$（对应矩阵$R_{\theta}$），其移像为$f_r:\,\mathbf{x}\mapsto r(\mathbf{x}) + \mathbf{v}$，则可以写为$f_r(\mathbf{x}) = r(\mathbf{x} - \mathbf{a}) + \mathbf{a}$。其中$\mathbf{a}$是满足$\mathbf{a} - r(\mathbf{a}) = \mathbf{v}$的向量。作为非平凡旋转，$\mathbb{I}_2 - R_{\theta}$可逆，所以对任意$\mathbf{v}$总能找到$\mathbf{a}$。于是按$\mathbf{a}$平移就得到过原点的旋转。这说明$f_r$和平移生成的群$G$可以往复得到同一个壁纸群。所以旋转群$\mathsf{J}$时$(K,\mathsf{J})$对应一类壁纸群。
+
+接下来讨论含有反射变换的群。设反射变换$s$的移像$f_s:\,\mathbf{x}\mapsto s(\mathbf{x}) + \mathbf{v}$满足：$f_s^2 = \tau_{2\mathbf{v}^{\star}}$。其中$\mathbf{v}^{\star}$是平移向量$\mathbf{v}$在与反射对称轴平行的方向上的分量。如果$\mathbf{v}^{\star}=\mathbf{0}$，那么$f_s^2 = e$。$\tau_{2\mathbf{v}^{\star}}$是$G$中的平移变换，因此属于$\mathsf{T}^G$，即$2\mathbf{v}^{\star}\in K$。这说明要么$\mathbf{v}^{\star} = m\mathbf{u}+n\mathbf{v}$，要么$\mathbf{v}^{\star} = m\mathbf{u}+n\mathbf{v}+\frac{1}{2}\mathbf{u}$或$\mathbf{v}^{\star} = m\mathbf{u}+n\mathbf{v}+\frac{1}{2}\mathbf{v}$。
+
+如果群里只有反射，没有旋转，可以用平移变换往复把$\mathbf{v}-\mathbf{v}^{\star}$抵消，即把$\mathbf{v}$变为与反射对称轴平行。于是得到两类壁纸群，分别对应$\mathbf{v}^{\star}$半格或整格的情况。% TODO 说明为何是两类，不能合并。说明为何没有别的分类。
+
+% TODO 从两类\mathbf{v}^{\star}推出相关(K,J)的具体壁纸群种类，说明群元素的构成以及几何效果。
+
+% TODO：结合具体的K，讨论J中有反射和旋转的情况。
+
+
+\end{document}

@@ -1,7 +1,7 @@
 \documentclass[12pt,UTF8,fontset=none]{ctexbook}
 
 % 导入设定
-\input{../shared/settings_test}
+\input{../shared/settings_test2}
 \input{../shared/settings-alg}
 \usepackage{xpinyin}
 
@@ -20,7 +20,7 @@
     % 书名
     {\zihao{0} \bfseries \mytitle}
     
-    \vspace{1cm}              % 书名与作者间距
+    \vspace{3cm}              % 书名与作者间距
     
     % 作者名
     {\zihao{2} \texttt{\myauthor}}
@@ -44,9 +44,7 @@
 \tableofcontents
 \newpage
 
-\chapter{对称与群}
-
-\section{群的定义}
+\chapter{集合上的二元运算}
 
 \begin{df}[\textbf{二元运算}]
     给定集合$S$。如果映射$\phi$总把$S$中两个元素映射为$S$中一个元素，就说$\phi$是$S$上的\textbf{二元运算}。
@@ -58,45 +56,47 @@
         \item \textbf{结合律}：若$\forall\; a, b, c\, \in\, S$，$\phi(\phi(a,b),c) = \phi(a,\phi(b,c))$，就说$\phi$满足结合律。
         \item \textbf{交换律}：若$\forall\; a, b\, \in\, S$，都有$\phi(a,b) = \phi(b,a)$，就说$\phi$满足交换律。
         \item \textbf{互反律}：若$\forall\; a, b\, \in\, S$，总能找到$x, y\, \in S$，使得$\phi(a, x) = \phi(y, a) = b$，就说$\phi$满足互反律。
-        \item \textbf{幺元}：若有$e\in S$使得：$\forall\; x\in S$，$\phi(e,x) = x$，就说$\phi$有左幺元$e$。同理，若有$e\in S$使得：$\forall\; x\in S$，$\phi(x,e) = x$，就说$\phi$有右幺元$e$。
+        \item \textbf{空元}：若有$e\in S$使得：$\forall\; x\in S$，$\phi(e,x) = x$，就说$\phi$有左空元$e$。同理，若有$e\in S$使得：$\forall\; x\in S$，$\phi(x,e) = x$，就说$\phi$有右空元$e$。
     \end{itemize}
 \end{df}
 
-\begin{tm}[\textbf{幺元定理}]\label{tm:g-10}
-    若集合$S$上的二元运算$\phi$有左右幺元，则左右幺元相等，称为\textbf{幺元}。幺元也称为\textbf{空元}。
+\begin{tm}[\textbf{空元定理}]\label{tm:g-10}
+    若集合$S$上的二元运算$\phi$有左右空元，则左右空元相等，称为\textbf{空元}。空元也称为\textbf{幺元}、\textbf{〇元}、\textbf{中性元}、\textbf{单位元}等。
 \end{tm}
 \begin{proof}
-    记左幺元为$a$，右幺元为$b$，则按定义：
+    记左空元为$a$，右空元为$b$，则按定义：
     $$ a = \phi(a,b) = b. $$ 
 \end{proof}
 
 \begin{df}[\textbf{巛互幺}]
-    配备了二元运算$\phi$的集合$S$，称为\textbf{厶}。如果$\ast$满足结合律，就称其为\textbf{川}或\textbf{巛}\footnote{“巛”是“川”的异体字。“川”和“巛”同音同义。为了减少歧义，优先使用“巛”。}；如果$\phi$满足互反律，就称其为\textbf{互}；如果集合关于$\phi$有幺元，就称为\textbf{幺}。
+    配备了二元运算$\phi$的集合$S$，称为\textbf{厶}。如果$\ast$满足结合律，就称其为\textbf{川}或\textbf{巛}\footnote{“巛”是“川”的异体字。“川”和“巛”同音同义。为了减少歧义，优先使用“巛”。}；如果$\phi$满足互反律，就称其为\textbf{互}；如果集合关于$\phi$有空元，就称为\textbf{幺}。
 \end{df}
 
-\begin{tm}[\textbf{幺元唯一定理}]\label{tm:g-20}
-    若集合$S$关于二元运算$\phi$有幺元，则幺元唯一。
+\begin{tm}[\textbf{空元惟一}]\label{tm:g-20}
+    若集合$S$关于二元运算$\phi$有空元，则空元惟一。
 \end{tm}
 \begin{proof}
-    若$a,b\in S$都是关于二元运算$\phi$的幺元，则：
+    若$a,b\in S$都是关于二元运算$\phi$的空元，则：
     $$ a = \phi(a,b) = b. $$ 
 \end{proof}
 
 \begin{tm}[\textbf{巛互生幺定理}]\label{tm:g-30}
-    若集合$S$上的二元运算$\phi$既满足互反律又满足结合律，那么$S$关于$\phi$有幺元。也叫\textbf{反合生幺定理}。
+    若集合$S$上的二元运算$\phi$既满足互反律又满足结合律，那么$S$关于$\phi$有空元。也叫\textbf{反合生幺定理}。
 \end{tm}
 \begin{proof}
     任选$x\in S$。由于$\phi$满足互反律，可以找到$e_x\in S$，使得$\phi(e_x,x) = x$。而$\forall\; S\ni y\neq x$，可以找到$b\in S$，使得$\phi(x, b) = y$。于是按照结合律：
     $$ \phi(e_x, y) = \phi(e_x, \phi(x, b)) = \phi(\phi(e_x, x), b) = \phi(x, b) = y.$$
     这说明$e_x$满足：
     $$ \forall \; y\, \in \, S, \quad \phi(e_x, y) = y.$$
-    因此$e_x$是$S$上$\phi$的左幺元。
+    因此$e_x$是$S$上$\phi$的左空元。
 
-    同理可以找到$S$上$\phi$的右幺元。于是根据幺元定理，左右幺元相等，是为$S$关于$\phi$的幺元。
+    同理可以找到$S$上$\phi$的右空元。于是根据空元定理，左右空元相等，是为$S$关于$\phi$的空元。
 \end{proof}
 
+\section{群}
+
 \begin{df}[\textbf{群}]
-    配备了满足结合律、互反律且有幺元的二元运算$\phi$的集合$S$称为\textbf{群}，记为$(S,\phi)$。如果$\phi$还满足交换律，就称$(S,\phi)$为\textbf{交换群}。
+    配备了满足结合律、互反律且有空元的二元运算$\phi$的集合$S$称为\textbf{群}，记为$(S,\phi)$。如果$\phi$还满足交换律，就称$(S,\phi)$为\textbf{交换群}。
 \end{df}
 
 \begin{ex}
@@ -104,15 +104,15 @@
 \end{ex}
 
 \begin{ex}
-    可以验证：集合$S$到自身的所有双射关于映射的复合构成群，称为$S$的\textbf{对称群}，也称为\textbf{全置换群}（到自身的双射也可以理解为置换），记为$\mathfrak{S}(S)$。
+    可以验证：集合$X$到自身的所有双射关于映射的复合构成群，称为$X$的\textbf{对称群}，也称为\textbf{全置换群}（到自身的双射也可以理解为置换），记为$\mathsf{S}_X$或$\mathsf{S}(X)$。
 \end{ex}
 
-为了方便表述，我们通常用$G$表示一个群的元素集合，用乘法符号$\cdot$代表其二元运算。于是群一般写作$(G,\cdot)$，简写为$G$。我们可能会把$\cdot$称为“群的乘法”，甚至会和乘法一样，把$x\cdot y$简写为$xy$。注意：这不说明其运算$\cdot$就是乘法。
+为了方便，我们通常用$G$表示一个群的元素集合，用乘法符号$\cdot$代表其二元运算。于是群一般写作$(G,\cdot)$，简写为$G$。我们可能会把$\cdot$称为“群的乘法”，甚至会和乘法一样，把$x\cdot y$简写为$xy$。注意：这不说明其运算$\cdot$就是乘法。当$G$是交换群时，我们也会用$+$代表其二元运算，写为$x+y$。
 
-我们约定一般用$e$表示群的幺元。
+我们约定一般用字母$e$表示群的空元。
 
-\begin{tm}[\textbf{方等为幺元}]\label{tm:g-40}
-    若群$(G,\cdot)$的元素$x$满足$xx = x$，则$x$是群的幺元$e$。
+\begin{tm}[\textbf{方等为空元}]\label{tm:g-40}
+    若群$(G,\cdot)$的元素$x$满足$xx = x$，则$x$是群的空元$e$。
 \end{tm}
 \begin{proof}
     按照互反律，有$y\in G$使得$yx = e$。于是
@@ -120,7 +120,7 @@
 \end{proof}
 
 \begin{tm}[\textbf{逆元定理}]\label{tm:g-50}
-    群$(G,\cdot)$的任何元素$x$总有逆元，即有唯一的$y\in G$满足
+    群$(G,\cdot)$的任何元素$x$总有逆元，即有惟一的$y\in G$满足
     $$x\cdot y = e = y\cdot x.$$
     我们称$y$是$x$的\textbf{逆元}，一般记为$x^{-1}$。
 \end{tm}
@@ -129,16 +129,28 @@
     $$ y = ey = (zx)y = z(xy) = ze = z.$$
     于是$y = z$称为$x$的逆元。另外，若有$w$也是$x$的逆元，则：
     $$ y = ey = (wx)y = w(xy) = we = w.$$
-    这说明逆元唯一。
+    这说明逆元惟一。
 \end{proof}
 
 注意到逆元的定义$xx^{-1} = x^{-1}x = e$就蕴含了基本性质：
-\begin{tm}
+\begin{tm}[逆元的逆元]
     群$(G,\cdot)$的任何元素$x$的逆元的逆元是$x$自身。
     $$
     \left(x^{-1}\right)^{-1} = x. 
     $$
 \end{tm}
+
+从逆元性质容易推出\textbf{消去律}：
+\begin{tm}
+    群$(G,\cdot)$中任何元素$a,b,c$都满足规律：若$ac=bc$，那么$a=b$。类似地，若$ca=cb$，也有$a=b$。
+\end{tm}
+\begin{proof}
+    若$ac=bc$，那么
+    $$a=ae=a\left(cc^{-1}\right)=(ac)c^{-1}=(bc)c^{-1}=b\left(cc^{-1}\right)=be=b.$$
+    类似可证：若$ca=cb$则$a=b$。
+\end{proof}
+
+交换群的运算如果记为$+$，则会用$-$表示逆元和逆运算。比如$a-b$就表示$a+(-b)$，即$a$和$b$的逆元做运算。
 
 为了方便记忆，我们有如下口诀：
 
@@ -147,11 +159,208 @@
 
 \noindent{\Large 幺互曰\xpinyin*{囜}，幺巛曰\xpinyin*{屮}，反合生幺，\xpinyin*{互巛}生群。}
 
-\vspace{16pt}
-\begin{df}[\textbf{子群}]
-    群$(G,\cdot)$的非空子集$H$如果对$\cdot$封闭，并且是关于$\cdot$的群，就称$H$是$G$的\textbf{子群}，记为$H\leq G$。如果$H\neq G$，就说$H$是$G$的\textbf{真子群}。
+\section{寰和域}
+
+以下讨论集合上配备了两个二元运算的情况。
+
+\begin{df}[寰]
+    如果集合$S$上有两个二元运算$\phi$和$\psi$，且满足以下条件：
+    \begin{itemize}
+        \item $(S,\phi)$是交换群。$\phi$的空元称为$S$的\textbf{〇元}。% +
+        \item $(S,\psi)$是巛。 % *
+        \item $\psi$关于$\phi$有\textbf{分配律}：$\forall \,a,b,c\in S$，$\psi(a,\phi(b, c))=\phi(\psi(a, b), \psi(a, c))$，$\psi(\phi(b, c),a)=\phi(\psi(b, a), \psi(c, a))$。
+    \end{itemize}
+    就说$S$关于$\phi$和$\psi$是\textbf{寰}，记为$(S,\phi,\psi)$。
 \end{df}
-具体来说，我们要让$H$上的二元运算$\cdot$满足结合律、互反律并含幺元。不过，经验证可以发现，由于$H$是$G$的子集，结合律总成立。所以实际上非空子集$H$成为子群的条件是：
+
+寰的定义显然比群复杂，但它的来源很基础，就是数。整数集$\mathbb{Z}$关于数的加法和乘法构成寰。因此我们常用$+$表示$\phi$运算（$S$关于它是交换群），$\times$或$\cdot$表示$\psi$运算（乘法关于加法有分配律），并称其为寰的加法、寰的乘法。寰中的运算也就和数的加法、乘法看起来一样。
+
+\textbf{注意}：一般寰和整数寰的区别在于，一般寰的乘法并非加法累计的简化。也就是说，我们用$\times$或$\cdot$表示寰元素的运算时，并不说明$a\times b$等于某种$a+a+\cdots+a$的简化。实际上，一般的寰元素并不是整数，$na=a+a+\cdots+a$（$n$个$a$相加，$n$为整数）往往不是$a\times b$的结果。
+
+\begin{df}
+    如果寰$(S,\phi,\psi)$的运算$\psi$有空元在$S$中，就称$S$为\textbf{含幺寰}，称$\psi$的空元是$S$的\textbf{幺元}。\\
+    如果$\psi$满足交换律，就称$S$为\textbf{交换寰}。
+\end{df}
+
+一些寰的例子：
+\begin{itemize}
+    \item 整数集关于数的加法和乘法构成寰。
+    \item 偶数集关于数的加法和乘法构成寰。
+    \item 有理数集关于数的加法和乘法构成寰。
+    \item 实数集关于数的加法和乘法构成寰。
+    \item 复数集关于数的加法和乘法构成寰。
+    \item 寰$D$上的整式集合关于整式的加法和乘法构成寰，称为整式寰，记为$D[x]$。
+    \item 任何集合到寰的映射集合关于映射的加法和逐点乘法构成寰。
+    \item 交换群到自身的群同态关于加法和映射复合构成寰。
+    \item 模$n$同余系关于同余类的加法和乘法构成环，记为$\mathbb{Z}_n$。
+    \item 系数在寰$D$中的所有$n\times n$的矩阵集合关于矩阵加法和乘法构成寰，记为$\mathfrak{M}_n(D)$。
+\end{itemize}
+
+寰的〇元一般记为$0$，幺元一般记为$1$。涉及多个〇元和幺元时，为了区分是哪个寰的，可以把寰$D$的〇元记为$0_D$，幺元记为$1_D$。
+
+如果含幺寰$D$的幺元等于〇元，那么$\forall a\in D$，$a=a\ast 1 = a\ast 0 = 0$。于是$D$是平凡寰$\{0\}$。因此一般讨论时都假设\textbf{含幺寰的幺元不等于〇元}。
+
+由于寰的加法和乘法并非数的运算，重新讨论最基本的性质是必须的。
+\begin{tm}
+    寰中任意元素$a$满足：$0\cdot a = a\cdot 0 = 0.$
+\end{tm}
+
+\begin{proof}
+    $0 = 0 + 0$，所以$a\cdot 0 = a\cdot(0+0) = a\cdot 0 + a\cdot 0$。于是$a\cdot0 = 0$。同理可证，$0\cdot a = 0$。
+\end{proof}
+
+推论：
+\begin{tm}
+    寰中任意元素$a,b$满足：$(-a)\cdot b = a\cdot (-b) = -(a\cdot b).$
+\end{tm}
+
+\begin{proof}
+    \begin{align*}
+        0 &= 0 \cdot b = (a + (-a)) \cdot b = a\cdot b + (-a)\cdot b.
+    \end{align*}
+    所以$(-a)\cdot b$是$ab$的加法逆元。同理，$a\cdot (-b)$也是$ab$的加法逆元。因此两者相等，都等于$-(ab)$。
+\end{proof}
+
+寰关于加法是交换群，因此性质较好。寰的乘法则不然。即便含幺寰的乘法也和加法区别很大。关键的一点是：寰关于乘法不是群，所以寰的元素未必有乘法逆元，未必（关于乘法）可逆。这一点和整数是类似的。不是每个整数都有倒数。
+\begin{df}
+    如果寰元素关于乘法可逆，就称它为寰的\textbf{可逆元}。
+\end{df}
+
+注意：
+\begin{enumerate}
+    \item 我们提到寰的可逆元总是说乘法的可逆元，因为寰元素关于加法必然有可逆元。
+    \item 只有含幺寰才能讨论可逆元。如果寰的乘法不含幺元，那么谈可逆没有意义。
+\end{enumerate}
+
+任意元素乘以$0$都是$0$，所以〇元不是可逆元。
+
+如果寰中非〇元都有可逆元，即$(S,\cdot)$也是群，就说$S$是\textbf{除寰}。除环中可以做“除法”（乘法的逆运算）。如果$(S,\cdot)$是交换群，就说$S$是\textbf{域}。常见的域有：
+\begin{itemize}
+    \item 有理数集$\mathbb{Q}$，关于数的加法和乘法构成域。
+    \item 实数集$\mathbb{R}$，关于数的加法和乘法构成域。
+    \item 复数集$\mathbb{C}$，关于数的加法和乘法构成域。
+\end{itemize}
+所以我们常称$\mathbb{Q}$、$\mathbb{R}$、$\mathbb{C}$为数域。
+
+除了常见的数域，还有别的域的例子。比如，$p$是素数时，$\mathbb{Z}_p$是域。不过$\mathbb{Z}_p$只有$p$个元素。它和常见数域的区别可以用寰的止元来描述：
+
+\begin{df}
+    如果寰元素$a$关于加法的阶有限，就说$a$是寰的\textbf{止元}，$a$的阶$n$称为寰（关于$a$）的\textbf{止数}。如果有正整数$n$，使得寰中任何元素自加$n$次就等于$0$，这样的$n$里最小的称为寰的\textbf{止数}；否则说寰的止数是$0$。
+\end{df}
+
+有限寰（由有限个元素构成的寰）总有止元和止数。比如$\mathbb{Z}_n$的止数就是$n$：任何同余类相加$n$次都变成$\overline{0}$。
+
+\begin{tm}[止数定理]
+    如果有正整数$n$，使得寰的幺元自加$n$次后为〇元，那么$n$是寰的止数；否则寰的止数为$0$。
+\end{tm}
+\begin{proof}
+    如果$\exists n\in \mathbb{Z}^+$，使得$n\cdot 1= 0$，那么对任意寰元素$a$：
+    $$ na = a+a+\cdots+a = 1\cdot a+1\cdot a+\cdots+1\cdot a = (1+1+\cdots+1)\cdot a = 0\cdot a = 0. $$
+    反之，$\forall n\in \mathbb{Z}^+$，如果$n\cdot 1\neq 0$，那么按定义寰的止数为$0$。
+\end{proof}
+
+\section{整寰}
+
+整数集$\mathbb{Z}$关于数的加法和乘法不构成域。但$\mathbb{Z}$也不仅仅是交换寰。它有交换寰不具有的性质。为了研究和$\mathbb{Z}$类似的代数结构，我们定义：
+\begin{df}[〇因子]
+    如果寰元素$a,b$都不是〇元，但$ab=0$，就说$a$和$b$是寰的〇因子。
+\end{df}
+
+整数集$\mathbb{Z}$作为寰没有〇因子。〇因子的例子有：
+\begin{itemize}
+    \item $n$为合数时，$\mathbb{Z}_n$中与$n$不互素的同余类是〇因子。比如$\mathbb{Z}_6$中$\overline{2}\cdot\overline{3}=\overline{0}$。
+    \item 矩阵寰$\mathfrak{M}_2(D)$里，矩阵$J=\begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$乘以自身得到〇矩阵。但$J$不是〇矩阵，因此是〇因子。
+    \item 考虑实函数关于映射加法和逐点乘法构成的寰。设实函数$f$把$[0;1]$中的数$x$映射为$x$，其余数映射为$0$；$g$把$[-1;0]$中的数$x$映射为$x$，其余数映射为$0$。则$f$和$g$逐点相乘得到$0$函数。$f$和$g$是〇因子。
+\end{itemize}
+
+因此，可以定义
+\begin{df}[整寰]
+    无〇因子的含幺交换寰叫做\textbf{整寰}。
+\end{df}
+
+如果仅仅无〇因子，那么叫做\textbf{无〇因子寰}。
+
+无〇因子寰中的乘法满足弱消去律。即：如果$a\neq 0$且$ab = ac$，那么$b=c$。这是因为按分配律有$a\cdot(b-c)=a\cdot b + a\cdot(-c) = ab - ac =0$。于是由$a\neq 0$且无〇因子推出$b-c=0$，即$b=c$。同理，如果$a\neq 0$且$ba = ca$，那么$b=c$。
+
+以下是一些整寰的例子：
+\begin{itemize}
+    \item $\mathbb{Z}$关于数的加法和乘法是整寰。
+    \item 整式寰$\mathbb{Z}[x]$关于整式的加法和乘法是整寰。
+    \item 所有域都是整寰（但除寰未必是整寰）。
+    \item 复整数集$\{a+b\imath\,|\,a,b\in\mathbb{Z}\}$关于数的加法和乘法是整寰。
+\end{itemize}
+
+\chapter{保持结构的映射}
+
+适当定义的运算，让集合变成了代数结构。那么集合之间的映射如何保持这种结构呢？
+\begin{df}[群同态]
+    给定两群$(G_1, \phi_1)$和$(G_2, \phi_2)$。如果映射：
+    $$ f \;:\; G_1 \; \longrightarrow \; G_2$$
+    保持群的运算：
+    $$ \forall \; a, b\, \in \, G_1, \quad f(\phi_1(a,b)) = \phi_2(f(a), f(b)), $$
+    就说$\psi$是群$G_1$到$G_2$的\textbf{同态}，简称\textbf{群同态}。
+\end{df}
+
+群同态就是给群作为集合之间的映射“升级”，让它能把群的运算保持到另一个群里。所有群的运算都满足基本定义中所说的性质：结合律、空元、逆元。群同态则让两种运算之间建立映射关系。
+
+\begin{tm}\label{tm:m-10}
+    群同态必然把$G_1$的空元$e_1$映射到$G_2$的空元$e_2$。
+\end{tm}
+\begin{proof}
+\begin{align*}
+    \phi_2(f(e_1),f(e_1)) = f(\phi_1(e_1, e_1)) = f(e_1).
+\end{align*}
+所以按照定理\ref{tm:g-40}，$f(e_1)$就是$G_2$的空元。
+\end{proof}
+
+群同态保持群的运算，因此，逆元经过同态还是逆元：
+\begin{align*}
+    \forall \; a\, \in \, G_1, \quad \phi_2(f(a^{-1}), f(a)) = f(\phi_1(a^{-1}, a)) = f(e_1) = e_2, \\
+    \phi_2(f(a), f(a^{-1})) = f(\phi_1(a, a^{-1})) = f(e_1) = e_2.
+\end{align*}
+也就是说，$\left(f(a)\right)^{-1} = f(a^{-1})$。
+
+两寰之间同样可以定义同态：
+\begin{df}[寰同态]
+    设$(D_1,\phi_1,\psi_1)$和$(D_2,\phi_2,\psi_2)$是两个寰。考虑$D_1$到$D_2$的映射$f$。如果$f$满足以下条件：
+    \begin{itemize}
+        \item $\forall a,b\in D_1, \quad f(\phi_1(a,b)) = \phi_2(f(a), f(b)).$
+        \item $\forall a,b\in D_1, \quad f(\psi_1(a,b)) = \psi_2(f(a), f(b)).$
+    \end{itemize}
+    就说$f$是$D_1$到$D_2$的\textbf{寰同态}，简称\textbf{同态}。
+\end{df}
+寰同态的定义和群同态类似，只不过对两种运算都分别作出要求。另外，由于寰关于乘法运算并非群，而仅仅是巛，所以寰同态不保证寰的幺元在另一个寰里还是幺元。比如以下寰同态：
+\begin{align*}
+    \mathbb{Z}\;&\longrightarrow \;\mathbb{Z}\times\mathbb{Z}  \\
+    n\,\, &\longmapsto \; (n,\,0)
+\end{align*}
+满足定义，但它将寰$\mathbb{Z}$的幺元$1$映射到$(1,0)$。而$\mathbb{Z}\times\mathbb{Z}$的幺元是$(1,1)$。
+
+如果$D_1,D_2$都是含幺寰，那么有些时候会规定寰同态要把$D_1$的幺元映射到$D_2$的幺元。我们把这种要求的寰同态称为\textbf{保幺寰同态}，简称\textbf{保幺同态}。
+
+同态作为映射，也可以按映射的性质分类。如果同态是单射，就说它是\textbf{单同态}；如果群同态是满射，就说它是\textbf{满同态}。如果同态是双射，则称为\textbf{同构}。同构既说明两个代数结构作为集合，其元素能一一对应，又说明两者作为群的结构可以保持，运算相同。于是，在其中一个上讨论，就和通过同构映射后在另一上讨论一样。这说明两者作为代数结构完全等同，可以视为同一个结构。
+
+如果出发集和到达集是同一个代数结构（同一个群或同一个寰等），就说同态是\textbf{自同态}，同构是\textbf{自同构}。
+
+\begin{tm}[满寰同态保幺]
+    如果$D_1$到$D_2$的寰同态是满射，那么它把$D_1$的幺元映射到$D_2$的幺元。
+\end{tm}
+\begin{proof}
+    记$D_1$的幺元为$1$。如果寰同态$f$是满射，$\forall s\in D_2$，$\exists r\in D_1$使得$f(r)=s$。于是：
+    \begin{align*}
+        \psi_2(f(1),\,s) &= \psi_2(f(1),\,f(r)) = f(\psi_1(1, r)) = f(r) = s. \\
+        \psi_2(s,\,f(1)) &= \psi_2(f(r),\,f(1)) = f(\psi_1(r, 1)) = f(r) = s. 
+    \end{align*}
+    这说明$f(1)$是$D_2$的幺元。
+\end{proof}
+这说明寰的满同态乃至同构必然保幺。保幺同态只在非满同态时构成区别：$f(1)$在像集$f(D_1)$中是幺元，但未必是$D_2$的幺元。
+
+\chapter{群的性质}
+
+\begin{df}[\textbf{子群}]
+    群$(G,\cdot)$的非空子集$H$如果对$\cdot$封闭，并且是关于$\cdot$的群，就称$H$是$G$的\textbf{子群}，记为$H\subgeq G$。如果$H\neq G$，就说$H$是$G$的\textbf{真子群}，记为$H\subg G$。
+\end{df}
+具体来说，我们要让$H$上的二元运算$\cdot$满足结合律、互反律并含空元。不过，经验证可以发现，由于$H$是$G$的子集，结合律总成立。所以实际上非空子集$H$成为子群的条件是：
 \begin{tm}[\textbf{子群的判定}] \label{tm:g-60}  
     群$(G,\cdot)$的非空子集$H$只要满足以下条件，就是$G$的子群：
     \begin{itemize}
@@ -161,12 +370,12 @@
 \end{tm}
 
 \begin{proof}
-    封闭性保证$\cdot$是$H$上的二元运算。于是根据巛互生幺定理，$H$关于运算$\cdot$有幺元$e_H$。按照定义，$e_He_H = e_H$。因此按照定理\ref{tm:g-40}，$e_H = e_G$：子群的幺元就是群的幺元。
+    封闭性保证$\cdot$是$H$上的二元运算。于是根据巛互生幺定理，$H$关于运算$\cdot$有空元$e_H$。按照定义，$e_He_H = e_H$。因此按照定理\ref{tm:g-40}，$e_H = e_G$：子群的空元就是群的空元。
 \end{proof}
 
-显然群$G$的幺元构成的单元集$\{e\}$必定是群的子群。我们称其为\textbf{平凡子群}。
+显然群$G$的空元构成的单元集$\{e\}$必定是群的子群。我们称其为\textbf{平凡子群}。
 
-子群$H$的元素满足互反律，因此按照定理\ref{tm:g-50}，其中的元素也有唯一逆元。而这个逆元就是它在$G$中的逆元。
+子群$H$的元素满足互反律，因此按照定理\ref{tm:g-50}，其中的元素也有惟一逆元。而这个逆元就是它在$G$中的逆元。
 \begin{proof}
     记$a\in H$在$H, G$中的逆元分别是$n_H,n_G$，则
     $$ n_H = e\cdot n_H = (n_G\cdot a)\cdot n_H = n_G\cdot (a\cdot n_H) = n_G\cdot e = n_G.$$
@@ -174,20 +383,20 @@
 
 使用逆元的概念，我们还有更简便的判定子群的方法：
 \begin{tm}[\textbf{子群的判定}] \label{tm:g-70}   
-    设$H$是群$(G,\cdot)$的非空子集。如果$\forall\;a,b\,\in\, H$，$a^{-1}b\,\in\,H$，$H$就是$G$的子群。其中$a^{-1}$是$a$在$G$中的逆元。
+    设$H$是群$(G,\cdot)$的非空子集。如果$\forall\;a,b\,\in\, H$，$ab^{-1}\,\in\,H$，$H$就是$G$的子群。其中$b^{-1}$是$b$在$G$中的逆元。
 \end{tm}
 \begin{proof}
     $\forall \; h\,\in\,H$，依照条件，$e_G = h^{-1}h \,\in\, H$；其次，$h^{-1} = h^{-1}e_G\in H$。
     
-    首先$\forall\;a,b\,\in\, H$，$a^{-1}\,\in\, H$。因此
-    $$ ab = \left(a^{-1}\right)^{-1}b\, \in\, H. $$
+    首先$\forall\;a,b\,\in\, H$，$b^{-1}\,\in\, H$。因此
+    $$ ab = b\left(b^{-1}\right)^{-1}\, \in\, H. $$
     于是$H$对群的乘法封闭。
 
     其次，只要$a,b\,\in\, H$，就有$a^{-1}, b^{-1}\,\in\, H$。因此
-    $$ba^{-1} = \left(b^{-1}\right)^{-1}a^{-1}\,\in\, H.$$
+    $$b^{-1}a = b^{-1}\left(a^{-1}\right)^{-1}\,\in\, H.$$
     于是互反律成立：
     $$ \forall \; a,b\,\in\,H, \;\;\mbox{有}\;ba^{-1},\,a^{-1}b\,\in\,H,\;\;\mbox{使得}\quad (ba^{-1})a = a(a^{-1}b) = b. $$
-    故根据\ref{tm:g-60}判定$H$为子群。
+    故根据定理\ref{tm:g-60}判定$H$为子群。
 \end{proof}
 
 \begin{tm}\label{tm:g-80}  
@@ -196,8 +405,8 @@
     如果$H$是$G$的子群，那么它关于群中任何元素$a$的往复集总是子群，称为$H$关于$a$的\textbf{往复群}。
 \end{tm}
 \begin{proof}
-    $\forall \; a\in G$，考察$H$关于$a$的往复集$aHa^{-1}$中任两个元素：$ah_1a^{-1}$，$ah_2a^{-1}$。$ah_1a^{-1}$的逆元为$ah_1^{-1}a^{-1}$，所以
-    $$ (ah_1a^{-1})^{-1} (ah_2a^{-1}) = ah_1^{-1}a^{-1}ah_2a^{-1} = ah_1^{-1}h_2a^{-1} = a(h_1^{-1}h_2)a^{-1} \in aHa^{-1}. $$
+    $\forall \; a\in G$，考察$H$关于$a$的往复集$aHa^{-1}$中任两个元素：$ah_1a^{-1}$，$ah_2a^{-1}$。$ah_2a^{-1}$的逆元为$ah_2^{-1}a^{-1}$，所以
+    $$ (ah_1a^{-1}) (ah_2a^{-1})^{-1} = ah_1a^{-1}ah_2^{-1}a^{-1} = ah_1h_2^{-1}a^{-1} = a(h_1h_2^{-1})a^{-1} \in aHa^{-1}. $$
     因此根据定理\ref{tm:g-70}，$aHa^{-1}$是子群。
 \end{proof}
 
@@ -206,10 +415,10 @@
 \end{pp}
 \begin{proof}
     设$I$是某个非空指标集，群$G(,\cdot)$的某些子群可以用$I$来下标。考虑集合：
-    $$ H = \bigcap_{i\in I}H_i, \;\;\mbox{其中} \forall\;i\,\in\, I,\;\; H_i\leq G.$$
-    如果$H$不是空集，要证明$H\leq G$。
+    $$ H = \bigcap_{i\in I}H_i, \;\;\mbox{其中} \forall\;i\,\in\, I,\;\; H_i\subgeq G.$$
+    如果$H$不是空集，要证明$H\subgeq G$。
 
-    $\forall\;a,b\,\in\,H$，按定义，$\forall\;i\,\in\, I$，$a,b\in H_i$，于是$a^{-1}b\in H_i$。故$a^{-1}b\in H$。因此根据定理\ref{tm:g-70}，$H$是子群。
+    $\forall\;a,b\,\in\,H$，按定义，$\forall\;i\,\in\, I$，$a,b\in H_i$，于是$ab^{-1}\in H_i$。故$ab^{-1}\in H$。因此根据定理\ref{tm:g-70}，$H$是子群。
 \end{proof}
 
 \subsection{循环群}
@@ -230,7 +439,7 @@
     $$ x^{-1}y = a_1^{-n_1+m_1}a_2^{-n_2+m_2}\cdots a_k^{-n_k+m_k}\in P. $$
     于是根据定理\ref{tm:g-70}，$P$是$G$的子群。按定义$\langle X\rangle \subseteq P$。
 
-    其次，若$H\leq G$包含$X$，则$P$中这些由$X$中有限个元素生成的“单项式”显然属于$H$。因此$P\subseteq H$，从而也是所有$X\subseteq H\leq G$的子群$H$的交集的子集。这就说明$P\subseteq \langle X\rangle$。
+    其次，若$H\subgeq G$包含$X$，则$P$中这些由$X$中有限个元素生成的“单项式”显然属于$H$。因此$P\subseteq H$，从而也是所有$X\subseteq H\subgeq G$的子群$H$的交集的子集。这就说明$P\subseteq \langle X\rangle$。
 
     综上可知$P = \langle X\rangle$。
 \end{proof}
@@ -251,34 +460,7 @@ $$ e, a, a^2, \cdots, a^{m-1}.$$
 $$ \langle a\rangle = \left\{ e, a, a^2, \cdots, a^{m-1} \right\}. $$
 其他情形如何呢？我们在后面继续探讨。
 
-\subsection{群同态}
-
-群的同态是保持群的运算的映射。
-\begin{df}[\textbf{群的同态和同构}]
-    给定两群$(G_1, \phi_1)$和$(G_2, \phi_2)$。如果映射：
-    $$ \psi \;:\; G_1 \; \longrightarrow \; G_2$$
-    保持群的运算：
-    $$ \forall \; a, b\, \in \, G_1, \quad \psi(\phi_1(a,b)) = \phi_2(\psi(a), \psi(b)), $$
-    就说$\psi$是群$G_1$到$G_2$的\textbf{同态}，简称\textbf{群同态}。若同态$\psi$是单映射，就称为\textbf{单同态}；若是满映射，就称为\textbf{满同态}。若$\psi$是双射，就说它是群$G_1$到$G_2$的\textbf{同构}，简称\textbf{群同构}。群到自身的同态称为\textbf{自同态}，到自身的同构称为\textbf{自同构}。
-\end{df}
-根据映射的基本性质，$G_1$到$G_2$的单同态$\psi$就是$G_1$到它的像$\psi(G_1)$的同构。
-
-\begin{tm}
-    群同态必然把$G_1$的幺元$e_1$映射到$G_2$的幺元$e_2$。
-\end{tm}
-\begin{proof}
-\begin{align*}
-    \phi_2(\psi(e_1),\psi(e_1)) = \psi(\phi_1(e_1, e_1)) = \psi(e_1).
-\end{align*}
-所以按照定理\ref{tm:g-40}，$\psi(e_1)$就是$G_2$的幺元。
-\end{proof}
-
-群同态保持群的运算，因此，逆元经过同态还是逆元：
-\begin{align*}
-    \forall \; a\, \in \, G_1, \quad \phi_2(\psi(a^{-1}), \psi(a)) = \psi(\phi_1(a^{-1}, a)) = \psi(e_1) = e_2, \\
-    \phi_2(\psi(a), \psi(a^{-1})) = \psi(\phi_1(a, a^{-1})) = \psi(e_1) = e_2.
-\end{align*}
-也就是说，$\psi(a)^{-1} = \psi(a^{-1})$。
+\subsection{群同态基本定理}
 
 \begin{tm}[\textbf{置换群定理}]
     每个群都同构于某个对称群的子群。
@@ -289,22 +471,22 @@ $$ \langle a\rangle = \left\{ e, a, a^2, \cdots, a^{m-1} \right\}. $$
         \overrightarrow{g}\;: \; G \; &\longrightarrow \; G \\
     x \;&\longmapsto \;gx
     \end{align*}
-    由逆元定理可知，$\overrightarrow{g}$是双射，是$G$上的置换，因此是由$G$上的置换构成的对称群$\mathfrak{S}(G)$的元素。考虑映射：
+    由逆元定理可知，$\overrightarrow{g}$是双射，是$G$上的置换，因此是由$G$上的置换构成的对称群$\mathsf{S}(G)$的元素。考虑映射：
     \begin{align*}
-        L: \; G  \; &\longrightarrow \; \mathfrak{S}(G) \\
+        L: \; G  \; &\longrightarrow \; \mathsf{S}(G) \\
         g \;&\longmapsto \;\overrightarrow{g}
     \end{align*}
-    可以验证$L$是群同态，而且是单同态（$L(g)$是恒等映射说明$g = e$），即$\Ker L = \{e\}$。因此$G$同构于$\Img L$，也就是$\mathfrak{S}(G)$的子群。
+    可以验证$L$是群同态，而且是单同态（$L(g)$是恒等映射说明$g = e$），即$\Ker L = \{e\}$。因此$G$同构于$\Img L$，也就是$\mathsf{S}(G)$的子群。
 \end{proof}
 
 \begin{df}[\textbf{群同态的核}]
     设有群$(G_1, \phi_1)$和$(G_2, \phi_2)$以及$G_1$到$G_2$的同态$\psi$，则集合
     $$\;\{g\in G_1\, \mid \, \psi(g) = e_2\}$$
-    称为群同态$\psi$的\textbf{核}，记为$\Ker \psi$。其中$e_2\in G_2$是$(G_2, \phi_2)$的幺元。
+    称为群同态$\psi$的\textbf{核}，记为$\Ker \psi$。其中$e_2\in G_2$是$(G_2, \phi_2)$的空元。
 \end{df}
 群同态的核是出发群的子集，可以证明它是群，因此是子群。
 \begin{tm}[\textbf{群同态的核是子群}]
-    设有群$(G_1, \phi_1)$和$(G_2, \phi_2)$以及$G_1$到$G_2$的同态$\psi$，则$\Ker \psi\leq G_1$。
+    设有群$(G_1, \phi_1)$和$(G_2, \phi_2)$以及$G_1$到$G_2$的同态$\psi$，则$\Ker \psi\subgeq G_1$。
 \end{tm}
 \begin{proof}
     $\forall \;a,b\,\in\,\Ker \psi$，按定义：
@@ -327,7 +509,7 @@ $$ \langle a\rangle = \left\{ e, a, a^2, \cdots, a^{m-1} \right\}. $$
 \end{align*}
 根据之前的结论，群同态$f$是满同态（$\langle a\rangle$没有别的形式的元素了）。如果$f$也是单同态，就成为群同构。这说明$\langle a\rangle$作为群和$\mathbb{Z}$的性质一模一样，可以当作$\mathbb{Z}$来看待。
 
-如果$f$不是单同态，那么它的核$\Ker f$是一个群，是$\mathbb{Z}$的子群。由于$f$不是单同态，$\Ker f$至少包含一个非零元素。而根据$f$定义，如果$0\neq n\in\Ker f$，则
+如果$f$不是单同态，那么它的核$\Ker f$是一个群，是$\mathbb{Z}$的子群。由于$f$不是单同态，$\Ker f$至少包含一个非〇元素。而根据$f$定义，如果$0\neq n\in\Ker f$，则
 $$ a^n = e. $$
 于是$a^{-n} = \left(a^n\right)^{-1} = e$。即$-n\in\Ker f$。这说明$\Ker f$中必有正整数。根据整数集合的性质，$\Ker f$中有最小的正整数$m$。$\forall \; n\in\Ker f$，考虑整数的带余除法：
 $$ n = mq + r.$$
@@ -356,13 +538,12 @@ $$ H^{\text{左}} \, = \, \{aH \, \mid \, a \in G \}, \quad H^{\text{右}} \, = 
 如果$H$是$G$的子群，那么对群中任两个元素$a,b$，可以验证，“$\exists \;h\in H$，使得$ah = b$”是等价关系，称为\textbf{合同关系}。
 \begin{proof}
     逐个验证等价关系的条件。
-    
-    自反性：$\forall \; a\in G$，有$e\in H$使得$ae = a$。
-
-    对称性：$\forall \; a,b\,\in\, G$，若有$h\in H$使得$ah = b$，则$h^{-1}\in H$使得
-    $$bh^{-1} = ahh^{-1} = a.$$
-
-    传递性：$\forall \; a,b,c\,\in\, G$，若有$h_1,h_2\in H$使得$ah_1 = b,\;bh_2 = c$，则$h_1h_2\in H$使得$ah_1h_2 = bh_2 = c$。
+    \begin{itemize}
+        \item 自反性：$\forall \; a\in G$，有$e\in H$使得$ae = a$。
+        \item 对称性：$\forall \; a,b\,\in\, G$，若有$h\in H$使得$ah = b$，则$h^{-1}\in H$使得
+        $$bh^{-1} = ahh^{-1} = a.$$
+        \item 传递性：$\forall \; a,b,c\,\in\, G$，若有$h_1,h_2\in H$使得$ah_1 = b,\;bh_2 = c$，则$h_1h_2\in H$使得$ah_1h_2 = bh_2 = c$。
+    \end{itemize}
 \end{proof}
 
 这个等价关系也可以解释为“属于同一左往集”。因为$b\in aH$就是说$\exists \; h\in H$使得$ah = b$。我们说$H$除$G$的左商集构成$G$的等价类（称为\textbf{同往类}）。类似地，$H$除$G$的右商集也构成$G$的等价类。
@@ -378,7 +559,7 @@ $$ H^{\text{左}} \, = \, \{aH \, \mid \, a \in G \}, \quad H^{\text{右}} \, = 
 \end{align*}
 这个映射是自洽的。如果$aH = bH$，那么有$h\in H$使得$b = ah$，于是$b^{-1} = h^{-1}a^{-1}\in Ha^{-1}$，这说明$Hb^{-1} = Ha^{-1}$。其次，$Ha = f(a^{-1}H)$，所以$f$是满射。最后，$Ha{-1} = Hb^{-1}$说明有$h\in H$使得$b^{-1} = ha^{-1}$，即$b = ah^{-1}\in aH$，于是$aH = bH$。这说明$f$是单射。至此我们建立了$H^{\text{左}}$到$H^{\text{右}}$的双射，即$H^{\text{左}}$和$H^{\text{右}}$等势。
 
-如果$G$是有限群，那么子群$H$对应的左往集个数等于右往集个数。这个数目作为等价类个数，是群势和子群势之比，我们把这个比记为
+如果$G$是有限群，那么子群$H$对应的左往集个数等于右往集个数。由于所有往集等势，有限情况下即集合大小相等。于是，左（右）往集个数作为等价类个数，是群势和子群势之比，我们把这个比记为
 $$ [G:H] = \frac{|G|}{|H|}. $$
 换句话说，子群的势整除群的势。这个结果称为\textbf{群势定理}。
 
@@ -391,11 +572,11 @@ $$ axa^{-1} = x.$$
 $$ \mathcal{O}_x = \{ axa^{-1} \, \mid \, a\in G \}. $$
 其中元素是$x$往复得到的，称为其（往复）\textbf{同轨}。
 
-幺元$e$往复显然只会得到自己。所以$e$的轨道就是$\{e\}$，它没有同轨。
+空元$e$往复显然只会得到自己。所以$e$的轨道就是$\{e\}$，它没有同轨。
 
-我们在\ref{tm:g-80}中证明过：子群$H$的往复集还是子群，称为其往复群。这一点和左往集、右往集不同。子群的往集如果不是自己，就不是群，因为不包含幺元。
+我们在\ref{tm:g-80}中证明过：子群$H$的往复集还是子群，称为其往复群。这一点和左往集、右往集不同。子群的往集如果不是自己，就不是群，因为不包含空元。
 \begin{pp}
-    子群$H\leq G$的往集如果不是$H$，就不是子群。
+    子群$H\subgeq G$的往集如果不是$H$，就不是子群。
 \end{pp}
 \begin{proof}
     考虑$H$的左往集$aH$。我们知道$H$和$aH$要么相等，要么不相交。设$H\neq aH$，则$H\cap aH = \varnothing$。反设$e\in aH$，则有$h\in H$使得$ah = e$。于是$a = h^{-1}\in H$，$a\in H\cap aH$，矛盾！因此$e\notin aH$。
@@ -422,7 +603,7 @@ $$ \forall a\in G, \quad aH = Ha.$$
 
 从证明中可知，我们还可以把判定条件再放宽：
 \begin{tm}[\textbf{往合的判定}]\label{tm:g-121}
-    若$H\leq G$使得$\forall\; a\in G$，$aHa^{-1}\subseteq H$，那么$H$在$G$中往合。
+    若$H\subgeq G$使得$\forall\; a\in G$，$aHa^{-1}\subseteq H$，那么$H$在$G$中往合。
 \end{tm}
 \begin{proof}
     我们知道如果$\forall\; a\in G$，$aHa^{-1} = H$，那么$H$在$G$中往合。所以要证明的是$H\subseteq aHa^{-1}$。根据条件，$aHa^{-1}\subseteq H$对任意$a\in G$成立，所以$a^{-1}Ha \subseteq H$。于是$\forall \;h\in H$，有
@@ -451,14 +632,14 @@ $$ \forall a\in G, \quad aH = Ha.$$
 
     由于封闭性由定义自然得出，只需证明$\phi((aH)^{-1}, bH) \in S$。其中$(aH)^{-1}$是$aH$在$S$中关于$\phi$的逆元。按照定义有：
     $$ \forall \; a\in G, \quad \phi(aH, \; eH) = (ae)H = aH, \quad \phi(eH, \; aH) = (ea)H = aH, $$
-    所以$H = eH$是幺元。而
+    所以$H = eH$是空元。而
     $$ \forall \; a\in G, \quad  \phi(aH, \;a^{-1}H) = (aa^{-1})H = H, \quad \phi(a^{-1}H, \;aH) = (a^{-1}a)H = H, $$
     所以$aH$有逆元$a^{-1}H$。于是$\phi((aH)^{-1}, bH) = (a^{-1}b)H \in S$。这就说明$S$关于$\phi$构成群。
 \end{proof}
 
 反之，如果$H$除$G$的左商集和右商集重合，那么也可以推出往合性质。
 \begin{tm}
-    若$H\leq G$的左商集和右商集是同一个集合，则$H$在$G$中往合。
+    若$H\subgeq G$的左商集和右商集是同一个集合，则$H$在$G$中往合。
 \end{tm}
 \begin{proof}
     如果左商集和右商集是同一个集合，那么对任意$a\in G$，都有$b\in G$使得$aH = Hb$。也就是说$a\in aH = Hb$。这会导致$a\in Hb\cap Ha$，即$Ha$和$Hb$交集非空。这说明$Ha = Hb$，从而$aH = Hb = Ha$。这就说明$H$在$G$中往合。
@@ -472,7 +653,7 @@ $$ \forall a\in G, \quad aH = Ha.$$
 \begin{proof}
     $\forall \; a\,\in\,G$，考虑$x\in \Ker\varphi$，计算$axa^{-1}$经过$\varphi$的像：
     $$ \varphi(axa^{-1}) = \varphi(a)\varphi(x)\varphi(a^{-1}) = \varphi(a)e'\varphi(a)^{-1} = \varphi(a)\varphi(a)^{-1} = e'.$$
-    其中$e'$是$G'$的幺元。这说明$axa^{-1}\in\Ker\varphi$。因此$a(\Ker\varphi)a^{-1}\subseteq \Ker\varphi$。而同理可推出$a^{-1}xa\in\Ker\varphi$，即$x\in a(\Ker\varphi)a^{-1}$，于是$a(\Ker\varphi)a^{-1}\subseteq\Ker\varphi$。
+    其中$e'$是$G'$的空元。这说明$axa^{-1}\in\Ker\varphi$。因此$a(\Ker\varphi)a^{-1}\subseteq \Ker\varphi$。而同理可推出$a^{-1}xa\in\Ker\varphi$，即$x\in a(\Ker\varphi)a^{-1}$，于是$a(\Ker\varphi)a^{-1}\subseteq\Ker\varphi$。
     综上即有
     $$\forall \; a\,\in\,G,\quad \Ker\varphi = a(\Ker\varphi)a^{-1}.$$
     因此根据定理\ref{tm:g-120}，$\Ker \varphi$在$G$中往合。
@@ -504,7 +685,7 @@ $$ \forall a\in G, \quad aH = Ha.$$
     \begin{align*}
         \psi(ab) = (ab)H = (aH)(bH) = \psi(a)\psi(b).
     \end{align*}
-    且显然是满同态。它的核由使得$\psi(a)$为商群的幺元$H$的群元素$a$构成。这要求$aH = H$，也就是$a\in H$。另一方面，$\forall \; a\,\in\,H$，$\psi(a) = aH = H$。综上可知，$H$就是群同态$\psi$的核。
+    且显然是满同态。它的核由使得$\psi(a)$为商群的空元$H$的群元素$a$构成。这要求$aH = H$，也就是$a\in H$。另一方面，$\forall \; a\,\in\,H$，$\psi(a) = aH = H$。综上可知，$H$就是群同态$\psi$的核。
 \end{proof}
 
 再次来看循环群$\langle a\rangle$的例子。考虑之前的群同态$f:\;n\mapsto a^n$，它要么是同构，要么其核为$m\mathbb{Z}$形式。后一种情况下，由于$f$是满同态，所以$\Img f = \langle a\rangle$，于是根据群同态基本定理，$\langle a\rangle$同构于$m\mathbb{Z}$除$\mathbb{Z}$的商群：
@@ -534,7 +715,7 @@ $$ \forall \; g, \, h \in S, \;\; \forall \; x \in S,\quad g(h(x)) = (gh)(x).  $
 
 不过，现映射让$g$在$S$中显相，不表示$g$能让$S$中所有元素都“动起来”。如果$g\in G$施于$x$必然得到另一个元素（$g(x)\neq x$，$g$没有不动点），那么就说$g$\textbf{无定}。如果现映射能让所有的$g\neq e$都无定，就说它\textbf{行健}，群$G$在$S$上显现\textbf{行相}或\textbf{无定相}。行健必然有效，反之不然。行相必然是明相，反之不然。
 
-另一方面，我们可以这样衡量现映射的效果：如果$\forall x, y \in S$，总有$g\in G$使得$g(x) = y$，就说现映射\textbf{贯通}（用$G$贯通$S$），能让$S$中任意两点贯通，$G$在$S$上显现\textbf{通相}。而如果这样的$g$是唯一的，就说现映射\textbf{得宜}，$G$在$S$上显现\textbf{实相}。这时群元素和集合元素得到完美恰当的匹配。现映射得宜，当且仅当它行健且贯通。
+另一方面，我们可以这样衡量现映射的效果：如果$\forall x, y \in S$，总有$g\in G$使得$g(x) = y$，就说现映射\textbf{贯通}（用$G$贯通$S$），能让$S$中任意两点贯通，$G$在$S$上显现\textbf{通相}。而如果这样的$g$是惟一的，就说现映射\textbf{得宜}，$G$在$S$上显现\textbf{实相}。这时群元素和集合元素得到完美恰当的匹配。现映射得宜，当且仅当它行健且贯通。
 
 我们说$G$在$x\in S$上显现的\textbf{轨迹}为：
 $$ \mathcal{O}_G(x) = \{g(x) \, \mid \, g\in G\}.$$
@@ -542,7 +723,7 @@ $$ \mathcal{O}_G(x) = \{g(x) \, \mid \, g\in G\}.$$
 
 $U\subseteq S$\textbf{经过}$\boldsymbol{G}$\textbf{不变}，指：
 $$ G(U) := \{g(x) \, \mid \, g\in G,\, x\in U\} = U. $$
-每条轨迹作为子集，都经过$G$不变，且被$G$贯通。反之，经过$G$不变的子集必然可以划分为轨迹的不交并集。某个元素$x\in S$如果经过$G$不变，就称为（某个显现映射下）$\boldsymbol{G}$\textbf{定元}。它构成单个元素的轨迹，也就是一个定点。$G$定元的集合称为$S$中的$\boldsymbol{G}$\textbf{定集}。
+每条轨迹作为子集，都经过$G$不变，且被$G$贯通。反之，经过$G$不变的子集必然可以划分为轨迹的不交并集。某个元素$x\in S$如果经过$G$不变，就称为（某个显现映射下）$\boldsymbol{G}$\textbf{定元}。它构成单个元素的轨迹，也就是一个定点。$G$定元的集合称为$S$中的$\boldsymbol{G}$\textbf{定元集}。
 
 如果$g(x) = x$，就说$x$是$g$的\textbf{不动点}，也称$g$\textbf{定元}。给定$x$，使得$g(x) = x$的$g\in G$构成$G$的子群：
 $$ G_x = \{g\in G \, \mid \, g(x)= x\}, $$
@@ -642,10 +823,10 @@ $$ G^{\text{心}} = \{z\in G \, \mid \, \forall g\in G, \; zg = gz\}.$$
 
 $S$的交心集不一定包括$S$，因为$S$中元素未必与其他元素都交换。如果$S$中任何两个元素都交换，就说$S$交心，其交心集包括$S$。如果$S$是交换群，那么不仅其交心群包括它，而且它在其中往合。
 \begin{tm}
-    若子群$H\leq G$是交换群，则它在其交心群中往合，是其中心的子群。
+    若子群$H\subgeq G$是交换群，则它在其交心群中往合，是其中心的子群。
 \end{tm}
 \begin{proof}
-    首先证明$H \leq C_G(H)$。由于$H$是交换群，$\forall x, y\in H$，$xy = yx$。这说明$x\in C_G(H)$。于是$H\subseteq C_G(H)$，$H\leq C_G(H)$。
+    首先证明$H \subgeq C_G(H)$。由于$H$是交换群，$\forall x, y\in H$，$xy = yx$。这说明$x\in C_G(H)$。于是$H\subseteq C_G(H)$，$H\subgeq C_G(H)$。
 
     再证明$H$在$C_G(H)$中往合。$\forall x\in C_G(H)$，按定义$\forall h\in H$，$xh = hx$。因此$xH = Hx$。即是说$H$在$C_G(H)$中往合。不仅如此，由于$H$中任何元素都和$C_G(H)$中所有元素交换，因此必然是$C_G(H)$的心元。这说明$H$是$C_G(H)$的心群的子群。
 \end{proof}
@@ -669,11 +850,11 @@ $S$的交心集不一定包括$S$，因为$S$中元素未必与其他元素都�
     于是$x^{-1}y\in \text{合}_G(S)$。按照定理\ref{tm:g-70}，$\text{合}_G(S)$是子群。
 \end{proof}
 
-一般集合$S$的交往集不一定包括$S$，因为$S$不一定是子群，对群运算不封闭。换做子群$H$，情况就不同了。首先，若$x\in H$，则$xH = H = Hx$。所以$x\in\text{合}_G(H)$。也就是说，$H\subseteq\text{合}_G(H)$，$H\leq\text{合}_G(H)$。不仅如此，只要$x\in \text{合}_G(H)$，那么按定义$xH = Hx$。这说明$H$在$\text{合}_G(H)$中往合。
+一般集合$S$的交往集不一定包括$S$，因为$S$不一定是子群，对群运算不封闭。换做子群$H$，情况就不同了。首先，若$x\in H$，则$xH = H = Hx$。所以$x\in\text{合}_G(H)$。也就是说，$H\subseteq\text{合}_G(H)$，$H\subgeq\text{合}_G(H)$。不仅如此，只要$x\in \text{合}_G(H)$，那么按定义$xH = Hx$。这说明$H$在$\text{合}_G(H)$中往合。
 \begin{pp}
-    若$H \leq G$，则$H$是其交往群的往合子群。
+    若$H \subgeq G$，则$H$是其交往群的往合子群。
 \end{pp}
-换句话说，交往群就是按“$H$在其中往合”这个标准来收集群元素的。所以，只要$H$在$G$的某个子群$K$中往合，那么$\forall x\in K$，$xH = Hx$。于是$x\in \text{合}_G(H)$，也就是说$K\subseteq \text{合}_G(H)$，$K\leq \text{合}_G(H)$。换句话说，在所有使$H$在其中往合的群里，$\text{合}_G(H)$是“最大的”。其他令$H$在其中往合的群都是其子群。如果$H$在$G$中往合，那么其交往群就是$G$。
+换句话说，交往群就是按“$H$在其中往合”这个标准来收集群元素的。所以，只要$H$在$G$的某个子群$K$中往合，那么$\forall x\in K$，$xH = Hx$。于是$x\in \text{合}_G(H)$，也就是说$K\subseteq \text{合}_G(H)$，$K\subgeq \text{合}_G(H)$。换句话说，在所有使$H$在其中往合的群里，$\text{合}_G(H)$是“最大的”。其他令$H$在其中往合的群都是其子群。如果$H$在$G$中往合，那么其交往群就是$G$。
 
 交心群和交往群都是从集合出发构造子群的手段。对比交心群和交往群，交心群的要求更严格，交往群的要求更宽松。任何集合的交心群总是交往群的子群。而把单个元素视为集合的话，其交心群就是其交往群。
 
@@ -681,7 +862,7 @@ $S$的交心集不一定包括$S$，因为$S$中元素未必与其他元素都�
     任意集合$S$的交心群在其交往群中往合。
 \end{pp}
 \begin{proof}
-    设有$S\subseteq G$。给定$x\in C_G(S)$，按定义$\forall s\in S, xs = sx$，所以$xS = Sx$，因此$x\in \text{合}_G(S)$。这说明$C_G(S)\subseteq \text{合}_G(S)$。我们知道两者都是子群，因此$C_G(S)\leq \text{合}_G(S)$。
+    设有$S\subseteq G$。给定$x\in C_G(S)$，按定义$\forall s\in S, xs = sx$，所以$xS = Sx$，因此$x\in \text{合}_G(S)$。这说明$C_G(S)\subseteq \text{合}_G(S)$。我们知道两者都是子群，因此$C_G(S)\subgeq \text{合}_G(S)$。
 
     对任意$x\in \text{合}_G(S)$，我们希望证明$xC_G(S)x^{-1} \subseteq C_G(S)$。换句话说，我们希望证明$\forall\;c\in C_G(S)$，$xcx^{-1} \in C_G(S)$。按照$C_G(S)$的定义，就是要证明：
     $$ \forall c \in C_G(S), \forall s \in S, xcx^{-1}s = sxcx^{-1}. $$
@@ -700,7 +881,7 @@ $S$的交心集不一定包括$S$，因为$S$中元素未必与其他元素都�
 为了方便记忆，我们有如下口诀：
 
 \vspace{16pt}
-{\Large 藏，往复自合也。心，交换自如也。群心为藏、为群，曰心藏、心群。交心为群，往合亦为群。交心为往合之藏。}
+{\Large 藏，往复自合也。心，交换自如也。群心为藏、为群，曰心藏、心群。交心为群，交往亦为群。交心为交往之藏。}
 
 \vspace{16pt}
 
@@ -741,9 +922,12 @@ $$
 也就是说，$G$的中心群势为$p$的倍数。
 \end{et}
 
-
-
 \subsection{Sylow定理} % TODO
 
+\chapter{寰的性质}
+
+\chapter{整寰的性质}
+
+\chapter{域的性质}
 
 \end{document}
