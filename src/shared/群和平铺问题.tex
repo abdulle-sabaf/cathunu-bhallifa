@@ -1,7 +1,7 @@
 \documentclass[12pt,UTF8,fontset=none]{ctexbook}
 
 % 导入设定
-\input{../shared/settings_test2}
+\input{../shared/settings-v2}
 \input{../shared/settings-alg}
 \input{../shared/tikz-assets}
 
@@ -97,7 +97,7 @@ A = \begin{bmatrix}
     \sin{\theta} & \cos{\theta}
 \end{bmatrix} = R_{\theta}.
 \]
-即$R_{\theta} = S_{\frac{\theta}{2}}\circ S\left(0\right)$。直观来说，就是先以$x$轴为对称轴方向反射，再以$\mathbf{w}_{\theta}$为对称轴方向反射，就得到逆时针旋转$\theta$的效果。
+即$R_{\theta} = S_{\frac{\theta}{2}}\circ S_0$。直观来说，就是先以$x$轴为对称轴方向反射，再以$\mathbf{w}_{\theta}$为对称轴方向反射，就得到逆时针旋转$\theta$的效果。
 
 容易证明，
 \begin{tm}[正交群]
@@ -150,7 +150,7 @@ $\mathsf{T}(n)$中，沿向量$\mathbf{v}$的平移变换可以记为$\tau_{\mat
     \end{align*}
 \end{proof}
 
-$f(\mathbf{x})=A\mathbf{x}+\mathbf{b}$可以写为$f(\mathbf{x})=\sigma(\mathbf{x})+\mathbf{b}=(\tau(\mathbf{b})\circ \sigma((\mathbf{x}))$，其中$\sigma$是正交变换。所以我们可以把$\mathsf{B}(n)$写为：
+$f(\mathbf{x})=A\mathbf{x}+\mathbf{b}$可以写为$f(\mathbf{x})=\sigma(\mathbf{x})+\mathbf{b}=(\tau_\mathbf{b}\circ \sigma)(\mathbf{x})$，其中$\sigma$是正交变换。所以我们可以把$\mathsf{B}(n)$写为：
 \[
   \mathsf{B}(n) \; = \; \mathsf{T}(n)\mathsf{O}(n) = \{\tau \sigma \,|\,\tau\in\mathsf{T}(n),\,\sigma\in\mathsf{O}(n)\}. 
 \]

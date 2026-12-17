@@ -1,0 +1,2735 @@
+\documentclass[12pt,UTF-8]{ctexbook}
+
+% 导入设定
+\input{../shared/settings-v2}
+\input{../shared/settings-alg}
+\input{../shared/settings-cat}
+\input{../shared/tikz-assets.tex}
+\geometry{a4paper,top=3.33cm, bottom=3.43cm, left=2.5cm, right=2.5cm, 
+            headheight=15pt, includehead}
+
+
+\begin{document}
+
+\chapter{范畴}
+
+范畴是对“外在关系”的抽象。范畴讨论的是“抽去了一切内在后，外在关系如何表现”。代数结构中有大量的对象间关系，它们并不依赖本身的定义，而是依赖相互间的关系。这些关系就决定了它们的一些性质。把这些关系剥离出它们的对象，把它们单纯作为关系本身进行审视，就是范畴论的内容。
+
+范畴是很抽象的概念。为了让它和集合的概念兼容，方便我们同时讨论范畴与集合，范畴的定义有几种。我们先定义一种： % 这里使用局部小范畴的定义，\CatObj_X为类，\CatHom_X(A,B)为集合。
+\begin{df}
+    一个范畴$X$由一些对象和这些对象间的映元构成。我们用$\CatObj_X$指这些对象的全体，$\CatHom_X$指对象之间的全体映元。
+
+    给定$X$的对象$A,B$，从$\CatHom_X$总能分出集合$\CatHom_X(A,B)$。集合$\CatHom_X(A,B)$称为$A$到$B$的\textbf{映元集合}，它的元素称为$A$到$B$的\textbf{映元}。
+
+    $A$到$B$的映元是对“$A,B$之间的关系”的抽象。对象$A,B$可以以很多方式关联，产生联系。而$A$到$B$的映元是满足以下条件的关系：
+    \begin{enumerate}
+        \item 每个映元$f$有唯一的来源和指向，分别是范畴里的确定对象，记为$f:A\rightarrow B$。只要$A\neq A'$或$B\neq B'$，$\CatHom_X(A,B)$和$\CatHom_X(A',B')$就不会有公共的映元。
+        \item $\CatHom_X$中有一个映射$\CatCom_X: \CatHom_X(A,B)\times \CatHom_X(B,C)\longrightarrow \CatHom_X(A,C)$，称为范畴$X$的\textbf{复合映射}。它满足\textbf{结合律}：
+        \begin{align*}
+            \forall\,A,B,C,D\in\CatObj_X,\quad\forall\,f\in \CatHom_X(A,B),\,&g\in \CatHom_X(B,C),\,h\in \CatHom_X(C,D), \\
+             \CatCom_X(\CatCom_X(f,g),h) &= \CatCom_X(f,\CatCom_X(g,h)).
+        \end{align*}
+        \item 对$\CatObj_X$中任意$A$，$\CatHom_X(A,A)$中有一个映元，称为对象$A$的\textbf{恒等映元}，记为$e_A$。它满足\textbf{恒等律}：
+        \begin{align*}
+            \forall\,A,B\in\CatObj_X,\quad&\forall \, f\in \CatHom_X(A,B), \\
+            \CatCom_X(f, e_B) &= f, \quad \CatCom_X(e_A, f) = f. 
+        \end{align*}
+    \end{enumerate}
+\end{df}
+
+从定义出发立刻可以得到：
+\begin{tm}
+    恒等映元唯一。
+\end{tm}
+\begin{proof}
+    若$e_A,e_A'$都是某个范畴里的对象$A$的恒等映元。那么：
+    $$ e_A = \CatCom_X(e_A, e_A') = e_A'. $$
+\end{proof}
+
+如果想具体感受范畴的“样子”，可以把范畴的对象想象为一个个的点，而各个映元就是点到点的箭，箭头从来源点指向目标点。因此，在不至于混淆或误解的情况下，如果要讨论范畴$X$的某个对象$A$，我们常常会记为$A\in\CatObj_X$或更简单地记为$A\in X$；如果要讨论两个对象$A,B$间的映元$f$，我们常常会记为$A\xlongrightarrow{f}B$。
+
+可以看出，以上定义的范畴以及其中的映元，反映了我们在以往学习中经常遇到的一些对象的共性。于是我们还可以进一步定义：
+\begin{df}
+    设有范畴$X$的对象$A,B$，设$f\in \CatHom_X(A,B)$。如果有$g\in \CatHom_X(B,A)$，使得：
+    \[ \CatCom_X(f,g) = e_A,\quad\CatCom_X(g,f) = e_B,   \]
+    就说$g$是$f$的\textbf{逆映元}，而$f$是$A$到$B$的\textbf{可逆映元}。这时我们说$A,B$\textbf{同构}，记为$A\cong B$。$f,g$都可以称为$A,B$间的\textbf{同构}。
+\end{df}
+
+\begin{tm}
+    逆映元唯一。
+\end{tm}
+\begin{proof}
+    若$g,g'\in\CatHom_X(B,A)$都是$f\in \CatHom_X(A,B)$的逆映元，则：
+    \[ g = \CatCom_X(g,e_A) = \CatCom_X(g,\CatCom_X(f,g')) = \CatCom_X(\CatCom_X(g,f),g') = \CatCom_X(e_B,g') = g'. \]
+\end{proof}
+
+因此我们也可以把$f$的逆映元记为$f^{-1}$，简称为它的逆。
+
+一些例子：
+
+% 集合范畴\CatSet
+\begin{ex}[集合范畴]
+    所有集合构成的范畴，记为$\CatSet$。
+    \begin{itemize}
+        \item 对象：所有集合，即$\CatObj_{\CatSet}$里的对象$A,B,C,\cdots$是一个个的集合。
+        \item 映元集合：$\forall\, A,B\in\CatObj_{\CatSet}$，$\CatHom_{\CatSet}(A,B)$是从$A$到$B$的所有映射构成的集合。
+        \item 复合映射：映射的复合。若$f\in\CatHom_{\CatSet}(A,B)$，$g\in\CatHom_{\CatSet}(B,C)$，则$\CatCom_{\CatSet}(f,g) = g\circ f$，即先经$f$后经$g$的映射。
+        \item 恒等映元：$e_A$是集合$A$上的恒等映射，即$\forall\, x\in A$，$e_A(x) = x$。
+    \end{itemize}
+    结合律和恒等律就是映射复合的结合律和恒等映射的性质。\\
+    \textbf{注意}：集合的映射按传统记法，先后顺序是从右到左。而映元的复合则按从左到右记录。
+\end{ex}
+
+\begin{ex}[基点集合范畴]
+    基点集合范畴与集合范畴的区别是要求所有集合都包含特定元素$x$。这样的集合构成的范畴记为$\CatSet^x$。$x$称为范畴的\textbf{基点}。
+    \begin{itemize}
+        \item 对象：所有包含$x$的集合。
+        \item 映元集合：$\forall\, A,B\in\CatObj_{\CatSet^x}$，$\CatHom_{\CatSet^x}(A,B)$是从$A$到$B$所有满足$f(x) = x$的映射构成的集合。
+        \item 复合映射：映射的复合。若$f\in\CatHom_{\CatSet^x}(A,B)$，$g\in\CatHom_{\CatSet^x}(B,C)$，则$\CatCom_{\CatSet^x}(f,g) = g\circ f$。$g(f(x)) = g(x) = x$，因此契义。
+        \item 恒等映元：$e_A$是集合$A$上的恒等映射，即$\forall\, a\in A$，$e_A(a) = a$。可以验证$e_A(x)=x$，因此契义。
+    \end{itemize}
+    容易验证基点集合范畴里的映元（映射）满足结合律和恒等律，也就是映射复合的结合律和恒等映射的性质。
+\end{ex}
+
+\begin{ex}[群范畴]
+    所有群构成的范畴，记为$\CatGrp$。
+    \begin{itemize}
+        \item 对象：所有群。即$\CatObj_{\CatGrp}$里的对象是各种各样的群。
+        \item 映元集合：$\forall\, G,H\in\CatObj_{\CatGrp}$，$\CatHom_{\CatGrp}(G,H)$是从群$G$到群$H$的所有群同态。
+        \item 复合映射：群同态的复合。若$\varphi\in\CatHom_{\CatGrp}(G,H)$，$\psi\in\CatHom_{\CatGrp}(H,K)$，则$\CatCom_{\CatGrp}(\varphi,\psi) = \psi\circ\varphi$。两个群同态的复合仍是群同态。
+        \item 恒等映元：$e_G$是群$G$上的恒等同态，即$\forall\, g\in G$，$e_G(g) = g$。
+    \end{itemize}
+\end{ex}
+
+\begin{ex}[交换群范畴]
+    所有群构成的范畴，记为$\overset{\leftrightarrow}{\CatGrp}$。
+    \begin{itemize}
+        \item 对象：所有交换群。
+        \item 映元集合：$\forall\, G,H\in\CatObj_{\overset{\leftrightarrow}{\CatGrp}}$，$\CatHom_{\overset{\leftrightarrow}{\CatGrp}}(G,H)$是从交换群$G$到交换群$H$的所有群同态。
+        \item 复合映射：群同态的复合。若$\varphi\in\CatHom_{\overset{\leftrightarrow}{\CatGrp}}(G,H)$，$\psi\in\CatHom_{\overset{\leftrightarrow}{\CatGrp}}(H,K)$，则$\CatCom_{\overset{\leftrightarrow}{\CatGrp}}(\varphi,\psi) = \psi\circ\varphi$。两个群同态的复合仍是群同态。
+        \item 恒等映元：$e_G$是交换群$G$上的恒等同态，即$\forall\, g\in G$，$e_G(g) = g$。
+    \end{itemize}
+\end{ex}
+
+\begin{ex}[含幺寰范畴]
+所有含幺寰构成的范畴，记为$\CatRing$。
+    \begin{itemize}
+        \item 对象：所有含幺寰（即有乘法幺元的寰）。
+        \item 映元集合：$\forall\, R,S\in\CatObj_{\CatRing}$，$\CatHom_{\CatRing}(R,S)$是从寰$R$到寰$S$的所有寰同态（保持加法、乘法和幺元）。
+        \item 复合映射：寰同态的复合。
+        \item 恒等映元：含幺寰上的恒等同态。
+    \end{itemize}
+    所有的交换含幺寰也构成范畴，记为$\overset{\leftrightarrow}{\CatRing}$。
+\end{ex}
+
+\begin{ex}[有邻空间范畴]
+    所有有邻空间构成的范畴，记为$\CatTop$。
+    \begin{itemize}
+        \item 对象：所有有邻空间，即配备了邻则，可以讨论邻域和连续的空间。
+        \item 映元集合：$\forall\, X,Y\in\CatObj_{\CatTop}$，$\CatHom_{\CatTop}(X,Y)$是从$X$到$Y$的所有连续映射构成的集合。
+        \item 复合映射：连续映射的复合。两个连续映射的复合仍是连续映射。
+        \item 恒等映元：有邻空间上的恒等映射，它显然是连续的。
+    \end{itemize}
+\end{ex}
+
+\begin{ex}[潜序集范畴]
+    给定潜序集$(P,\preceq)$，可以构造一个范畴，记为$\CatOrd_P$。
+    \begin{itemize}
+        \item 对象：$P$的元素。即$\CatObj_{\CatOrd_P} = P$，对象集合就是$P$。
+        \item 映元集合：$\forall\, a,b\in P$，
+        \[\CatHom_{\CatOrd_P}(a,b) = \begin{cases} \{*\} & \text{若}\;a\preceq b \\ \varnothing & \text{若}\;a\not\preceq b\end{cases}\]
+        即当$a\preceq b$时，$a$到$b$恰有一个映元；否则没有映元。
+        \item 复合映射：由潜序的传递性保证。若$\alpha\in\CatHom_{\CatOrd_P}(a,b)$，$\beta\in\CatHom_{\CatOrd_P}(b,c)$，则$a\preceq b$且$b\preceq c$，由传递性$a\preceq c$，故$\CatHom_{\CatOrd_P}(a,c)$非空，其中唯一的元素即为$\CatCom_{\CatOrd_P}(\alpha,\beta)$。
+        \item 恒等映元：由潜序的自返性保证。$\forall\, a\in P$，$a\preceq a$，故$\CatHom_{\CatOrd_P}(a,a)$中有唯一元素，即为$e_a$。
+    \end{itemize}
+    结合律自动满足，因为任意两个可复合的映元的复合结果都是目标映元集合中的唯一元素。\\
+    \textbf{注意}：$\CatOrd_P$并非所有潜序集的范畴，而是由特定的某个集合生成的范畴。
+\end{ex}
+
+\begin{ex}[单对象范畴]
+    只含一个对象的范畴称为\textbf{单对象范畴}。设范畴$X$的唯一对象为$x$。此时：
+    \begin{itemize}
+        \item $\CatObj_X = \{x\}$。
+        \item 所有映元都在$\CatHom_X(x,x)$中。
+        \item 复合映射$\CatCom_X: \CatHom_X(x,x)\times\CatHom_X(x,x)\to\CatHom_X(x,x)$是一个二元运算。
+        \item 恒等映元$e_x$是该运算的恒等元。
+    \end{itemize}
+    结合律和恒等律恰好说明$(\CatHom_X(x,x),\CatCom_X, e_x)$是屮。反过来，任何一个屮都可以看作一个单对象范畴。因此，单对象范畴就是"用范畴语言表述的屮"。
+\end{ex}
+
+\begin{ex}[离散范畴]
+给定一个集合$S$，可以构造一个范畴，记为$\CatSan_S$，称为$S$上的\textbf{离散范畴}：
+\begin{itemize}
+\item 对象：$S$的元素。即$\CatObj_{\CatSan_S} = S$。
+\item 映元集合：$\forall\, a,b\in S$，
+\[\CatHom_{\CatSan_S}(a,b) = \begin{cases} \{e_a\} & \text{若}\;a = b \\ \varnothing & \text{若}\;a \neq b\end{cases}\]
+即每个对象只有自己的恒等映元，不同对象之间没有映元。
+\item 复合映射和恒等律：唯一可能的复合是$\CatCom_{\CatSan_S}(e_a, e_a) = e_a$，恒等律自动满足。
+\end{itemize}
+离散范畴是“只有对象、没有非平凡关系”的范畴。结合律显然成立。\\
+\textbf{注意}：离散范畴是一种“很小”的范畴，方便理解。它并非所有集合的范畴，而是由特定集合生成的。
+\end{ex}
+
+\begin{ex}[平直空间范畴]
+    给定域$\mathbb{K}$，所有$\mathbb{K}$上的平直空间构成的范畴，记为$\CatVec_{\mathbb{K}}$。
+    \begin{itemize}
+        \item 对象：所有$\mathbb{K}$上的平直空间。即$\CatObj_{\CatVec_{\mathbb{K}}}$是所有$\mathbb{K}$系数平直空间构成的类。
+        \item 映元集合：$\forall\, \mathbb{V},\mathbb{W}\in\CatObj_{\CatVec_{\mathbb{K}}}$，$\CatHom_{\CatVec_{\mathbb{K}}}(\mathbb{V},\mathbb{W})$是从$\mathbb{V}$到$\mathbb{W}$的所有直同态构成的集合。即：
+        \[\CatHom_{\CatVec_{\mathbb{K}}}(\mathbb{V},\mathbb{W}) = \mathcal{L}(\mathbb{V},\mathbb{W}).\]
+        \item 复合映射：直同态的复合。若$T\in\CatHom_{\CatVec_{\mathbb{K}}}(\mathbb{V},\mathbb{W})$，$S\in\CatHom_{\CatVec_{\mathbb{K}}}(\mathbb{W},\mathbb{U})$，则$\CatCom_{\CatVec_{\mathbb{K}}}(T,S) = S\circ T$。两个直同态的复合仍是直同态。
+        \item 恒等映元：$e_{\mathbb{V}}$是平直空间$\mathbb{V}$上的恒等映射，即$\forall\, v\in\mathbb{V}$，$e_{\mathbb{V}}(v) = v$。它显然是直同态。
+    \end{itemize}
+    结合律和恒等律由映射复合的结合律和恒等映射的性质直接得到。
+
+    在此范畴中，可逆映元恰好是双射，即平直空间之间的直同构。
+\end{ex}
+
+\begin{ex}[可测空间范畴]
+    所有可测空间构成的范畴，记为$\CatMes$。
+    \begin{itemize}
+        \item 对象：所有可测空间$(X,\mathcal{A})$，其中$X$是集合，$\mathcal{A}$是$X$上的知集。
+        \item 映元集合：$\forall\, (X,\mathcal{A}),(Y,\mathcal{B})\in\CatObj_{\CatMes}$，$\CatHom_{\CatMes}((X,\mathcal{A}),(Y,\mathcal{B}))$是所有可测映射$f:X\to Y$（即$\forall\, B\in\mathcal{B}$，$f^{-1}(B)\in\mathcal{A}$）构成的集合。
+        \item 复合映射：可测映射的复合。两个可测映射的复合仍是可测映射。
+        \item 恒等映元：可测空间上的恒等映射。
+    \end{itemize}
+\end{ex}
+
+\begin{ex}[变迁核范畴]
+    所有可测空间之间以变迁核为映元构成的范畴，记为$\CatMark$。
+    \begin{itemize}
+        \item 对象：所有可测空间。
+        \item 映元集合：$\forall\, (X,\mathcal{A}),(Y,\mathcal{B})\in\CatObj_{\CatMark}$，$\CatHom_{\CatMark}((X,\mathcal{A}),(Y,\mathcal{B}))$是从$(X,\mathcal{A})$到$(Y,\mathcal{B})$的所有变迁核$K$，即满足以下条件的映射$K: X\times\mathcal{B}\to[0,1]$：
+        \begin{enumerate}
+        \item $\forall\, x\in X$，$K(x,\cdot)$是$(Y,\mathcal{B})$上的概率测度；
+        \item $\forall\, B\in\mathcal{B}$，$K(\cdot,B)$是$(X,\mathcal{A})$上的可测映射。
+        \end{enumerate}
+        \item 复合映射：变迁核的复合。若$K\in\CatHom_{\CatMark}((X,\mathcal{A}),(Y,\mathcal{B}))$，$L\in\CatHom_{\CatMark}((Y,\mathcal{B}),(Z,\mathcal{C}))$，则：
+        \[\CatCom_{\CatMark}(K,L)(x,C) = \int_Y K(x,\di{y})\, L(y,C),\quad \forall\, x\in X,\,C\in\mathcal{C}.\]
+        \item 恒等映元：$(X,\mathcal{A})$上的恒等映元是瞬元核：$e_X(x,A) = \mathbf{1}_A(x)$。
+    \end{itemize}
+\end{ex}
+
+\begin{ex}[境范畴]
+给定含幺寰$R$，所有左$R$-境构成的范畴，记为$\CatMod_R$。
+\begin{itemize}
+\item 对象：所有左$R$-境。
+\item 映元集合：$\forall\, M,N\in\CatObj_{\CatMod_R}$，$\CatHom_{\CatMod_R}(M,N)$是从$M$到$N$的所有$R$-境同态构成的集合。
+\item 复合映射：$R$-境同态的复合。
+\item 恒等映元：$R$-境上的恒等同态。
+\end{itemize}
+所有交换寰上的境也构成范畴。\\
+而当$R$是域$\mathbb{K}$时，$\CatMod_{\mathbb{K}}$就是$\mathbb{K}$上平直空间构成的范畴$\CatVec_{\mathbb{K}}$。
+\end{ex}
+
+\begin{ex}[链复形范畴]
+给定含幺寰$R$，所有$R$-境的链复形构成的范畴，记为$\CatChC_R$。
+\begin{itemize}
+\item 对象：所有$R$-境的链复形，即一列$R$-境$\{C_n\}_{n\in\mathbb{Z}}$和一列$R$-境同态$\partial_n: C_n\to C_{n-1}$，满足$\CatCom_{\CatMod_R}(\partial_{n+1},\partial_n) = 0$。
+\item 映元集合：两个链复形之间的链映射（与边缘算子交换的逐层$R$-境同态族）构成的集合。
+\item 复合映射：链映射的逐层复合。
+\item 恒等映元：逐层恒等同态构成的链映射。
+\end{itemize}
+\end{ex}
+
+以上的例子给出了一些具体的范畴的说明，但还不够直观。如何直接表现一个范畴长什么样子呢？我们采用连线图的方式来表现它。下面是几种表示方法。范畴的对象往往用点表示，或者直接用它的名称表示（但实际理解为一个点，只是不画出来）。映元是对象之间的连线箭头，从一点指向另一点。
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\cx{1.8}
+        \begin{scope}[shift={(0*\cx*\dx,0)}, >=Stealth]
+            \def\ds{4 pt}
+            \fill (0,0) circle (\ds) node[below] {$A$};
+            \fill (0,\dy) circle (\ds) node[above left] {$B$};
+            \fill (\dx,\dy) circle (\ds) node[above right] {$C$};
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,0) -- (0,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) to[bend right=35] (0,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) to[bend left=35] (0,\dy);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,\dy) to[bend left=35] (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,\dy) to[bend right=25] (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,\dy) -- (\dx,\dy);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,0) -- (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) to[bend right=35] (\dx,\dy);
+        \end{scope}
+        \begin{scope}[shift={(1*\cx*\dx,0)}, >=Triangle]
+            \def\ds{0.27 cm}
+            \draw (0,0) circle (\ds) node {$A$};
+            \draw (0,\dy) circle (\ds) node {$B$};
+            \draw (\dx,\dy) circle (\ds) node {$C$};
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,0) -- (0,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) to[bend right=35] (0,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) to[bend left=35] (0,\dy);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,\dy) to[bend left=35] (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,\dy) to[bend right=25] (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,\dy) -- (\dx,\dy);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,0) -- (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) to[bend right=35] (\dx,\dy);
+        \end{scope}
+        \begin{scope}[shift={(2*\cx*\dx,0)}]
+            \def\ds{0.3 cm}
+            \node at (0,0) {$A$};
+            \node at (0,\dy) {$B$};
+            \node at (\dx,\dy) {$C$};
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,0) -- (0,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) to[bend right=35] (0,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) to[bend left=35] (0,\dy);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,\dy) to[bend left=35] (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,\dy) to[bend right=25] (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,\dy) -- (\dx,\dy);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,0) -- (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) to[bend right=35] (\dx,\dy);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{连线图的几种画法，本书使用右边的画法。}}
+    \label{fig:comm-diag-example-1}
+\end{figure}
+\vspace{8pt}
+
+下面介绍一种会经常用到的图：\textbf{等路图}。等路图往往用来说明包含一个或多个相等关系的命题。一张图往往能说清多个等式才能说清的事情，十分方便。首先来看几个例子：
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\cx{1.8}
+        \begin{scope}[shift={(0*\cx*\dx,0)}]
+            \def\ds{0.3 cm}
+            \node at (0,0) {$B$};
+            \node at (0,\dy) {$A$};
+            \node at (\dx,\dy) {$C$};
+            \node at (\dx,0) {$D$};
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,0) --node[midway, left] {$f$} (0,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,\dy) --node[midway, above] {$g$} (\dx,\dy);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (\dx,0) --node[midway, right] {$h$} (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) --node[midway, below] {$t$} (\dx,0);
+        \end{scope}
+        \begin{scope}[shift={(1*\cx*\dx,0)}]
+            \def\ds{0.3 cm}
+            \node at (0,0) {$B$};
+            \node at (0,\dy) {$A$};
+            \node at (\dx,\dy) {$C$};
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,0) --node[midway, left] {$f$} (0,\dy);
+            \draw[->,dashed,shorten <=\ds, shorten >=\ds] (0,\dy) --node[midway, above] {$g$} (\dx,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,0) --node[midway, below right] {$\pi$} (\dx,\dy);
+        \end{scope}
+        \begin{scope}[shift={(2*\cx*\dx,0)}]
+            \def\ds{0.3 cm}
+            \node at (\dx,0) {$C$};
+            \node at (0,\dy) {$A$};
+            \node at (\dx,\dy) {$B$};
+            \draw[<-,dashed,shorten <=\ds, shorten >=\ds] (\dx,0) --node[midway, below left] {$g$} (0,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,\dy) --node[midway, above] {$f$} (\dx,\dy);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (\dx,0) --node[midway, right] {$\pi$} (\dx,\dy);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{等路图的画法，中图和右图等价。}}
+    \label{fig:comm-diag-example-2}
+\end{figure}
+\vspace{8pt}
+
+图\ref{fig:comm-diag-example-2}的左图是讨论四个对象之间的映元的命题。它表达的是：
+\[ \CatCom(g,h) = \CatCom(f,t).\]
+即从$A$出发，先经过$g$再经过$h$的结果，等于先经过$f$再经过$t$的结果。要注意的是这里的$f,g,h,t$都是映元而不是映射，所以并没有必要讨论具体是什么东西经过了$g$。这个命题只是指出两条路径是等同的，可以用等号连起来。
+
+中图则是讨论三个对象之间的映元的命题。它表达的是：
+\[\exists \, g,\quad g = \CatCom(f,\pi). \]
+其中虚线表示“有这样的映元”，即命题是有命题。
+
+\textbf{注意}：等路图乃至连线图只是用来说明对象之间关系的示意图，重点是相互的关系，各个对象的具体位置和形状并不重要。比如，图\ref{fig:comm-diag-example-2}的中图和右图表达的是同一件事。
+
+等路图也用来说明具体某个范畴中的结论。这时候复合映射是该范畴中的复合映射。比如在$\CatSet,\,\CatGrp,\,\CatTop$等范畴中，复合映射就是集合间映射的复合。
+
+一个等路图可以包含多个等式。比如下图包含了不止一个等式：
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \begin{scope}
+            \def\ds{0.3 cm}
+            \coordinate (A) at (0,\dy); 
+            \coordinate (B) at (0,0);
+            \coordinate (C) at (\dx,\dy);
+            \coordinate (D) at (\dx,0);
+            \coordinate (E) at (2*\dx,\dy);
+            \coordinate (F) at (2*\dx,0);
+            \node at (A) {$A$};
+            \node at (B) {$B$};
+            \node at (C) {$C$};
+            \node at (D) {$D$};
+            \node at (E) {$E$};
+            \node at (F) {$F$};
+            \draw[<-,shorten <=\ds, shorten >=\ds] (B) --node[midway, left] {$f$} (A);
+            \draw[->,shorten <=\ds, shorten >=\ds] (A) --node[midway, above] {$g$} (C);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (D) --node[midway, right] {$h$} (C);
+            \draw[->,shorten <=\ds, shorten >=\ds] (B) --node[midway, below] {$u$} (D);
+            \draw[->,shorten <=\ds, shorten >=\ds] (C) --node[midway, above] {$r$} (E);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (F) --node[midway, right] {$s$} (E);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, below] {$t$} (F);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{复杂等路图，包含多个相等关系}}
+    \label{fig:comm-diag-example-3}
+\end{figure}
+\vspace{8pt}
+
+如何找到这些等式呢？观察图像，按箭头方向找到两条起点和终点都一样的路径，然后把这两条路径的每个箭头对应的映元按顺序写下来。从上图可以写出：
+\begin{align*}
+    \CatCom(f,u) &= \CatCom(g, h) \\
+    \CatCom(h,t) &= \CatCom(r, s) \\
+    \CatCom(\CatCom(g,r),s) &= \CatCom(\CatCom(f,u),t) = \CatCom(\CatCom(g,h),t)
+\end{align*}
+上面的写法过于累赘，我们也可以简写为：
+\begin{align*}
+    f\catcom u &= g\catcom h \\
+    h\catcom t &= r\catcom s \\
+    g\catcom r\catcom s &= f\catcom u\catcom t = g\catcom h\catcom t
+\end{align*}
+\textbf{注意}：符号$\catcom$的顺序和常见的映射复合符号$\circ$相反。$f\catcom g$表示先$f$后$g$，$f\circ g$则表示先$g$后$f$。
+
+一种常见的等路图是群的生成路径图。两个生成路径起点和终点重合，就说明两种群元素运算结果相等。从变换的角度出发，这也说明其作为变换复合的结果相同。最简单的等路图是说明两个群元素交换的图：
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=Stealth, thick, font=\normalsize]
+    \begin{scope}[shift={(0,0)}]
+        \def\A{1.0}
+        \def\B{1.5}
+        % 状态节点
+        \node[circle, fill=gray!5, draw=darkgray, thick, inner sep=1.8pt, minimum size=25] (A1) at (0,0) {};
+        \node[circle, fill=gray!5, draw=darkgray, thick, inner sep=1.8pt, minimum size=25] (A2) at (\B, -\A) {};
+        \node[circle, fill=gray!5, draw=darkgray, thick, inner sep=1.8pt, minimum size=25] (A3) at (\B, \A) {};
+        \node[circle, fill=gray!5, draw=darkgray, thick, inner sep=1.8pt, minimum size=25] (A4) at (2*\B, 0) {};
+        \draw[->] (A1) -- node[below left=-0.1cm] {$a$} (A2);
+        \draw[->] (A1) -- node[above left=-0.1cm] {$b$} (A3);
+        \draw[->] (A2) -- node[below] {$b$} (A4);
+        \draw[->] (A3) -- node[above] {$a$} (A4);
+
+    \end{scope}
+    \end{tikzpicture}
+    \caption*{\texttt{群的等路图，说明两个元素$a,b$可交换}}
+    \label{fig:explain-group-commutativity}
+\end{figure}
+\vspace{8pt}
+
+因此等路图也称为\textbf{交换图}。如果两条路径相等，就说它们\textbf{可交换}。
+
+群同态基本定理也可以用等路图表示：
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3.2}
+        \def\dy{2.2}
+        \def\cx{1.8}
+        \begin{scope}[shift={(0*\cx*\dx,0)}]
+            \def\ds{0.4 cm}
+            \node at (0,0) {$\quotient{G}{\;\qquad\Ker(f)}$};
+            \node at (0,\dy) {$G$};
+            \node at (\dx,\dy) {$H$};
+            \draw[<-,shorten <=\ds, shorten >=\ds] (0,0) --node[midway, left] {$\pi$} (0,\dy);
+            \draw[->,shorten <=\ds, shorten >=\ds] (0,\dy) --node[midway, above] {$\phi$} (\dx,\dy);
+            \draw[->,dashed,shorten <=\ds, shorten >=\ds] (0,0) --node[midway, below right] {$\psi$} (\dx,\dy);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{群同态基本定理的等路图：$\phi = \psi\circ\pi$。}}
+    \label{fig:comm-diag-example-homo-group}
+\end{figure}
+\vspace{8pt}
+
+图中两条路径分别是群$G$到$H$的同态$\phi$，以及先到$\Ker(f)$除$G$的商群的商同态，再由商群到$H$的同构$\psi$。而群同态基本定理说明$\psi$存在。
+
+\begin{df}[反范畴]
+    设$X$是一个范畴，定义它的反范畴为$X^{\CatOpp}$，由$\CatObj_X^{\CatOpp}$、$\CatHom_X^{\CatOpp}$组成。其中
+    \[\CatObj_X^{\CatOpp} = \CatObj_X,\]
+    即范畴中的对象完全不变，但映元类反向：
+    \[\forall\, A,B\in\CatObj_X,\quad \CatHom_X^{\CatOpp}(A,B) = \CatHom_X(B,A).\]
+    具体来说，$\forall \,f\in\CatHom_X(B,A)$，在反范畴中必有其对应：$f^{\CatOpp}\in\CatHom_X^{\CatOpp}(A,B)$。
+
+    反范畴的复合映射$\CatCom_X^{\CatOpp}$也由$\CatCom_X$推出：
+    \begin{align*}
+        \forall f\in \CatHom_X(A,B),\; g\in &\,\CatHom_X(B,C), \\
+        \CatCom_X^{\CatOpp}(g^{\CatOpp}, f^{\CatOpp})  &= \CatCom_X(f,g)^{\CatOpp}
+    \end{align*}
+    可以看到，反范畴的复合映射就是“倒反过来复合”。
+    \begin{align*}
+        X\;: \qquad A \xlongrightarrow{f} B &\xlongrightarrow{g} C \\
+        X^{\CatOpp}: \qquad C \xlongrightarrow{g^{\CatOpp}} B &\xlongrightarrow{f^{\CatOpp}} A
+    \end{align*}
+
+    反范畴里对象的恒等映元就是原范畴里该对象的恒等映元：$e_A^{\CatOpp} = e_A$。
+\end{df}
+
+下面验证反范畴确实是范畴：
+\begin{enumerate}
+    \item 恒等律：$\forall \,A\in\CatObj_X$，$ e_A^{\CatOpp} = e_A\in\CatHom_X(A,A) =\CatHom_X^{\CatOpp}(A,A)$。此外，$\forall A,B\in\CatObj_X$，$\forall\, f^{\CatOpp}\in \CatHom_X^{\CatOpp}(A,B)$，按定义有
+    \[ \CatCom_X^{\CatOpp}(e_A^{\CatOpp},f^{\CatOpp}) =\CatCom_X(f,e_A)^{\CatOpp} =f^{\CatOpp} = \CatCom_X(e_B,f)^{\CatOpp} = \CatCom_X^{\CatOpp}(f^{\CatOpp}, e_B^{\CatOpp}) .\]
+    于是$e_A^{\CatOpp},e_B^{\CatOpp}$确实是恒等映元。
+    \item 结合律：需要验证反范畴的复合映射$\CatCom_X^{\CatOpp}$满足结合律。这里需要验证的是$\CatHom_X^{\CatOpp}$中的映元集合。具体来说，以下的关系
+    \begin{align*}
+        A \xlongrightarrow{f} B &\xlongrightarrow{g} C \xlongrightarrow{h} D \\
+        D \xlongrightarrow{h^{\CatOpp}} C &\xlongrightarrow{g^{\CatOpp}} B \xlongrightarrow{f^{\CatOpp}} A
+    \end{align*}
+    满足结合律。写出来就是：
+    \begin{align*}
+            \forall\,A,B,C,D\in\CatObj_X,\quad&\forall\,f^{\CatOpp}\in \CatHom_X^{\CatOpp}(B,A),\quad g^{\CatOpp}\in \CatHom_X^{\CatOpp}(C,B),\quad h^{\CatOpp}\in \CatHom_X^{\CatOpp}(D,C), \\
+             \CatCom_X^{\CatOpp}(\CatCom_X^{\CatOpp}(h^{\CatOpp},g^{\CatOpp}),f^{\CatOpp}) &= \CatCom_X^{\CatOpp}(\CatCom_X(g,h)^{\CatOpp},f^{\CatOpp}) \\
+             &= \CatCom_X(f,\CatCom_X(g,h))^{\CatOpp} =\CatCom_X(\CatCom_X(f,g),h)^{\CatOpp}  \\
+             &= \CatCom_X^{\CatOpp}(h^{\CatOpp},\CatCom_X(f,g)^{\CatOpp}) \\
+             &= \CatCom_X^{\CatOpp}(h^{\CatOpp},\CatCom_X^{\CatOpp}(g^{\CatOpp},f^{\CatOpp})) .
+        \end{align*}
+\end{enumerate}
+因此反范畴确实是范畴。
+
+反范畴的本质就是“箭头反向”。若一个命题只用“对象、映元、复合、恒等”的语言表述，并且在所有范畴中成立，那么它的“箭头反向”版本也在所有范畴中成立。
+
+另一个概念是范畴的积。这也是我们似曾相识的性质：
+\begin{df}
+    设$X,Y$是范畴，那么，可以定义其积范畴$X\times Y$。其对象为有序对$(A,B)$，其中$A\in\CatObj_X$，$B\in\CatObj_Y$。$\forall (A,B),(C,D)$，其映元集合为：
+    \[
+        \CatHom_{X\times Y}((A,B),(C,D)) = \{(f_X,f_Y)\,|\, f_X\in\CatHom_X(A,C),\,f_Y\in\CatHom_Y(B,D)\}.
+    \]
+    其复合映射$\CatCom_{X\times Y}$为：
+    \[
+        \CatCom_{X\times Y}((f_X,f_Y), (g_X,g_Y)) = (\CatCom_X(f_X,g_X),\,\CatCom_Y(f_Y,g_Y)).
+    \]
+    其对象$(A,B)$的恒等映元为：
+    \[ 
+        e_{(A,B)} = (e_A, e_B).
+    \]
+\end{df}
+不难验证积范畴的复合映射满足结合律且恒等映元满足恒等律。因此积范畴确实是范畴。
+
+更一般地，给出一族范畴$X_i,\,i\in I$（$I$为某个指标集），可以类似定义其积范畴$\prod_{i\in I}X_i$。其对象为各个$X_i$中对象按$I$构成的有序组。其对象之间的映元是各个$X_i$中映元集合中的映元的有序组。其复合映射是按分量复合。其对象的恒等映元是对象的各个分量的恒等映元按$I$构成的有序组。
+
+\chapter{遍一性质}
+
+学习了范畴的基本性质，我们可以开始讨论范畴论处理的一些基础问题。
+
+在以往的数学学习中，我们研究了许多数学对象：集合的架积、平直空间的直和、映射的像与核、商空间、上确界……
+每一次构造，我们都给出了具体的定义和具体的元素描述。
+例如，架积 $A \times B$ 被定义为所有有序对 $(a,b)$ 的集合；
+平直空间 $V$ 与 $W$ 的直和 $V \oplus W$ 被定义为所有形如 $v + w$ 的元素的集合。
+
+这些构造告诉我们对象\textbf{由什么组成}。但是，还有另一种刻画对象的方式：
+不关心对象内部由什么组成，而关心它\textbf{与周围对象之间满足什么关系}。不再问“$A \times B$ 里有什么”，而是问“从外面看，$A \times B$ 扮演什么角色”。
+这种通过\textbf{与所有其他对象的关系}来刻画一个对象的方式，就是\textbf{普遍同一性质}，或称\textbf{遍一性质}。
+
+顾名思义，它的核心思想极为朴素：
+\textbf{一个对象由它的角色唯一决定，而非由它的内部构造决定。}
+正如我们认识一个人，不必知道他身体里有多少细胞，只需知道他与周围人的关系——他是谁的孩子、谁的老师、谁的朋友——便足以确定“他是谁”。
+
+让我们来看一个例子。集合 $A$ 和 $B$ 的架积 $A \times B$ 定义为有序对的集合：
+\[ A\times B = \{(a,b)\,|\,a\in A,\, b\in B\}. \]
+从映射的角度，架积可以这样表示：任意指定单变量的映射$f$和$g$，架积把它映射到两者构成的有序对，即$x\mapsto (f(x),g(x))$。它关联两个自然的投影映射 $\pi_A$ 和 $\pi_B$：
+\begin{align*}
+    \pi_A : A \times B &\longrightarrow A & \pi_B : A \times B &\longrightarrow B \\
+    (a,b)\; &\longmapsto \,a & (a,b)\; &\longmapsto \,b 
+\end{align*}
+分别把架积$(a,b)$还原为分量$a,b$。
+
+架积和投影映射满足这样的性质：
+\begin{center}
+    \fbox{
+        \shortstack[l]{
+            对任意集合 $C$ 和任意映射 $f : C \to A$、$g : C \to B$，存在\textbf{唯一}的映射 \\
+            $h : C \to A \times B$，使得 $\pi_A \circ h = f$ 且 $\pi_B \circ h = g$。
+        }
+    }
+\end{center}
+
+\textbf{注意}：描述以上性质时，我们并没有提到“有序对”。它只说“存在唯一的 $h$”。虽然我们知道这个 $h$ 就是 $x \mapsto (f(x), g(x))$，即构建架积的映射。这就是一种遍一性质。
+
+我们可以画出以下的等路图：
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \def\cx{1.8}
+        \begin{scope}[shift={(0*\cx*\dx,0)}]
+            \def\ds{8}
+            \coordinate (DL) at (0,0);
+            \coordinate (TL) at (0,\dy);
+            \coordinate (TR) at (\dx,\dy);
+            \node at (DL) {$C$};
+            \node at (TL) {$A\times B$};
+            \node at (TR) {$A$};
+            \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (DL) --node[midway, left] {$h$} (TL);
+            \draw[->,shorten <=20, shorten >=\ds] (TL) --node[midway, above] {$\pi_A$} (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (DL) --node[midway, below right] {$f$} (TR);
+        \end{scope}
+        \begin{scope}[shift={(1*\cx*\dx,0)}]
+            \def\ds{8}
+            \coordinate (DL) at (0,0);
+            \coordinate (TL) at (0,\dy);
+            \coordinate (TR) at (\dx,\dy);
+            \node at (DL) {$C$};
+            \node at (TL) {$A\times B$};
+            \node at (TR) {$B$};
+            \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (DL) --node[midway, left] {$h$} (TL);
+            \draw[->,shorten <=20, shorten >=\ds] (TL) --node[midway, above] {$\pi_B$} (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (DL) --node[midway, below right] {$g$} (TR);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{架积的遍一性质：$f = \pi_A\circ h$且$g = \pi_B\circ h$。}}
+    \label{fig:uni-prop-cart-1}
+\end{figure}
+\vspace{8pt}
+
+其中点虚线表示“恰有一个”这样的映射，指明构造的对象是唯一的。为什么说是唯一的？假设$h':\;C\to A\times B$也满足以上遍一性质。那么，通过$\pi_A,\pi_B$将其投影到两个分量，将分别等于$f,g$：
+\[ \forall\, x,\quad \pi_A(h'(x)) = f(x),\;\pi_B(h'(x)) = g(x).\]
+因此$h'(x) = (f(x),g(x)) = h(x)$，即$h' = h$。这就是说，集合里的架积映射，就是以上遍一性质规定的唯一映射。
+
+我们可以把以上的图合并成一张等路图：
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (T) at (0,\dy);
+            \coordinate (TL) at (-\dx,\dy);
+            \coordinate (TR) at (\dx,\dy);
+            \node at (D) {$C$};
+            \node at (T) {$A\times B$};
+            \node at (TL) {$A$};
+            \node at (TR) {$B$};
+            \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, left] {$h$} (T);
+            \draw[->,shorten <=20, shorten >=\ds] (T) --node[midway, above] {$\pi_A$} (TL);
+            \draw[->,shorten <=20, shorten >=\ds] (T) --node[midway, above] {$\pi_B$} (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, below left] {$f$} (TL);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, below right] {$g$} (TR);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{架积的遍一性质：$f = \pi_A\circ h$且$g = \pi_B\circ h$。}}
+    \label{fig:uni-prop-cart-2}
+\end{figure}
+\vspace{8pt}
+
+遍一性质并不规定架积本身如何构造，只规定它应当和其他映射如何交互作用。而唯一性保证了：一个东西只要满足了架积的遍一性质，就足以扮演架积的角色。通过普遍适用达到同一确定，就是普遍同一性质。
+
+现在把这个性质从集合范畴推广到任意范畴。不再假设对象是集合，也不再假设映元是映射。对范畴$X$的对象$A,B$，如果有对象$P$以及两个映元$\pi_A\in\CatHom(P,A)$和$\pi_B\in\CatHom(P,B)$，使得$\forall\, C\in X$，$\forall \,f\in\CatHom(C,A),\;g\in\CatHom(C,B)$，都有满足
+\[ \CatCom(h, \pi_A) = f,\quad\CatCom(h, \pi_B) = g,\]
+的唯一映元$h\in\CatHom(C,P)$。就说$P$是$A,B$的\textbf{积对象}或$A,B$的架积。$\pi_A,\pi_B$称为其\textbf{投影映元}。
+
+以上这个说法，就是把$A\times B$的遍一性质用范畴的语言重新说了一遍而已。画出等路图就知道，我们说的是同一件事。这种构造方法称为\textbf{遍一法}或\textbf{遍一构造}。
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (T) at (0,\dy);
+            \coordinate (TL) at (-\dx,\dy);
+            \coordinate (TR) at (\dx,\dy);
+            \node at (D) {$C$};
+            \node at (T) {$P$};
+            \node at (TL) {$A$};
+            \node at (TR) {$B$};
+            \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, left] {$h$} (T);
+            \draw[->,shorten <=\ds, shorten >=\ds] (T) --node[midway, above] {$\pi_A$} (TL);
+            \draw[->,shorten <=\ds, shorten >=\ds] (T) --node[midway, above] {$\pi_B$} (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, below left] {$f$} (TL);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, below right] {$g$} (TR);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{用遍一法构造架积。}}
+    \label{fig:uni-prop-cart-3}
+\end{figure}
+\vspace{8pt}
+
+单纯从图来看，我们可以这样描述$P$的性质：$P$就是$A,B$的“合并点”。从任意来源到$A,B$的映元$f,g$，都能并成唯一到$P$的映元$h$。即$h$可以看作$f,g$的“合并”。如果考察具体的范畴，会得到：
+\begin{enumerate}
+    \item 群范畴中，积对象是群的架积。
+    \item 直范畴中，积对象是平直空间的直积。
+    \item 邻范畴中，积对象是带有积邻则的直积。
+\end{enumerate}
+
+同一范畴中，遍一法构造的对象也许不止一个，但互相\textbf{唯一同构}。
+\begin{tm}
+    同一范畴中，满足遍一性质的积对象$P,Q$的投影映元分别是$p_A,p_B$和$q_A,q_B$，则有唯一的映元$u\in\CatHom(Q,P)$、$v\in\CatHom(P,Q)$满足：
+    \[\CatCom(u, p_A) = q_A,\quad\CatCom(u, p_B) = q_B,\quad \CatCom(v, q_A) = p_A,\quad\CatCom(v, q_B) = p_B.\]
+    且满足
+    $$ \CatCom(u,v) = e_P,\quad \CatCom(v,u) = e_Q .$$
+\end{tm}
+
+这个性质不难证明。只要把$Q$作为一个来源$C$考虑，根据$P$的遍一性质就得到$u$。反过来，也有$P$到$Q$的唯一同构$v$。两者合并，并使用结合律，得到：
+\begin{align*}
+    (v\catcom u)\catcom p_A &= v\catcom (u\catcom p_A) = v\catcom q_A = p_A = e_P\catcom p_A, \\
+    (v\catcom u)\catcom p_B &= v\catcom (u\catcom p_B) = v\catcom q_B = p_B = e_P\catcom p_B.
+\end{align*}
+$v\catcom u\in\CatHom(P,P)$，且它的效果和$e_P$一样。根据$P$的遍一性质，$v\catcom u = e_P$。同理，
+\begin{align*}
+    (u\catcom v)\catcom q_A &= u\catcom (v\catcom q_A) = u\catcom p_A = q_A = e_Q\catcom q_A, \\
+    (u\catcom v)\catcom q_B &= u\catcom (v\catcom q_B) = u\catcom p_B = q_B = e_Q\catcom q_B.
+\end{align*}
+于是$u\catcom v\in\CatHom(Q,Q)$的效果和$e_Q$一样，因此根据$Q$的遍一性质，$u\catcom v = e_Q$。这说明$P,Q$作为对象同构，且使其同构的可逆映元由投影映元唯一决定，这就是\textbf{唯一同构}。
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round
+    ]
+    % ==============================
+    % Parameters
+    % ==============================
+    \def\OctaRadius{3.0}     % Distance from center to vertex
+    % Projection parameters
+    \def\Azimuth{22}         % Horizontal viewing angle
+    \def\Elevation{68}       % Vertical viewing angle
+    % ==============================
+    % 3D projection
+    % ==============================
+    \tdplotsetmaincoords{\Elevation}{\Azimuth}
+
+    \begin{scope}[tdplot_main_coords, scale=\OctaRadius]
+        \def\dm{0.7}
+        \def\ds{8}
+        % Six vertices
+        \coordinate (A) at (-1,0,0);
+        \coordinate (B) at (1,0,0);
+        \coordinate (C) at (0,0,-1);
+        \coordinate (P) at (0,\dm,0);
+        \coordinate (Q) at (0,-\dm,0);
+
+        % Edges
+        \draw[->,shorten <=\ds, shorten >=\ds] (C) --node[midway, left] {$f$} (A);
+        \draw[->,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$g$} (B);
+        \draw[->,shorten <=\ds, shorten >=\ds] (P) --node[midway, above] {$p_A$} (A);
+        \draw[->,shorten <=\ds, shorten >=\ds] (P) --node[midway, above] {$p_B$} (B);
+        \draw[->,shorten <=\ds, shorten >=\ds] (Q) --node[midway, above] {$q_A$} (A);
+        \draw[->,shorten <=\ds, shorten >=\ds] (Q) --node[midway, above] {$q_B$} (B);
+        \draw[->,BrickRed,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$h_P$} (P);
+        \draw[->,MidnightBlue,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, above right=-0.15cm] {$h_Q$} (Q);
+        \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (P) to[bend right=15] (Q);
+        \draw[<-,densely dashdotted,shorten <=\ds, shorten >=\ds] (P) to[bend left=15] (Q);
+        \node at (-0.18,0.18,0) {$u$};
+        \node at (0.18,-0.18,0) {$v$};
+
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \node at (C) {$C$};
+        \node at (P) {$P$};
+        \node at (Q) {$Q$};
+
+    \end{scope}
+
+    \end{tikzpicture}
+    \caption{\texttt{唯一同构的两个对象$P,Q$，对外实现同样的功能。}}
+    \label{fig:uni-prop-prod-proof}
+\end{figure}
+
+唯一同构性质明确了“通过普遍适用达到同一确定”的“同一确定”到底是什么。它保证：遍一法得到的对象，满足相同的遍一性质，就不必纠结具体构造是否完全相同，因为我们保证其互相唯一同构。
+
+这带来一个非常实用的研究方法：
+\begin{enumerate}
+    \item 先构想一个适合的候选对象，举出它应该满足的性质；
+    \item 证明它满足的性质是普遍同一性质（满足唯一同构性质）；
+    \item 于是此后任何满足这样的性质的对象，都与它唯一同构。
+\end{enumerate}
+
+这样我们就可以把注意力集中在对象的数学性质上，而不必关心它具体是怎么构造出来的，不比反复比较不同的具体构造。
+
+下面来看几个重要的例子。
+
+积对象的定义中，我们要求存在从任意对象$C$到特定对象$P$的映元。如果把这种思想进一步简化，只考虑一个对象与范畴中所有其他对象之间的关系，就得到\textbf{始对象}和\textbf{终对象}。
+\begin{df}
+    $H$是范畴$X$的对象。如果$\forall \, A\in X$，$\CatHom(H,A)$都恰有一个映元，就说$H$是范畴$X$的\textbf{始对象}。如果$\forall \, A\in X$，$\CatHom(A,H)$都恰有一个映元，就说$H$是范畴$X$的\textbf{终对象}。任意对象$A$到终对象的映元记为$A^{\times}$，始对象到任意对象$A$的映元记为$A^{\circ}$。
+\end{df}
+\textbf{注意}：始对象和终对象的定义并不互斥。一个对象可以既是范畴的始对象，也是该范畴的终对象。
+
+% 例子：集合范畴，单元集是终对象，空集是始对象
+\begin{ex}
+    集合范畴里，空集$\varnothing$是始对象，因为空集到任何集合有唯一约定的映射。任何有元素的集合到多元素的集合都可以指定多种映射，于是不是始对象。另外，任何集合到单元集$\{\bullet\}$只有一个映射，即把全部元素映射到这个元素。于是单元集是终对象。集合到空集没有映射，因此空集不是终对象。
+\end{ex}
+
+% 例子：群范畴，平凡群是终对象，也是始对象
+\begin{ex}
+    群范畴里，平凡群$\{e\}$到任何群都只有一个群同态，即平凡同态（把$e$映射到$e_G$），因此是始对象。同时，任何群$G$到$\{e\}$也只有一个群同态，即平凡同态（把$e_G$映射到$e$），因此$\{e\}$又是终对象。
+\end{ex}
+
+% 例子：直范畴，零空间{0}是终对象，也是始对象
+\begin{ex}
+    直范畴里，零空间$\{\mathbf{0}\}$到任何平直空间$\mathbb{V}$都只有一个直同态，即平凡同态（把$e$映射到$\mathbf{0}_{\mathbb{V}}$），因此是始对象。同时，任何平直空间$\mathbb{V}$到$\{e\}$也只有一个直同态，即平凡同态（把$\mathbf{0}_{\mathbb{V}}$映射到$\mathbf{0}$），因此$\{\mathbf{0}\}$又是终对象。
+\end{ex}
+
+始对象和终对象都有唯一同构性质。设$T,T'$是范畴的两个终对象，按定义$\CatHom(T',T)$恰有一个映元$f$，$\CatHom(T,T')$也恰有一个映元$g$。注意到$g\catcom f\in\CatHom(T,T)$，而$\CatHom(T,T)$也恰有一个映元$e_T$，因此$g\catcom f = e_T$。同理可得$f\catcom g = e_{T'}$。因此它们就是$T,T'$之间唯一的可逆映元。类似可证始对象满足唯一同构性质。
+
+如果一个对象既是始对象又是终对象，就称为\textbf{零对象}，记为$\mathbf{0}$。零对象的特征是：任意对象$A,B$，从$A$经过零对象再到$B$都只有一条路，因为从$A$到$\mathbf{0}$只有一个映元（$\mathbf{0}$是终对象），从$\mathbf{0}$到$B$也只有一个映元（$\mathbf{0}$是始对象）。复合后有唯一从$A$到$B$的映元，称为$A$到$B$的\textbf{零映元}，记为$0_{A\to B}$。
+
+群范畴的零对象就是平凡群$\{e\}$。直范畴的零对象就是零空间$\{\mathbf{0}\}$。集合范畴没有零对象。
+
+\begin{tm}
+    任意映元$f:\,C\to A$与零映元$0_{A\to B}$复合结果是零映元$0_{C\to B}$；零映元$0_{A\to B}$与任意映元$g:\,B\to C$复合结果是零映元$0_{A\to C}$。
+\end{tm}
+这个性质和作为数的零有相似之处：$\forall x$，$0\cdot x = x\cdot 0 = 0$。
+\begin{proof}
+    根据结合律，$f\catcom 0_{A\to B} = f\catcom(A^{\times}\catcom B^{\circ}) = (f\catcom A^{\times})\catcom B^{\circ}$。$f\catcom A^{\times}$是$C$到零对象的映元，所以就是$C^{\times}$。于是$f\catcom 0_{A\to B} = C^{\times}\catcom B^{\circ} = 0_{C\to B}$。同理，$0_{A\to B}\catcom g = 0_{A\to C}$。
+\end{proof}
+
+在用遍一法构造积对象的等路图里，把箭头全部反向，就得到另一个遍一构造，称为\textbf{反积}。具体来说，对范畴$X$的对象$A,B$，如果有对象$P^{\catopp}$以及两个映元$\xi_A\in\CatHom(P^{\catopp},A)$和$\xi_B\in\CatHom(P^{\catopp},B)$，使得
+\begin{center}
+    \fbox{
+        \shortstack[l]{
+            对任意对象 $C$ 和任意映元 $f : C \to A$、$g : C \to B$，存在\textbf{唯一}的映射 \\
+            $h :P^{\catopp}\to C$，使得 $\xi_A \catcom h = f$ 且 $\xi_B \catcom h = g$。
+        }
+    }
+\end{center}
+
+就说$P^{\catopp}$是$A,B$的\textbf{反积对象}，$\xi_A,\xi_B$称为其\textbf{嵌入映元}。用等路图可以看得更清楚：
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (T) at (0,\dy);
+            \coordinate (TL) at (-\dx,\dy);
+            \coordinate (TR) at (\dx,\dy);
+            \node at (D) {$C$};
+            \node at (T) {$P^{\catopp}$};
+            \node at (TL) {$A$};
+            \node at (TR) {$B$};
+            \draw[<-,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, left] {$h$} (T);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (T) --node[midway, above] {$\xi_A$} (TL);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (T) --node[midway, above] {$\xi_B$} (TR);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (D) --node[midway, below left] {$f$} (TL);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (D) --node[midway, below right] {$g$} (TR);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{反积的遍一性质。}}
+    \label{fig:uni-prop-coprod}
+\end{figure}
+\vspace{8pt}
+
+虽然我们还不太清楚这到底意味着什么，不过，由对称性，我们不难证明反积对象也满足唯一同构性质。
+
+如果对象$P^{\catopp},Q^{\catopp}$都是$A,B$的反积对象，分别以$i_A,i_B$和$j_A,j_B$为嵌入映元的反积对象，则按定义有$u\in\CatHom(P^{\catopp},Q^{\catopp})$和$v\in\CatHom(Q^{\catopp},P^{\catopp})$，分别满足
+\[
+    i_A\catcom u = j_A,\quad i_B\catcom u = j_B,\quad j_A\catcom v = i_A,\quad j_B\catcom v = i_B.
+\]
+
+两者合并，并使用结合律，得到：
+\begin{align*}
+    i_A\catcom(u\catcom v) &= (i_A\catcom u)\catcom v = j_A\catcom v = i_A = i_A\catcom e_{P^{\catopp}}, \\
+    i_B\catcom(u\catcom v) &= (i_B\catcom u)\catcom v = j_B\catcom v = i_A = i_B\catcom e_{P^{\catopp}}.
+\end{align*}
+$u\catcom v\in\CatHom(P^{\catopp},P^{\catopp})$，且它的效果和$e_{P^{\catopp}}$一样。根据$P^{\catopp}$的遍一性质，$u\catcom v = e_{P^{\catopp}}$。同理，
+\begin{align*}
+    j_A\catcom(v\catcom u) &= (j_A\catcom v)\catcom u = i_A\catcom u = j_A = j_A\catcom e_{Q^{\catopp}}, \\
+    j_B\catcom(v\catcom u) &= (j_B\catcom v)\catcom u = i_B\catcom u = j_B = j_B\catcom e_{Q^{\catopp}}.
+\end{align*}
+$v\catcom u\in\CatHom(Q^{\catopp},Q^{\catopp})$，且它的效果和$e_{Q^{\catopp}}$一样。根据$Q^{\catopp}$的遍一性质，$v\catcom u = e_{Q^{\catopp}}$。综上可知$P^{\catopp},Q^{\catopp}$唯一同构。
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round
+    ]
+    % ==============================
+    % Parameters
+    % ==============================
+    \def\OctaRadius{3.0}     % Distance from center to vertex
+    % Projection parameters
+    \def\Azimuth{22}         % Horizontal viewing angle
+    \def\Elevation{68}       % Vertical viewing angle
+    % ==============================
+    % 3D projection
+    % ==============================
+    \tdplotsetmaincoords{\Elevation}{\Azimuth}
+
+    \begin{scope}[tdplot_main_coords, scale=\OctaRadius]
+        \def\dm{0.7}
+        \def\ds{8}
+        % Six vertices
+        \coordinate (A) at (-1,0,0);
+        \coordinate (B) at (1,0,0);
+        \coordinate (C) at (0,0,-1);
+        \coordinate (P) at (0,\dm,0);
+        \coordinate (Q) at (0,-\dm,0);
+
+        % Edges
+        \draw[<-,shorten <=\ds, shorten >=\ds] (C) --node[midway, left] {$f$} (A);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$g$} (B);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (P) --node[midway, above] {$i_A$} (A);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (P) --node[midway, above] {$i_B$} (B);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (Q) --node[midway, above] {$j_A$} (A);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (Q) --node[midway, above] {$j_B$} (B);
+        \draw[<-,BrickRed,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$h_P$} (P);
+        \draw[<-,MidnightBlue,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, above right=-0.15cm] {$h_Q$} (Q);
+        \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (P) to[bend right=15] (Q);
+        \draw[<-,densely dashdotted,shorten <=\ds, shorten >=\ds] (P) to[bend left=15] (Q);
+        \node at (-0.18,0.18,0) {$u$};
+        \node at (0.18,-0.18,0) {$v$};
+
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \node at (C) {$C$};
+        \node at (P) {$P^{\catopp}$};
+        \node at (Q) {$Q^{\catopp}$};
+
+    \end{scope}
+
+    \end{tikzpicture}
+    \caption{\texttt{反积对象的唯一同构性质。}}
+    \label{fig:uni-prop-coprod-proof}
+\end{figure}
+
+以上文字叙述甚长，实际上只要画出等路图，以上的证明就只是看图说话而已。比起文字叙述，等路图更清楚方便。
+
+到此我们甚至还不知道反积对象具体是什么。下面在集合范畴中具体构造符合的对象。设$A,B$是两个集合，我们可以写出：
+\[ A\times \{0\} = \{(a,0)\,|\,a\in A\},\qquad B\times \{1\} = \{(b,1)\,|\,b\in B\} .\]
+其中$0,1$只是用来区别的标记，可以替换成任何相异的东西。
+
+考虑两者的并集，记为$A\sqcup B$，则首先有映射：
+\begin{align*}
+    \xi_A:\; A &\longrightarrow A\sqcup B, & \xi_B:\; B &\longrightarrow A\sqcup B, \\
+    a \, &\longmapsto \;(a,0) & b \, &\longmapsto \; (b,1)  
+\end{align*}
+其次，任取集合$C$以及映射$f:A\to C$、$g:B\to C$，可以定义映射$h:A\sqcup B \to C$：
+\[
+    h: (x,y)\mapsto\left\{\begin{array}{ll}
+        f(x) & \mbox{若}\;y = 0 \\
+        g(x) & \mbox{若}\;y = 1
+    \end{array}\right.
+\]
+则$f = h\circ\xi_A$，$g = h\circ\xi_B$。我们还可以验证$h$是唯一的。如果还有$h'$满足遍一性质，那么$\forall\, (x,y)\in A\sqcup B$，如果$y=0$，则$h'(x,y) = h'(\xi_A(x)) = f(x)$；如果$y=1$，则$h'(x,y) = h'(\xi_B(x)) = g(x)$。这说明$h' = h$。
+
+具体来看，$h$可以看作把$A,B$的并集按$A,B$归属重新分割的操作。从某种意义上，确实是架积映射的“反操作”。或者说，反积和积是对偶的构造。
+
+一般范畴中，我们把$A,B$的积对象记为$A\times B$，把反积对象记为$A\sqcup B$。
+
+在群范畴中，反积对象则更复杂。我们知道群范畴中的积对象就是群的架积。而反积对象则是由两个群的元素直接自由拼接生成的群，称为群的\textbf{自生积}。篇幅所限，这里只大致介绍构造方法。
+
+给定群$G$,$H$，我们以集合$G$,$H$的反积对象$G\sqcup H$为基础，其中元素直接记为$g_i,h_i$（$g_i\in G,\,h_i\in H$），即用字母标明它属于哪个群而不混在一起。由群元素以任意方式拼成的字符串：$g_1h_1g_2h_2\cdots$，然后约化：相邻的元素，如果属于同一个群，则用其乘积代替，如果乘积为空元则删去；如果不属于同一个群，则不进行操作。直至无法约化，则称为\textbf{既约串}。所有既约串，加上作为空元的空字符串，构成自生积的所有元素。群运算则是既约串的拼接及约化。
+
+可以验证，这样构建的自生积确实是群。
+
+而群的自生积作为群确实满足反积对象的遍一性质。首先我们有自然的嵌入映射：$G,H$的元素都可以看作长度为$1$的既约字符串。不难验证嵌入映射是群同态。其次，由于每个字符串里$G,H$的元素都不互相作用，我们可以定义这样的映射来分离两种元素：给定另一个群$K$以及$G,H$到$K$的群同态$f,g$，考虑自生积中的字符串$x_1x_2\cdots x_n$，依次将其映射到$f$或$g$。即：如果$x_i\in G$，则变为$f(x_i)$，否则变为$g(x_i)$，然后按原次序拼接起来。
+
+依照我们构造的方法，可以证明这样的映射契义且是群同态（构造方法就是为此而设计的）。最后可以验证：这样的映射在同构意义下唯一。于是群的自生积确实是反积对象，一般记为$G\sqcup H$。
+
+从映射的角度看，积对象和反积对象都对应$\CatHom$中的双射。比如，积对象代表了$\CatHom(C,P)$和$\CatHom(C,A)\times\CatHom(C,B)$之间的双射：
+\begin{align*}
+    \CatHom(C,P) &\longrightarrow \CatHom(C,A)\times\CatHom(C,B) \\
+    h &\longmapsto (h\catcom \pi_A, \, h\catcom \pi_B)
+\end{align*}
+同理，反积对象也代表了$\CatHom(P,C)$和$\CatHom(A,C)\times\CatHom(B,C)$之间的双射：
+\begin{align*}
+    \CatHom(C,P) &\longrightarrow \CatHom(C,A)\times\CatHom(C,B) \\
+    h &\longmapsto (i_A\catcom h, \, i_B\catcom h)
+\end{align*}
+
+我们可以给积对象和反积对象的遍一性质加上限制，这样得到更广泛的两种遍一性质，称为\textbf{织合}和\textbf{缀连}。具体来说，不需要对任意的$f,g$都找到$h$，而是对满足某些条件的$f,g$，找到唯一的$h$。
+
+\begin{df}
+    给定范畴中的对象$A,B,S$，固定两个映元$\sigma_A:\, A\to S$和$\sigma_B:\, B\to S$。如果有一个对象$P$和两个映元$\pi_A:\,P\to A$、$\pi_B:\,P\to B$，满足$ \pi_A \catcom \sigma_A = \pi_B\catcom \sigma_B$，
+    并使得对任意对象$C$，$f:\,C\to A$和$g:\,C\to B$，只要$ f \catcom \sigma_A = g\catcom \sigma_B$，
+    就有唯一映元$h:\,C\to P$，满足
+    \[ f = h\catcom \pi_A,\qquad g = h\catcom \pi_B. \]
+    就说$P$是$A,B$关于$S$的\textbf{织合对象}，记作$A\overset{S}{\times}B$。
+\end{df}
+
+上面的定义很绕，以下的路等图可以看得更清晰。
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (C) at (0,\dy);
+            \coordinate (T) at (0,2*\dy);
+            \coordinate (TL) at (-\dx,\dy);
+            \coordinate (TR) at (\dx,\dy);
+            \node at (D) {$C$};
+            \node at (C) {$P$};
+            \node at (T) {$S$};
+            \node at (TL) {$A$};
+            \node at (TR) {$B$};
+            \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, left] {$h$} (C);
+            \draw[->,shorten <=\ds, shorten >=\ds] (C) --node[midway, above] {$\pi_A$} (TL);
+            \draw[->,shorten <=\ds, shorten >=\ds] (C) --node[midway, above] {$\pi_B$} (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, below left] {$f$} (TL);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, below right] {$g$} (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (TL) --node[midway, above] {$\sigma_A$} (T);
+            \draw[->,shorten <=\ds, shorten >=\ds] (TR) --node[midway, above] {$\sigma_B$} (T);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{织合对象的遍一性质，用范畴的方法描述。}}
+    \label{fig:uni-prop-pullback}
+\end{figure}
+\vspace{8pt}
+
+从图中可看出，我们给积对象$P$加了一个“控制阀”$S$，画在它上方。于是从$C$到$S$、从$P$到$S$都有沿$A,B$的两条路径。因此需要有两个限制条件：$ \pi_A \catcom \sigma_A = \pi_B\catcom \sigma_B$、$ f \catcom \sigma_A = g\catcom \sigma_B$。
+
+把织合对象的路等图中箭头全部反向，就得到缀连对象。
+\begin{df}
+    给定范畴中的对象$A,B,S$，固定两个映元$\sigma_A:\, S\to A$和$\sigma_B:\, S\to B$。如果有一个对象$P$和两个映元$\xi_A:\,A\to P$、$\xi_B:\,B\to P$，满足$ \sigma_A \catcom \xi_A = \sigma_B\catcom \xi_B$，
+    并使得对任意对象$C$，$f:\,A\to C$和$g:\,B\to C$，只要$ \sigma_A\catcom f =  \sigma_B \catcom g$，
+    就有唯一映元$h:\,P\to C$，满足
+    \[ f = \xi_A \catcom h,\qquad g = \xi_B \catcom h. \]
+    就说$P$是$A,B$关于$S$的\textbf{缀连对象}，记作$A\overset{S}{\sqcup}B$。
+\end{df}
+
+用路等图可以直接看出缀连和织合的关系：
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (C) at (0,\dy);
+            \coordinate (T) at (0,2*\dy);
+            \coordinate (TL) at (-\dx,\dy);
+            \coordinate (TR) at (\dx,\dy);
+            \node at (D) {$C$};
+            \node at (C) {$P$};
+            \node at (T) {$S$};
+            \node at (TL) {$A$};
+            \node at (TR) {$B$};
+            \draw[<-,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, left] {$h$} (C);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (C) --node[midway, above] {$\xi_A$} (TL);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (C) --node[midway, above] {$\xi_B$} (TR);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (D) --node[midway, below left] {$f$} (TL);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (D) --node[midway, below right] {$g$} (TR);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (TL) --node[midway, above] {$\sigma_A$} (T);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (TR) --node[midway, above] {$\sigma_B$} (T);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{缀连对象的遍一性质，用范畴的方法描述。}}
+    \label{fig:uni-prop-pushout}
+\end{figure}
+\vspace{8pt}
+
+织合和缀连到底做了什么事情呢？首先在集合范畴上观察。在集合范畴里，$\pi_A,\pi_B$就是投影映射，因此，相比架积，$A,B$的织合里的$(a,b)$要满足的额外条件是$\sigma_A(a) = \sigma_B(b)$。也就是说，$A\overset{S}{\times} B$是$A\times B$的子集：
+\[A\overset{S}{\times} B = \{(a,b)\,|\,a\in A,\,b\in B,\,\sigma_A(a) = \sigma_B(b)\}.\]
+从任意集合$C$出发的映射$f,g$如果满足$\sigma_A(f(x)) = \sigma_B(g(x))$，那么$(f(x),g(x))$就在这个子集里，于是$h:\, x\mapsto(f(x),g(x))$满足：
+\[
+    \pi_A(h(x)) = \pi_A(f(x),g(x)) = f(x),\qquad \pi_B(h(x)) = \pi_B(f(x),g(x)) = g(x).
+\]
+
+另一方面，$A,B$的缀连也要满足额外的条件。$A,B$的缀连要满足的额外条件是$\forall \,x\in S$，$(\sigma_A(x),0) = (\sigma_B(x),1)$。也就是说，原则上我们完全把$A,B$元素分开看待，但对于满足额外条件的，我们将其视为同一个元素。由这个额外条件生成的最小等价关系记为$\sim$，则$A\sqcup B$在等价关系$\sim$下的商集$\quotient{A\sqcup B\quad}{\sim}$就是$A,B$的缀连对象：
+\[A\overset{S}{\sqcup}B = \quotient{A\sqcup B\quad}{\sim}\]
+嵌入映射$\xi_A, \xi_B$把$A,B$中元素嵌入$\quotient{A\sqcup B\quad}{\sim}$中的等价类。剩下的事情就和反积对象的情形一样了。对于$A,B$出发的$f,g$，构造$h$把$(a,0)$所属的等价类映射到$f(a)$，把$(b,1)$所属的等价类映射到$g(b)$。由于$f,g$满足$f(\sigma_A(x)) = g(\sigma_B(x))$，所以只要$(\sigma_A(x),0) = (\sigma_B(x),1)$，就有\footnote{这里用代表元指代等价类，下同。}
+\[h((\sigma_A(x),0)) = f(\sigma_A(x)) = g(\sigma_B(x)) = h((\sigma_B(x),1)).\]
+因此$h$契义。而且$\forall \,a\in A$，$h(\xi_A(a)) = h((a,0)) = f(a)$；$\forall \,a\in A$，$h(\xi_B(b)) = h((b,1)) = g(a)$。这些性质验证起来都和反积对象一样。
+
+织合和缀连的唯一同构性质验证起来和积与反积类似，等路图如下：
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round
+    ]
+    % ==============================
+    % Parameters
+    % ==============================
+    \def\OctaRadius{3.0}     % Distance from center to vertex
+    % Projection parameters
+    \def\Azimuth{22}         % Horizontal viewing angle
+    \def\Elevation{68}       % Vertical viewing angle
+    % ==============================
+    % 3D projection
+    % ==============================
+    \tdplotsetmaincoords{\Elevation}{\Azimuth}
+
+    \begin{scope}[tdplot_main_coords, scale=\OctaRadius]
+        \def\dm{0.7}
+        \def\ds{8}
+        % Six vertices
+        \coordinate (A) at (-1,0,0);
+        \coordinate (B) at (1,0,0);
+        \coordinate (C) at (0,0,-1);
+        \coordinate (P) at (0,\dm,0);
+        \coordinate (Q) at (0,-\dm,0);
+        \coordinate (S) at (0,0,1);
+
+        % Edges
+        \draw[<-,shorten <=\ds, shorten >=\ds] (S) --node[midway, left] {$\sigma_A$} (A);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (S) --node[midway, right] {$\sigma_B$} (B);
+        \draw[->,shorten <=\ds, shorten >=\ds] (C) --node[midway, left] {$f$} (A);
+        \draw[->,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$g$} (B);
+        \draw[->,shorten <=\ds, shorten >=\ds] (P) --node[midway, above] {$p_A$} (A);
+        \draw[->,shorten <=\ds, shorten >=\ds] (P) --node[midway, above] {$p_B$} (B);
+        \draw[->,shorten <=\ds, shorten >=\ds] (Q) --node[midway, above] {$q_A$} (A);
+        \draw[->,shorten <=\ds, shorten >=\ds] (Q) --node[midway, above] {$q_B$} (B);
+        \draw[->,BrickRed,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$h_P$} (P);
+        \draw[->,MidnightBlue,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, above right=-0.15cm] {$h_Q$} (Q);
+        \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (P) to[bend right=15] (Q);
+        \draw[<-,densely dashdotted,shorten <=\ds, shorten >=\ds] (P) to[bend left=15] (Q);
+        \node at (-0.18,0.18,0) {$u$};
+        \node at (0.18,-0.18,0) {$v$};
+
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \node at (C) {$C$};
+        \node at (P) {$P$};
+        \node at (Q) {$Q$};
+        \node at (S) {$S$};
+
+    \end{scope}
+    \begin{scope}[tdplot_main_coords, scale=\OctaRadius,shift={(2.5,0.97)}]
+        \def\dm{0.7}
+        \def\ds{8}
+        % Six vertices
+        \coordinate (A) at (-1,0,0);
+        \coordinate (B) at (1,0,0);
+        \coordinate (C) at (0,0,-1);
+        \coordinate (P) at (0,\dm,0);
+        \coordinate (Q) at (0,-\dm,0);
+        \coordinate (S) at (0,0,1);
+
+        % Edges
+        \draw[->,shorten <=\ds, shorten >=\ds] (S) --node[midway, left] {$\sigma_A$} (A);
+        \draw[->,shorten <=\ds, shorten >=\ds] (S) --node[midway, right] {$\sigma_B$} (B);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (C) --node[midway, left] {$f$} (A);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$g$} (B);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (P) --node[midway, above] {$i_A$} (A);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (P) --node[midway, above] {$i_B$} (B);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (Q) --node[midway, above] {$j_A$} (A);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (Q) --node[midway, above] {$j_B$} (B);
+        \draw[<-,BrickRed,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$h_P$} (P);
+        \draw[<-,MidnightBlue,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, above right=-0.15cm] {$h_Q$} (Q);
+        \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (P) to[bend right=15] (Q);
+        \draw[<-,densely dashdotted,shorten <=\ds, shorten >=\ds] (P) to[bend left=15] (Q);
+        \node at (-0.18,0.18,0) {$u$};
+        \node at (0.18,-0.18,0) {$v$};
+
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \node at (C) {$C$};
+        \node at (P) {$P$};
+        \node at (Q) {$Q$};
+        \node at (S) {$S$};
+
+    \end{scope}
+
+    \end{tikzpicture}
+    \caption{\texttt{织合和缀连的唯一同构性质。}}
+    \label{fig:uni-prop-pullback-pushout-proof}
+\end{figure}
+
+织合和缀连对象是带有一定限制的积对象和反积对象。那么，这种限制什么时候消失呢？首先来看织合的情况。“控制阀”$S$接受来自$A,B$的映元，要求从任何$C$出发，经过$A$到$S$和经过$B$到$S$结果相同。如果$S$是终对象，那么根据范畴的复合映射，这两条路都等于$C^{\times}$。于是限制条件自动满足，这时的织合就和积对象一样了。类似地，缀连的“控制阀”$S$如果是始对象，那么从$S$出发到任何$C$，无论是经过$A$还是经过$B$，都等于$S^{\circ}$。于是限制条件自动满足，这时的缀连就和反积对象一样了。
+
+织合对象的限制里用了相等条件。从这里可以衍生出另一个遍一构造：\textbf{等原对象}。用集合的例子来说，给定两个映射$f,g: \,A\to B$，它们在集合$A$里的等原对象，就是让它们的值相等的元素的集合：
+\[ \{x\in X \,|\, f(x) = g(x)\}\subseteq A.\]
+在任意范畴里，我们可以这样构造等原对象：设$A,B$是范畴的对象，$a,b:\,A\to B$是两个映元。如果有对象$D$和映元$d:\,D\to A$，使得$d\catcom a = d\catcom b$，且对任何对象$C$以及映元$f:\, C\to A$，只要$f\catcom a = f\catcom b$，就有$h:\,C\to D$使得$h\catcom d = f$。也就是说，$f\catcom a = f\catcom b$这件事总能分解为$h\catcom d\catcom a = h\catcom d\catcom b$。换句话说，$D,d$成了“让$a,b$相等”这件事的“把关者”。
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (C) at (0,\dy);
+            \coordinate (R) at (\dx,\dy);
+            \coordinate (TR) at (2*\dx,\dy);
+            \node at (D) {$C$};
+            \node at (C) {$D$};
+            \node at (R) {$A$};
+            \node at (TR) {$B$};
+            \draw[->,shorten <=\ds, shorten >=\ds] (C) --node[midway, above] {$d$} (R);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, below right] {$f$} (R);
+            \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, left] {$h$} (C);
+            \draw[->,shorten <=\ds, shorten >=\ds] (R) to[bend left=30]node[midway, above] {$a$} (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (R) to[bend right=30]node[midway, below] {$b$} (TR);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{等原对象的遍一性质，用范畴的方法描述。}}
+    \label{fig:uni-prop-equalizer}
+\end{figure}
+\vspace{8pt}
+
+让我们在集合范畴中把等原对象的各个概念说清楚。集合范畴中，$a,b:\, A\to B$是两个映射，$D$是$A$的子集：$D=\{x\in A\,|\, a(x) = b(x)\}$。$d:\, D\to A$就是恒等映射，
+\begin{align*}
+    d:\quad D &\longrightarrow A \\
+              x\, &\longmapsto \,x
+\end{align*}
+我们把这种从子集到集合的恒等映射称为\textbf{含于映射}。如果某个集合$C$以及映射$f:\, C\to A$使得$a(f(x)) = b(f(x))$总成立，就说明$\forall x\in C,\;f(x)$都在$D$中，于是可以构造映射
+\begin{align*}
+    h:\quad C &\longrightarrow D \\
+              x\, &\longmapsto f(x)
+\end{align*}
+于是$h$与$d$复合就得到$f$。
+
+等原对象里的箭头方向也可以反过来，得到以下的等路图。这样构造的$D$称为等商对象。
+在集合范畴中，它表示用$q(a(x))=q(b(x))$构建的极小等价关系把$B$分成的等价类集合。这时，$q$是用来确定等价关系的映射，而$Q$就是所有等价类的集合。
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (C) at (0,\dy);
+            \coordinate (R) at (\dx,\dy);
+            \coordinate (TR) at (2*\dx,\dy);
+            \node at (D) {$C$};
+            \node at (C) {$D$};
+            \node at (R) {$A$};
+            \node at (TR) {$B$};
+            \draw[<-,shorten <=\ds, shorten >=\ds] (C) --node[midway, above] {$q$} (R);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (D) --node[midway, below right] {$f$} (R);
+            \draw[<-,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, left] {$h$} (C);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (R) to[bend left=30]node[midway, above] {$a$} (TR);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (R) to[bend right=30]node[midway, below] {$b$} (TR);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{等商对象的遍一性质，用范畴的方法描述。}}
+    \label{fig:uni-prop-coequalizer}
+\end{figure}
+\vspace{8pt}
+
+等原和等商的唯一同构性也不难说明。以下直接给出等路图，看图说话即可。
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round
+    ]
+    % ==============================
+    % Parameters
+    % ==============================
+    \def\OctaRadius{3.0}     % Distance from center to vertex
+    % Projection parameters
+    \def\Azimuth{22}         % Horizontal viewing angle
+    \def\Elevation{68}       % Vertical viewing angle
+    % ==============================
+    % 3D projection
+    % ==============================
+    \tdplotsetmaincoords{\Elevation}{\Azimuth}
+
+    \begin{scope}[tdplot_main_coords, scale=\OctaRadius]
+        \def\dm{0.7}
+        \def\ds{8}
+        \def\dc{0.18}
+        % Six vertices
+        \coordinate (A) at (0,0,0);
+        \coordinate (B) at (1,0,0);
+        \coordinate (C) at (-1,0,-1);
+        \coordinate (D1) at (-1,\dm,0);
+        \coordinate (D2) at (-1,-\dm,0);
+
+        % Edges
+        \draw[->,shorten <=\ds, shorten >=\ds] (D1) --node[midway, above] {$d$} (A);
+        \draw[->,shorten <=\ds, shorten >=\ds] (D2) --node[midway, above] {$d'$} (A);
+        \draw[->,shorten <=\ds, shorten >=\ds] (A) to[bend left=15]node[midway, above] {$a$} (B);
+        \draw[->,shorten <=\ds, shorten >=\ds] (A) to[bend right=15]node[midway, below left] {$b$} (B);
+        \draw[->,BrickRed,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$h$} (D1);
+        \draw[->,RoyalBlue,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, left] {$h'$} (D2);
+        \draw[->,shorten <=\ds, shorten >=\ds] (C) --node[midway, above] {$f$} (A);
+        \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D1) to[bend right=15] (D2);
+        \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D2) to[bend right=15] (D1);
+        \node at (-1-\dc,0.5*\dm-\dc,0) {$u$};
+        \node at (-1+\dc,\dc-0.5*\dm,0) {$v$};
+
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \node at (C) {$C$};
+        \node at (D1) {$D$};
+        \node at (D2) {$D'$};
+
+    \end{scope}
+    \begin{scope}[tdplot_main_coords, scale=\OctaRadius,shift={(2.5,0.97)}]
+        \def\dm{0.7}
+        \def\ds{8}
+        \def\dc{0.18}
+        % Six vertices
+        \coordinate (A) at (0,0,0);
+        \coordinate (B) at (1,0,0);
+        \coordinate (C) at (-1,0,-1);
+        \coordinate (D1) at (-1,\dm,0);
+        \coordinate (D2) at (-1,-\dm,0);
+
+        % Edges
+        \draw[<-,shorten <=\ds, shorten >=\ds] (D1) --node[midway, above] {$q$} (A);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (D2) --node[midway, above] {$q'$} (A);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (A) to[bend left=15]node[midway, above] {$a$} (B);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (A) to[bend right=15]node[midway, below left] {$b$} (B);
+        \draw[<-,BrickRed,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, right] {$h$} (D1);
+        \draw[<-,RoyalBlue,densely dashdotted,shorten <=\ds, shorten >=\ds] (C) --node[midway, left] {$h'$} (D2);
+        \draw[<-,shorten <=\ds, shorten >=\ds] (C) --node[midway, above] {$f$} (A);
+        \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D1) to[bend right=15] (D2);
+        \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D2) to[bend right=15] (D1);
+        \node at (-1-\dc,0.5*\dm-\dc,0) {$u$};
+        \node at (-1+\dc,\dc-0.5*\dm,0) {$v$};
+
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \node at (C) {$C$};
+        \node at (D1) {$D$};
+        \node at (D2) {$D'$};
+
+    \end{scope}
+
+    \end{tikzpicture}
+    \caption{\texttt{等原和等商对象的唯一同构性质。}}
+    \label{fig:uni-prop-equalizer-coequalizer-proof}
+\end{figure}
+
+%%%%
+
+最后来看\textbf{核}与\textbf{余核}的概念。核是我们在群论、寰论、平直代数学习中都遇到过的概念，它随着保持结构的映射出现。比如在平直代数中，直同态$f$的核就是所有让$f(\mathbf{u}) = \mathbf{0}$的向量$\mathbf{u}$的集合。我们学过的例子里，核总有某种结构。比如直变换的核是子空间，群同态的核是往合子群，寰同态的核是藏寰。在一般的范畴里，能否用遍一法拓展核的定义呢？
+
+核的本质是空元的原像。由于空元的特殊地位，其原像可以用来理解同态及其对应的结构。一般的范畴里，如何表示空元呢？给定$f:\,A\to B$，我们把$f(x) = e_Y$改为$f(x) = 0_{A\to B}(x)$。其中$0_{A\to B}$是零对象产生的$A$到$B$的零映元。只要范畴中有零对象，就能这样表示。
+
+$\Ker f$的角色是保证有映元$d\catcom f = d\catcom 0_{A\to B} = 0_{\Ker f\to B}$。而且$\Ker f$是满足这个条件的最广泛对象，即只要还有从任意$C$到$A$的映元也满足$d\catcom f = d\catcom 0_{A\to B}$，就能找到唯一的$h:\,C\to \Ker f$，使得$g = h\catcom d$。在群范畴里，这就是说由于$g(x) \in \Ker f$，所以可以唯一定义$h:\, x\to g(x)$，继而有$g(x) = d(h(x))$。
+
+于是我们可以这样刻画核：
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (C) at (0,\dy);
+            \coordinate (R) at (\dx,\dy);
+            \coordinate (TR) at (2*\dx,\dy);
+            \node at (C) {$\Ker f$};
+            \node at (D) {$C$};
+            \node at (R) {$A$};
+            \node at (TR) {$B$};
+            \draw[->,shorten <=2*\ds, shorten >=\ds] (C) --node[midway, above] {$d$} (R);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, below right] {$g$} (R);
+            \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, left] {$h$} (C);
+            \draw[->,shorten <=\ds, shorten >=\ds] (R) to[bend left=30]node[midway, above] {$f$} (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (R) to[bend right=30]node[midway, below] {$0_{A\to B}$} (TR);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{核对象是等原。}}
+    \label{fig:uni-prop-kernel}
+\end{figure}
+\vspace{8pt}
+
+也就是说，范畴中映元$f:A\to B$的核，就是$f$与零映元$0_{A\to B}$的等原。从另一个角度，如果把$0_{A\to B}$改为$0_{\Ker f\to B}$，又可以画出下面的路等图：
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (C) at (0,\dy);
+            \coordinate (T) at (0,2*\dy);
+            \coordinate (TL) at (-\dx,\dy);
+            \coordinate (TR) at (\dx,\dy);
+            \node at (D) {$C$};
+            \node at (C) {$\Ker f$};
+            \node at (T) {$B$};
+            \node at (TL) {$A$};
+            \node at (TR) {$0$};
+            \draw[->,shorten <=2*\ds, shorten >=\ds] (C) --node[midway, above] {$d$} (TL);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) --node[midway, right] {$g$} (TL);
+            \draw[->,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, right] {$h$} (C);
+            \draw[->,shorten <=2*\ds, shorten >=\ds] (C) -- (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (D) -- (TR);
+            \draw[->,shorten <=\ds, shorten >=\ds] (TL) --node[midway, above] {$f$} (T);
+            \draw[->,shorten <=\ds, shorten >=\ds] (TR) -- (T);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{核对象是织合。}}
+    \label{fig:uni-prop-kernel-2}
+\end{figure}
+\vspace{8pt}
+
+这样看的话，核是一种特殊的织合，而映元$f$成为了限制条件。
+
+把以上任一个等路图（比如类比等原的等路图）的箭头方向全反过来，就得到核的对偶，称为\textbf{余核}，记为$\Rek f$。其等路图如下：
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{3}
+        \def\dy{2}
+        \begin{scope}[shift={(0,0)}]
+            \def\ds{8}
+            \coordinate (D) at (0,0);
+            \coordinate (C) at (0,\dy);
+            \coordinate (R) at (\dx,\dy);
+            \coordinate (TR) at (2*\dx,\dy);
+            \node at (C) {$\Rek f$};
+            \node at (D) {$C$};
+            \node at (R) {$A$};
+            \node at (TR) {$B$};
+            \draw[<-,shorten <=2*\ds, shorten >=\ds] (C) --node[midway, above] {$q$} (R);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (D) --node[midway, below right] {$g$} (R);
+            \draw[<-,densely dashdotted,shorten <=\ds, shorten >=\ds] (D) --node[midway, left] {$h$} (C);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (R) to[bend left=30]node[midway, above] {$f$} (TR);
+            \draw[<-,shorten <=\ds, shorten >=\ds] (R) to[bend right=30]node[midway, below] {$0_{B\to A}$} (TR);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{\texttt{余核对象是等商。}}
+    \label{fig:uni-prop-cokernel}
+\end{figure}
+\vspace{8pt}
+
+核与余核的构造方式和等原、等商的构造方式一样，因此验证唯一同构性的方法也一致，这里不赘述。
+
+如何理解余核呢？在群范畴里，$q$将群同态$f$的像和$q\circ 0_{B\to A}$等同起来。而$q\circ 0_{B\to A}$就是$0_{B\to\Rek f}$，也就是说，$\forall \,x\in B$，$q(f(x)) = e$，其中$e$是$\Rek f$的空元。这说明$q$作为同态，其核就包括了$e$。由于$q$的核是$A$的往合子群，所以$q$是$\Img f$的往合闭包（包含$\Img f$的最小往合子群）。$\Img f$越大，$\Rek f = \Img q$就越“小”。如果$\Img f = A$，那么$\Rek f$就是$\{e\}$。
+
+在直范畴里可以更好地看清余核的性质。这时$\forall \,\mathbf{u}\in B$，$q(f(\mathbf{u})) = \mathbf{0}$。因此$\Img f$作为$A$的子空间是$q$的核，而直同态基本定理说明其维度加上$\Rek f$的维度就是$\dim A$。即：
+\[\dim \Rek f = \dim A - \rang f.\]
+对比$\Ker f$的维度：
+\[\dim \Ker f + \rang f = \dim B. \]
+于是有：
+\[ \dim \Ker f + \dim A = \dim \Rek f + \dim B.\]
+如果$f$是单同态，那么$\dim \Ker f = 0$，这时$\dim \Rek f = \dim A - \dim B$。即空间$A$比空间$B$大多少维，$\Rek f$就有多少维。如果$f$是满同态，$\dim \Rek f = 0$，即$\Rek f$就是零空间$\{\mathbf{0}\}$。
+
+% 即反积对象在集合范畴中对应把$f,g$对应到
+% \[
+%     f\sqcup g: x\mapsto\left\{\begin{array}{ll}
+%         (f(x),0) & \mbox{若}\;x\in A \\
+%         (g(x),1) & \mbox{若}\;x\in B
+%     \end{array}\right.
+% \]
+% 的映射。
+
+% 为什么需要遍一性质呢？有以下几个动机：
+% \begin{enumerate}
+%     \item 遍一性质提供了统一的定义：许多看似不同的构造，背后满足同一个遍一性质。一旦认出遍一性质，就认出了一种结构在所有场合中的"同一张面孔"。
+%     \item 遍一性质说明了本质的唯一：满足同一遍一性质的对象，彼此之间必然存在唯一的同构。这意味着：无论用什么具体方法构造，得到的对象“本质上是同一个”。我们不再需要担心两种构造是否“真的一样”——遍一性质保证了这一点。
+%     \item 遍一性质兑现了操作的优先：遍一性质本身就是一个操作指南，它直接告诉你“能做什么”“满足什么”，而不需要从构造方法或定义缀连来。从遍一性质出发，可以直接进行操作。这使得证明更加简洁，也使得结论可以推广到更一般的场合。
+% \end{enumerate}
+
+\chapter{映畴与通态}
+
+\section{映畴}
+范畴作为对象，必然也有相互关系。这个关系被定义为\textbf{映畴}。它是保持范畴的结构的相互关系。
+
+\begin{df}
+    设$X,Y$是范畴。定义$X$到$Y$的\textbf{正变映畴}$\phi$。它包括一个把$X$中对象对应到$Y$中对象的对应规则：
+    \[ \phi^{\catobj}:\quad \CatObj_X \longrightarrow \CatObj_Y\]
+    和一个把$X$的映元对应到$Y$的映元的映射：
+    \[\phi^{\cathom}:\quad \CatHom_X \longrightarrow \CatHom_Y. \]
+    具体来说，$\forall \;A,B \in \CatObj_X$，$\phi^{\cathom}$限制在$\CatHom_X(A,B)$的部分$\phi_{A,B}^{\cathom}$都把$\CatHom_X(A,B)$中的映元映射为$\CatHom_Y(\phi^{\catobj}(A),\phi^{\catobj}(B))$中的映元。所有
+    \begin{align*}
+        \phi_{A,B}^{\cathom}:\quad\CatHom_X(A,B) \longrightarrow \CatHom_Y(\phi^{\catobj}(A),\phi^{\catobj}(B)) 
+    \end{align*}
+    合并起来，就构成了$\phi^{\cathom}$。但为了方便起见，在不致于混淆的情况下，一般用$\phi^{\cathom}$指代$\phi_{A,B}^{\cathom}$。
+
+    $\phi^{\cathom}$满足两个条件：
+    \begin{enumerate}
+        \item 保持恒等映元：$\forall\,A\in\CatObj_X$，$\phi^{\cathom}(e_A) = e_{\phi^{\catobj}(A)}$
+        \item 保持复合映射：$\forall\,A,B\in\CatObj_X$，$\forall \,f\in\CatHom_X(A,B),\,g\in\CatHom_X(B,C)$，
+        \[
+            \phi^{\cathom}(\CatCom_X(f,g)) = \CatCom_Y(\phi^{\cathom}(f),\phi^{\cathom}(g)).
+        \]
+    \end{enumerate}
+\end{df}
+
+可以用图来理解映畴的作用：
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\dsx{20}
+        \def\dsy{10}
+        \def\px{0.6}
+        \def\py{0.8}
+
+        \coordinate (A) at (0,  \dy);
+        \coordinate (B) at (0,  0);
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+        \node[right] at ($(A)!0.5!(B)$) {$f$}; 
+        \draw[dashed] (-2*\px,-\py) rectangle (\px,\dy+\py);
+        \node at (-2*\px+0.4,\dy+0.6*\py) {$X$};
+        \begin{scope}[shift={(5-0.5*\dx+0.25*\px,0)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \node at (A1) {$\phi^{\catobj}(A)$};
+            \node at (B1) {$\phi^{\catobj}(B)$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\phi^{\cathom}(f)$}; 
+            \draw[dashed] (-2.5*\px,-\py) rectangle (2.5*\px,\dy+\py);
+            \node at (2.5*\px-0.6,\dy+0.6*\py) {$Y$};
+        \end{scope}
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,0)--(5-0.5*\dx+0.25*\px,0);
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,\dy)--(5-0.5*\dx+0.25*\px,\dy);
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (0,0.5*\dy)--(5-0.5*\dx+0.25*\px,0.5*\dy);
+        \node[BrickRed] at (2.5-0.5*\dx+0.5*\px,\dy+\py+0.5) {$\phi$};
+    \end{tikzpicture}
+\end{figure}
+\vspace{8pt}
+
+用图的话语来说，映畴就是把一张图变换到另一张图，把顶点变换为顶点，把一对顶点之间的边变换到相应顶点之间的边。由于范畴里的“边”是映元，是有方向的，所以可以把“边”的方向反过来。这样定义的映畴称为\textbf{反变映畴}，而前面我们定义的映畴称为\textbf{正变映畴}：
+
+\begin{df}
+    设$X,Y$是范畴。定义$X$到$Y$的\textbf{反变映畴}$\phi$。它包括一个把$X$中对象对应到$Y$中对象的对应规则：
+    \[ \phi^{\catobj}:\quad \CatObj_X \longrightarrow \CatObj_Y\]
+    和一个把$X$的映元集合对应到$Y$中映元集合的映射：
+    \[\phi^{\cathom}:\quad \CatHom_X \longrightarrow \CatHom_Y. \]
+    具体来说，$\forall \;A,B \in \CatObj_X$，$\phi^{\cathom}$限制在$\CatHom_X(A,B)$的部分$\phi_{A,B}^{\cathom}$都把$\CatHom_X(A,B)$中的映元映射为$\CatHom_Y(\phi^{\catobj}(B),\phi^{\catobj}(A))$中的映元。所有
+    \begin{align*}
+        \phi_{A,B}^{\cathom}:\quad\CatHom_X(A,B) \longrightarrow \CatHom_Y(\phi^{\catobj}(B),\phi^{\catobj}(A)) 
+    \end{align*}
+    合并起来，就构成了$\phi^{\cathom}$。但为了方便起见，在不致于混淆的情况下，一般用$\phi^{\cathom}$指代$\phi_{A,B}^{\cathom}$。
+    
+    $\phi^{\cathom}$满足两个条件：
+    \begin{enumerate}
+        \item 保持恒等映元：$\forall\,A\in\CatObj_X$，$\phi^{\cathom}(e_A) = e_{\phi^{\catobj}(A)}$
+        \item 保持复合映射：$\forall\,A,B\in\CatObj_X$，$\forall \,f\in\CatHom_X(A,B),\,g\in\CatHom_X(B,C)$，
+        \[
+            \phi^{\cathom}(\CatCom_X(f,g)) = \CatCom_Y(\phi^{\cathom}(g),\phi^{\cathom}(f)).
+        \]
+    \end{enumerate}
+    换句话说，$X$到$Y$的反变映畴可以通过$X$的反范畴$X^{\CatOpp}$到$Y$的正变映畴定义，或者通过$X$到$Y^{\CatOpp}$的正变映畴定义。
+\end{df}
+
+反变映畴的作用也可以用图来理解：
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\dsx{20}
+        \def\dsy{10}
+        \def\px{0.6}
+        \def\py{0.8}
+
+        \coordinate (A) at (0,  \dy);
+        \coordinate (B) at (0,  0);
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+        \node[right] at ($(A)!0.5!(B)$) {$f$}; 
+        \draw[dashed] (-2*\px,-\py) rectangle (\px,\dy+\py);
+        \node at (-2*\px+0.4,\dy+0.6*\py) {$X$};
+        \begin{scope}[shift={(5-0.5*\dx+0.25*\px,0)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \node at (A1) {$\phi^{\catobj}(A)$};
+            \node at (B1) {$\phi^{\catobj}(B)$};
+            \draw[<-, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\phi^{\cathom}(f)$}; 
+            \draw[dashed] (-2.5*\px,-\py) rectangle (2.5*\px,\dy+\py);
+            \node at (2.5*\px-0.6,\dy+0.6*\py) {$Y$};
+        \end{scope}
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,0)--(5-0.5*\dx+0.25*\px,0);
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,\dy)--(5-0.5*\dx+0.25*\px,\dy);
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (0,0.5*\dy)--(5-0.5*\dx+0.25*\px,0.5*\dy);
+        \node[BrickRed] at (2.5-0.5*\dx+0.5*\px,\dy+\py+0.5) {$\phi$};
+    \end{tikzpicture}
+\end{figure}
+\vspace{8pt}
+
+可以看到只是边（映元）反向了。但顶点（对象）仍然是一样的。如果我们先为$X$取反范畴，把边（映元）的方向先反过来，然后再做正变映畴到$Y$，那么结果是和直接做反变映畴一样的。同理，如果做完正变映畴后，对$Y$取反映畴，把边（映元）的方向反过来，那么结果也是和直接做反变映畴一样的。
+
+另外，我们可以定义映畴$\phi: X\rightarrow Y$的反映畴：
+\begin{align*}
+    \phi^{\CatOpp}: \quad X^{\CatOpp} \longrightarrow Y^{\CatOpp}
+\end{align*}
+它和$\phi$的关系如下图：
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\dsx{20}
+        \def\dsy{10}
+        \def\px{0.6}
+        \def\py{0.8}
+        \def\sy{4.5}
+        \def\sx{5}
+
+        \begin{scope}[shift={(-0.5*\px,0)}]
+            \coordinate (A) at (0,  \dy);
+            \coordinate (B) at (0,  0);
+            \node at (A) {$A$};
+            \node at (B) {$B$};
+            \draw[<-, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+            \node[right] at ($(A)!0.5!(B)$) {$f^{\CatOpp}$}; 
+            \draw[dashed] (-2*\px,-\py) rectangle (1.5*\px,\dy+\py);
+            \node at (-2*\px+0.4,\dy+0.6*\py) {$X^{\CatOpp}$};
+            \draw[-Stealth,dashed,MidnightBlue,shorten <=0.5*\dsx,shorten >=\dsx] (0,0)--(5-0.5*\dx+1.45*\px,0);
+            \draw[-Stealth,dashed,MidnightBlue,shorten <=0.5*\dsx,shorten >=\dsx] (0,\dy)--(5-0.5*\dx+1.45*\px,\dy);
+        \end{scope}
+        \begin{scope}[shift={(\sx-0.5*\dx+1*\px,0)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \node at (A1) {$\phi^{\catobj}(A)$};
+            \node at (B1) {$\phi^{\catobj}(B)$};
+            \draw[<-, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\phi^{\cathom}(f)^{\CatOpp}$}; 
+            \draw[dashed] (-3.25*\px,-\py) rectangle (2.5*\px,\dy+\py);
+            \node at (2.5*\px-0.4,\dy+0.6*\py) {$Y^{\CatOpp}$};
+        \end{scope}
+        \begin{scope}[shift={(0,\sy)}]
+            \coordinate (A) at (0,  \dy);
+            \coordinate (B) at (0,  0);
+            \node at (A) {$A$};
+            \node at (B) {$B$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+            \node[right] at ($(A)!0.5!(B)$) {$f$}; 
+            \draw[dashed] (-2*\px,-\py) rectangle (\px,\dy+\py);
+            \node at (-2*\px+0.4,\dy+0.6*\py) {$X$};
+            \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,0)--(5-0.5*\dx+0.25*\px,0);
+            \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,\dy)--(5-0.5*\dx+0.25*\px,\dy);
+            \draw[-Stealth,dashed,BrickRed,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (0,0.5*\dy)--(5-0.5*\dx+0.25*\px,0.5*\dy);
+            \node[BrickRed] at (2.5-0.5*\dx+0.5*\px,\dy+\py) {$\phi$};
+        \end{scope}
+        \begin{scope}[shift={(\sx-0.5*\dx+0.25*\px,\sy)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \node at (A1) {$\phi^{\catobj}(A)$};
+            \node at (B1) {$\phi^{\catobj}(B)$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\phi^{\cathom}(f)$}; 
+            \draw[dashed] (-2.5*\px,-\py) rectangle (2.5*\px,\dy+\py);
+            \node at (2.5*\px-0.4,\dy+0.6*\py) {$Y$};
+        \end{scope}
+        \draw[-Stealth,dashed,MidnightBlue,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (0,0.5*\dy)--(5-0.5*\dx+0.5*\px,0.5*\dy);
+        \node[MidnightBlue] at (2.5-0.5*\dx+0.5*\px,\dy+\py) {$\phi^{\CatOpp}$};
+    \end{tikzpicture}
+\end{figure}
+\vspace{8pt}
+
+我们定义$\phi^{\CatOpp}$把$X$中的对象$A,B$仍然对应到$\phi^{\catobj}(A),\phi^{\catobj}(B)$。映元$f\in\CatHom_X(A,B)$在$X^{\CatOpp}$中变为$f^{\CatOpp}\in\CatHom_{X^{\catopp}}(B,A)$，我们定义$\phi^{\CatOpp}$将它映射到$\phi^{\cathom}(f)^{\CatOpp}\in\CatHom_{Y^{\catopp}}(\phi^{\catobj}(B),\phi^{\catobj}(A))$，而$\phi^{\cathom}(f)^{\CatOpp}$就是把$\phi^{\cathom}(f)\in\CatHom_{Y}(\phi^{\catobj}(A),\phi^{\catobj}(B))$的箭头方向调转得到的。所以，本质上，$\phi^{\CatOpp}$只是把调转方向后的映元$f$做了和$\phi$同样的映射。
+
+\textbf{注意}：$\phi^{\CatOpp}$并不是$\phi$，但在正变和反变性质上，$\phi^{\CatOpp}$和$\phi$是一样的。如果$\phi$是正变映畴，那么$\phi^{\CatOpp}$也是正变映畴；如果$\phi$是反变映畴，那么$\phi^{\CatOpp}$也是反变映畴。反之亦然：如果$\phi^{\CatOpp}$是正变（反变）映畴，那么$\phi$也是正变（反变）映畴。这个性质类似于“负负得正”，即把箭头方向两次反转，就得回原来的方向。
+
+% \begin{ex}[常映畴]
+%     给定范畴$X,Y$，关于对象$A\in\CatObj_Y$的\textbf{常映畴}$\phi_A:X\rightarrow Y$把$X$所有对象映射到$A$，把所有映元都映射到$e_A$。
+% \end{ex}
+
+% \begin{ex}[投影映畴]
+%     给定范畴$X,Y$，其积范畴$X\times Y$到$X$和$Y$有\textbf{投影映畴}：
+%     \begin{align*}
+%         \pi_X:\quad X\times Y &\longrightarrow X & \pi_Y:\quad X\times Y &\longrightarrow Y \\
+%         (A,B) &\longmapsto A & (A,B) &\longmapsto B
+%     \end{align*}
+% \end{ex}
+
+% \begin{ex}[对角映畴]
+%     给定范畴$X$，它到积范畴$X\times X$有\textbf{对角映畴}：
+%     \begin{align*}
+%         \delta_X:\quad X &\longrightarrow X\times X \\
+%         A &\longmapsto (A,A)
+%     \end{align*}
+    
+% \end{ex}
+
+% \begin{ex}
+%     给定域$\mathbb{K}$，$\mathbb{K}$上的平直空间构成的范畴$\CatVec_{\mathbb{K}}$通过取对偶得到反变映畴：
+%     \begin{align*}
+%         (-)_{\mathbb{K}}^*:\quad \CatVec_{\mathbb{K}} &\longrightarrow \CatVec_{\mathbb{K}} \\
+%         \mathbb{V} &\longmapsto \mathbb{V}^* = \CatHom(\mathbb{V},\mathbb{K})
+%     \end{align*}
+
+% \end{ex}
+
+% \begin{ex}[遗忘映畴]
+%     \textbf{遗忘映畴}是把有代数结构的对象对应到它的基底集合，但只保留作为集合的性质，而不保留代数结构。我们说代数结构被遗忘了。
+
+%     考虑群$(G,\star)$。群运算$\star$是$G$成为群的关键。考虑映畴：
+%     \begin{align*}
+%         \forget:\quad\CatGrp\; &\longrightarrow \;\CatSet
+%     \end{align*}
+%     它把群$(G,\star)$对应到集合$G$，把群同态对应到相同的集合映射。由于对象变成了集合，结构消失了，所以群同态只是集合之间的映射。
+
+%     其他类似的范畴之间也有遗忘映畴。
+% \end{ex}
+
+% \begin{ex}[自生映畴]
+%     \textbf{自生映畴}是让对象按某种规则自由地衍生出结构来。典型的是由集合衍生出群结构，得到自生群。考虑集合范畴到群范畴的自生映畴：
+%     \begin{align*}
+%         \grow:\quad\CatSet\; &\longrightarrow \;\CatGrp
+%     \end{align*}
+%     它让集合根据群运算自由生成群，而集合间的映射由自生群的泛性质唯一延展为群同态。在生成元上按给定集合映射作用；恒等集合映射诱导恒等同态。而对象的恒等映元与范畴的复合映射则由唯一延展自然得到。
+% \end{ex}
+
+% \begin{ex}[取映映畴]
+%     \textbf{取映映畴}做的事情是把范畴里关于某个对象的映元按照范畴的构造全部取出来。具体来说，固定范畴$X$中对象$A$，考虑它到集合范畴的映畴：
+%     \begin{align*}
+%         \CatHom(A,-):\quad X\; &\longrightarrow \;\CatSet
+%     \end{align*}
+%     $\forall\,B\in\CatObj_X$，它把$B\in\CatObj_X$映射到映元集合$\CatHom_X(A,B)$。$\forall\,B,C\in\CatObj_X$，它把映元集合$\CatHom_X(B,C)$映射到由$\CatHom_X(A,B)$和$\CatHom_X(A,C)$之间的映元构成的集合。具体来说，$\forall \,f\in \CatHom_X(B,C)$，可以定义：
+%     \begin{align*}
+%         \CatHom_X(A,f): \CatHom_X(A,B) &\longrightarrow \CatHom_X(A,C) \\
+%         h\;\; &\longmapsto \,\CatCom_X(h, f)
+%     \end{align*}
+%     于是取映映畴把$f$映射到$\CatHom_X(A,f)$。可以验证它保持恒等映元、保持集合范畴的复合映射。
+%     \begin{enumerate}
+%         \item $\forall\,B\in\CatObj_X$，$e_B$映射为$\CatHom_X(A,e_B)$。它将$h\in\CatHom_X(A,B)$映射为$\CatCom_X(h, e_B)=h$，所以$\CatHom_X(A,e_B)$是映元集合$\CatHom_X(A,B)$上的恒等映射，即作为集合范畴对象的恒等映元。
+%         \item $\forall\,B,C,D\in\CatObj_X$，$\forall\,f\in\CatHom_X(B,C),\;g\in\CatHom_X(C,D)$范畴$X$的复合：$\CatCom_X(f,g)$经过映射变为$\CatHom_X(A,\CatCom_X(f,g))$，它将$h\in\CatHom_X(A,B)$映射为$\CatCom_X(h, \CatCom_X(f,g))$。而
+%         \[
+%         \CatCom_X(h, \CatCom_X(f,g)) = \CatCom_X(\CatCom_X(h,f),g) = \CatHom_X(A,g)\circ\CatHom_X(A,f).
+%         \]
+%         其中$\circ$是映射的复合，即集合范畴的复合映射。
+%     \end{enumerate}
+
+%     此外，固定$A\in\CatObj_X$，可以类似定义\textbf{取映反变映畴}：$X^{\CatOpp} \rightarrow \CatSet$。它把$X$的对象$B$映射到映元集合$\CatHom_X(B,A)$，把映元集合$\CatHom_X(C,B)$映射到由$\CatHom_X(B,A)$和$\CatHom_X(C,A)$之间的映元构成的集合。具体来说，$\forall \,f\in \CatHom_X(C,B)$，可以定义：
+%     \begin{align*}
+%         \CatHom_X(f,A): \CatHom_X(B,A) &\longrightarrow \CatHom_X(C,A) \\
+%         h\;\; &\longmapsto \,\CatCom_X(f,h)
+%     \end{align*}
+%     于是取映反变映畴把$f$映射到$\CatHom_X(f,A)$。
+% \end{ex}
+
+\begin{ex}[常映畴]
+    给定范畴$X,Y$，取定$Y$的一个对象$A\in\CatObj_Y$。关于$A$的\textbf{常映畴}$\phi_A:X\rightarrow Y$定义如下：
+
+    对象映射：$\forall\,B\in\CatObj_X$，$\phi^{\catobj}(B) = A$。
+
+    映元映射：$\forall\,B,C\in\CatObj_X$，$\forall\,f\in\CatHom_X(B,C)$，$\phi^{\cathom}(f) = e_A\in\CatHom_Y(A,A)$。
+
+    验证映畴性质：
+    \begin{enumerate}
+        \item 保持恒等映元：$\forall\,B\in\CatObj_X$，$\phi^{\cathom}(e_B) = e_A = e_{\phi^{\catobj}(B)}$。
+        \item 保持复合：$\forall\,f\in\CatHom_X(B,C)$，$g\in\CatHom_X(C,D)$，
+        \[\phi^{\cathom}(\CatCom_X(f,g)) = e_A = \CatCom_Y(e_A, e_A) = \CatCom_Y(\phi^{\cathom}(f), \phi^{\cathom}(g)).\]
+    \end{enumerate}
+    常映畴把整个范畴$X$"坍缩"为$Y$中的一个点。
+\end{ex}
+
+\begin{ex}[投影映畴]
+    给定范畴$X,Y$，其积范畴$X\times Y$到$X$和$Y$有\textbf{投影映畴}：
+    \begin{align*}
+        \pi_X:\quad X\times Y &\longrightarrow X & \pi_Y:\quad X\times Y &\longrightarrow Y \\
+        (A,B) &\longmapsto A & (A,B) &\longmapsto B
+    \end{align*}
+
+    以$\pi_X$为例，完整构造如下：
+
+    对象映射：$\forall\,(A,B)\in\CatObj_{X\times Y}$，$(\pi_X)^{\catobj}(A,B) = A$。
+
+    映元映射：$\forall\,(A,B),(C,D)\in\CatObj_{X\times Y}$，$\forall\,(f_X,f_Y)\in\CatHom_{X\times Y}((A,B),(C,D))$，
+    \[(\pi_X)^{\cathom}(f_X, f_Y) = f_X \in \CatHom_X(A,C).\]
+
+    验证映畴性质：
+    \begin{enumerate}
+        \item 保持恒等映元：$(\pi_X)^{\cathom}(e_{(A,B)}) = (\pi_X)^{\cathom}(e_A, e_B) = e_A = e_{(\pi_X)^{\catobj}(A,B)}$。
+        \item 保持复合：设$(f_X, f_Y)\in\CatHom_{X\times Y}((A,B),(C,D))$，\\$(g_X, g_Y)\in\CatHom_{X\times Y}((C,D),(E,F))$，则
+        \begin{align*}
+        (\pi_X)^{\cathom}(\CatCom_{X\times Y}((f_X,f_Y),(g_X,g_Y))) &= (\pi_X)^{\cathom}(\CatCom_X(f_X,g_X),\,\CatCom_Y(f_Y,g_Y)) \\
+        &= \CatCom_X(f_X, g_X) \\
+        &= \CatCom_X((\pi_X)^{\cathom}(f_X,f_Y),\,(\pi_X)^{\cathom}(g_X,g_Y)).
+        \end{align*}
+    \end{enumerate}
+    $\pi_Y$的构造完全类似，取第二个分量即可。
+\end{ex}
+
+\begin{ex}[对角映畴]
+    给定范畴$X$，它到积范畴$X\times X$有\textbf{对角映畴}：
+    \begin{align*}
+    \delta_X:\quad X &\longrightarrow X\times X \\
+    A &\longmapsto (A,A)
+    \end{align*}
+
+    完整构造如下：
+
+    对象映射：$\forall\,A\in\CatObj_X$，$(\delta_X)^{\catobj}(A) = (A,A)$。
+
+    映元映射：$\forall\,A,B\in\CatObj_X$，$\forall\,f\in\CatHom_X(A,B)$，
+    \[(\delta_X)^{\cathom}(f) = (f,f)\in\CatHom_{X\times X}((A,A),(B,B)).\]
+
+    验证映畴性质：
+    \begin{enumerate}
+        \item 保持恒等映元：$(\delta_X)^{\cathom}(e_A) = (e_A, e_A) = e_{(A,A)} = e_{(\delta_X)^{\catobj}(A)}$。
+        \item 保持复合：$\forall\,f\in\CatHom_X(A,B)$，$g\in\CatHom_X(B,C)$，
+        \begin{align*}
+            (\delta_X)^{\cathom}(\CatCom_X(f,g)) &= (\CatCom_X(f,g),\,\CatCom_X(f,g)) = \CatCom_{X\times X}((f,f),\,(g,g)) \\
+            &= \CatCom_{X\times X}((\delta_X)^{\cathom}(f),\,(\delta_X)^{\cathom}(g)).    
+        \end{align*}
+    \end{enumerate}
+    对角映畴把每个对象“复制”为积范畴中的有序对，把每个映元“复制”为积范畴中的有序对映元。
+\end{ex}
+
+\begin{ex}[对偶平直空间映畴]
+    给定域$\mathbb{K}$，$\mathbb{K}$上的平直空间构成的范畴$\CatVec_{\mathbb{K}}$通过取对偶得到一个\textbf{反变映畴}：
+    \begin{align*}
+    (-)_{\mathbb{K}}^*:\quad \CatVec_{\mathbb{K}} &\longrightarrow \CatVec_{\mathbb{K}} \\
+    \mathbb{V} &\longmapsto \mathbb{V}^* = \CatHom_{\CatVec_{\mathbb{K}}}(\mathbb{V},\mathbb{K})
+    \end{align*}
+
+    完整构造如下：
+
+    对象映射：$\forall\,\mathbb{V}\in\CatObj_{\CatVec_{\mathbb{K}}}$，$((-)^*)^{\catobj}(\mathbb{V}) = \mathbb{V}^*$，即$\mathbb{V}$上所有直型构成的平直空间。
+
+    映元映射：$\forall\,\mathbb{V},\mathbb{W}\in\CatObj_{\CatVec_{\mathbb{K}}}$，$\forall\,T\in\CatHom_{\CatVec_{\mathbb{K}}}(\mathbb{V},\mathbb{W})$（即直映射$T:\mathbb{V}\to\mathbb{W}$），
+    \begin{align*}
+    ((-)^*)^{\cathom}(T) = T^*:\quad \mathbb{W}^* &\longrightarrow \mathbb{V}^* \\
+    \varphi\;\; &\longmapsto \;\varphi\circ T
+    \end{align*}
+    即$T^*(\varphi) = \varphi\circ T$，对任意$\varphi\in\mathbb{W}^*$。注意$T^*$的方向是$\mathbb{W}^*\to\mathbb{V}^*$，与$T:\mathbb{V}\to\mathbb{W}$方向相反，故为反变映畴。
+
+    验证映畴性质：
+    \begin{enumerate}
+        \item 保持恒等映元：$\forall\,\varphi\in\mathbb{V}^*$，$(e_{\mathbb{V}})^*(\varphi) = \varphi\circ e_{\mathbb{V}} = \varphi$，故$(e_{\mathbb{V}})^* = e_{\mathbb{V}^*}$。
+        \item 保持复合（反变）：设$T\in\CatHom_{\CatVec_{\mathbb{K}}}(\mathbb{V},\mathbb{W})$，$S\in\CatHom_{\CatVec_{\mathbb{K}}}(\mathbb{W},\mathbb{U})$，则$\forall\,\psi\in\mathbb{U}^*$，
+        \[(S\circ T)^*(\psi) = \psi\circ(S\circ T) = (\psi\circ S)\circ T = T^*(\psi\circ S) = T^*(S^*(\psi)) = (T^*\circ S^*)(\psi).\]
+        故$(S\circ T)^* = T^*\circ S^*$，即$((-)^*)^{\cathom}(\CatCom(T,S)) = \CatCom(((-)^*)^{\cathom}(S),\,((-)^*)^{\cathom}(T))$，复合次序反转。
+    \end{enumerate}
+\end{ex}
+
+\begin{ex}[遗忘映畴]
+    \textbf{遗忘映畴}把带有代数结构的对象映射到它的基底集合，只保留集合性质，而将代数结构遗忘。
+
+    最典型的例子是群范畴到集合范畴的遗忘映畴：
+    \begin{align*}
+    \forget:\quad\CatGrp\; &\longrightarrow \;\CatSet
+    \end{align*}
+
+    完整构造如下：
+
+    对象映射：$\forall\,(G,\star)\in\CatObj_{\CatGrp}$，$\forget^{\catobj}(G,\star) = G$，即取群$G$的基底集合，遗忘群运算$\star$。
+
+    映元映射：$\forall\,(G,\star),(H,\bullet)\in\CatObj_{\CatGrp}$，$\forall\,\varphi\in\CatHom_{\CatGrp}((G,\star),(H,\bullet))$（即群同态$\varphi:G\to H$），
+    \[\forget^{\cathom}(\varphi) = \varphi\in\CatHom_{\CatSet}(G,H),\]
+    即把群同态视为相同的集合映射，遗忘其保持群运算的性质。
+
+    验证映畴性质：
+    \begin{enumerate}
+        \item 保持恒等映元：$\forget^{\cathom}(e_{(G,\star)})$就是集合$G$上的恒等映射，即$e_G = e_{\forget^{\catobj}(G,\star)}$。
+        \item 保持复合：群同态的复合作为集合映射的复合，$\forget^{\cathom}(\psi\circ\varphi) = \psi\circ\varphi = \forget^{\cathom}(\psi)\circ\forget^{\cathom}(\varphi)$。
+    \end{enumerate}
+
+    类似地，有：
+    \begin{itemize}
+        \item $\CatRing\to\CatSet$：含幺寰$\to$基底集合，遗忘加法和乘法。
+        \item $\CatMod_R\to\CatSet$：$R$-境$\to$基底集合，遗忘境结构。
+        \item $\CatTop\to\CatSet$：有邻空间$\to$基底集合，遗忘邻则。
+        \item $\CatGrp\to\CatSet$可分解为$\CatGrp\to\CatMon\to\CatSet$，先遗忘逆元得到屮，再遗忘运算得到集合。
+    \end{itemize}
+\end{ex}
+
+\begin{ex}[自生映畴]
+\textbf{自生映畴}让对象按某种规则自由地衍生出结构。典型的是由集合自由生成群，得到自生群。考虑集合范畴到群范畴的自生映畴：
+\begin{align*}
+\grow:\quad\CatSet\; &\longrightarrow \;\CatGrp
+\end{align*}
+
+完整构造如下：
+
+对象映射：$\forall\,S\in\CatObj_{\CatSet}$，$\grow^{\catobj}(S) = F(S)$，即由$S$生成的\textbf{自生群}。$F(S)$的元素是$S\cup S^{-1}$上的有限字（即形如$s_1^{\pm 1}s_2^{\pm 1}\cdots s_n^{\pm 1}$的串），运算为字的拼接后消去相邻的$ss^{-1}$或$s^{-1}s$。$S$中的元素称为$F(S)$的\textbf{生成元}。
+
+映元映射：$\forall\,S,T\in\CatObj_{\CatSet}$，$\forall\,f\in\CatHom_{\CatSet}(S,T)$（即集合映射$f:S\to T$），由自生群的泛性质，$f$唯一延展为群同态：
+\begin{align*}
+\grow^{\cathom}(f) = F(f):\quad F(S) &\longrightarrow F(T) \\
+s_1^{\pm 1}s_2^{\pm 1}\cdots s_n^{\pm 1}\;\; &\longmapsto \;f(s_1)^{\pm 1}f(s_2)^{\pm 1}\cdots f(s_n)^{\pm 1}
+\end{align*}
+即在生成元上按$f$作用，再按群同态的要求唯一延拓到整个$F(S)$。
+
+验证映畴性质：
+\begin{enumerate}
+\item 保持恒等映元：$F(e_S)$在生成元上的作用为$F(e_S)(s) = e_S(s) = s$，故$F(e_S)$是$F(S)$上的恒等群同态。
+\item 保持复合：$\forall\,f\in\CatHom_{\CatSet}(S,T)$，$g\in\CatHom_{\CatSet}(T,U)$，在生成元上：
+\[F(g\circ f)(s) = (g\circ f)(s) = g(f(s)) = F(g)(F(f)(s)) = (F(g)\circ F(f))(s).\]
+由自生群的泛性质（群同态由生成元上的值唯一决定），$F(g\circ f) = F(g)\circ F(f)$。
+\end{enumerate}
+
+类似地，可以定义集合到环的自生映畴、集合到平直空间的自生映畴等。
+\end{ex}
+
+\begin{ex}[取映映畴]
+\textbf{取映映畴}把范畴里关于某个固定对象的所有映元按照范畴的构造全部取出来。
+
+\textbf{正变取映映畴}：固定范畴$X$中对象$A\in\CatObj_X$，定义映畴：
+\begin{align*}
+\CatHom_X(A,-):\quad X\; &\longrightarrow \;\CatSet
+\end{align*}
+
+对象映射：$\forall\,B\in\CatObj_X$，$\CatHom_X(A,B)$是从$A$到$B$的映元集合，作为集合范畴的对象。
+
+映元映射：$\forall\,B,C\in\CatObj_X$，$\forall\,f\in\CatHom_X(B,C)$，定义集合映射：
+\begin{align*}
+\CatHom_X(A,f):\quad \CatHom_X(A,B) &\longrightarrow \CatHom_X(A,C) \\
+h\;\; &\longmapsto \,\CatCom_X(h, f)
+\end{align*}
+即把映元$h:A\to B$与$f:B\to C$复合，得到$h$经$f$的推前。
+
+验证映畴性质：
+\begin{enumerate}
+\item 保持恒等映元：$\forall\,B\in\CatObj_X$，$\CatHom_X(A,e_B)$将$h\in\CatHom_X(A,B)$映射为$\CatCom_X(h, e_B) = h$，故$\CatHom_X(A,e_B) = e_{\cathom_X(A,B)}$。% 这里使用简记符号\cathom。简记符号的一个用法是在上标、下标中需要使用到原版记号时，为了排版美观而替代使用。
+\item 保持复合：$\forall\,f\in\CatHom_X(B,C)$，$g\in\CatHom_X(C,D)$，$\forall\,h\in\CatHom_X(A,B)$，
+\begin{align*}
+\CatHom_X(A,\CatCom_X(f,g))(h) &= \CatCom_X(h,\CatCom_X(f,g)) \\
+&= \CatCom_X(\CatCom_X(h,f),g) \\
+&= \CatHom_X(A,g)(\CatCom_X(h,f)) \\
+&= \CatHom_X(A,g)(\CatHom_X(A,f)(h)) \\
+&= (\CatHom_X(A,g)\circ\CatHom_X(A,f))(h).
+\end{align*}
+故$\CatHom_X(A,\CatCom_X(f,g)) = \CatHom_X(A,g)\circ\CatHom_X(A,f)$。
+\end{enumerate}
+
+\textbf{反变取映映畴}：固定$A\in\CatObj_X$，定义映畴：
+\begin{align*}
+\CatHom_X(-,A):\quad X^{\CatOpp} &\longrightarrow \;\CatSet
+\end{align*}
+等价地，它是从$X$到$\CatSet$的反变映畴。
+
+对象映射：$\forall\,B\in\CatObj_X$，$\CatHom_X(B,A)$是从$B$到$A$的映元集合。
+
+映元映射：$\forall\,B,C\in\CatObj_X$，$\forall\,f\in\CatHom_X(C,B)$，定义集合映射：
+\begin{align*}
+\CatHom_X(f,A):\quad \CatHom_X(B,A) &\longrightarrow \CatHom_X(C,A) \\
+h\;\; &\longmapsto \,\CatCom_X(f,h)
+\end{align*}
+即把映元$C\to B$与$h:B\to A$复合，得到经$f$的拉回。注意方向反转：$f$从$C$到$B$，但诱导的映射从$\CatHom_X(B,A)$到$\CatHom_X(C,A)$。
+
+验证映畴性质：
+\begin{enumerate}
+\item 保持恒等映元：$\CatHom_X(e_B,A)$将$h\in\CatHom_X(B,A)$映射为$\CatCom_X(e_B,h) = h$。
+\item 保持复合（反变）：$\forall\,f\in\CatHom_X(C,B)$，$g\in\CatHom_X(D,C)$，$\forall\,h\in\CatHom_X(B,A)$，
+\begin{align*}
+\CatHom_X(\CatCom_X(g,f),A)(h) &= \CatCom_X(\CatCom_X(g,f),h) \\
+&= \CatCom_X(g,\CatCom_X(f,h)) \\
+&= \CatHom_X(g,A)(\CatCom_X(f,h)) \\
+&= \CatHom_X(g,A)(\CatHom_X(f,A)(h)) \\
+&= (\CatHom_X(g,A)\circ\CatHom_X(f,A))(h).
+\end{align*}
+故$\CatHom_X(\CatCom_X(g,f),A) = \CatHom_X(g,A)\circ\CatHom_X(f,A)$，复合次序反转。
+\end{enumerate}
+\end{ex}
+
+\begin{ex}[基本群映畴]
+取点有邻空间范畴$\CatTop_*$（对象为带基点的有邻空间$(X,x_0)$，映元为保持基点的连续映射）到群范畴$\CatGrp$的正变映畴：
+\begin{align*}
+\pi_1:\quad\CatTop_*\; &\longrightarrow \;\CatGrp
+\end{align*}
+它把带基点的有邻空间$(X,x_0)$映射到其基本群$\pi_1(X,x_0)$；把保持基点的连续映射$f:(X,x_0)\to(Y,y_0)$映射到诱导的群同态：
+\begin{align*}
+\pi_1(f):\quad\pi_1(X,x_0)\; &\longrightarrow \;\pi_1(Y,y_0) \\
+[\gamma]\;\; &\longmapsto \;[f\circ\gamma]
+\end{align*}
+其中$[\gamma]$表示回路$\gamma$的同伦类。恒等连续映射诱导恒等群同态；连续映射的复合诱导群同态的复合，即$\pi_1(g\circ f) = \pi_1(g)\circ\pi_1(f)$。因此$\pi_1$是正变映畴。
+\end{ex}
+
+\begin{ex}[同调映畴]
+对每个非负整数$n$，第$n$同调映畴是有邻空间范畴到含幺交换环$R$的模范畴的正变映畴：
+\begin{align*}
+H_n:\quad\CatTop\; &\longrightarrow \;\CatMod_R
+\end{align*}
+它把有邻空间$X$映射到其第$n$同调$R$-模$H_n(X;R)$；把连续映射$f:X\to Y$映射到诱导的$R$-模同态：
+\begin{align*}
+H_n(f):\quad H_n(X;R)\; &\longrightarrow \;H_n(Y;R) \\
+[z]\;\; &\longmapsto \;[f_\sharp(z)]
+\end{align*}
+其中$[z]$是同调类，$f_\sharp$是$f$在链复形上诱导的链映射。恒等映射诱导恒等同态；连续映射的复合诱导$R$-模同态的复合，即$H_n(g\circ f) = H_n(g)\circ H_n(f)$。
+\end{ex}
+
+\begin{ex}[幂集映畴]
+集合范畴到自身的正变映畴，称为\textbf{幂集映畴}：
+\begin{align*}
+\mathcal{P}:\quad\CatSet\; &\longrightarrow \;\CatSet
+\end{align*}
+它把集合$A$映射到其幂集$\mathcal{P}(A)$；把映射$f\in\CatHom_{\CatSet}(A,B)$映射到直接像映射：
+\begin{align*}
+\mathcal{P}(f):\quad\mathcal{P}(A)\; &\longrightarrow \;\mathcal{P}(B) \\
+S\;\; &\longmapsto \;f(S) = \{f(x)\,|\,x\in S\}
+\end{align*}
+验证映畴性质：$\mathcal{P}(e_A)(S) = e_A(S) = S$，故保持恒等映元；若$g\circ f$是复合映射，则$\mathcal{P}(g\circ f)(S) = (g\circ f)(S) = g(f(S)) = \mathcal{P}(g)(\mathcal{P}(f)(S))$，故保持复合。
+
+此外，也可以定义一个\textbf{反变}的幂集映畴$\mathcal{P}^{\CatOpp}:\CatSet\to\CatSet$，它把映射$f\in\CatHom_{\CatSet}(A,B)$映射到逆像映射：
+\begin{align*}
+\mathcal{P}^{\CatOpp}(f):\quad\mathcal{P}(B)\; &\longrightarrow \;\mathcal{P}(A) \\
+T\;\; &\longmapsto \;f^{-1}(T) = \{x\in A\,|\,f(x)\in T\}
+\end{align*}
+此时$\mathcal{P}^{\CatOpp}(g\circ f) = \mathcal{P}^{\CatOpp}(f)\circ\mathcal{P}^{\CatOpp}(g)$，复合次序反转，故为反变映畴。
+\end{ex}
+
+\begin{ex}[瞬元核嵌入映畴]
+可测空间范畴到变迁核范畴的正变映畴：
+\begin{align*}
+\delta:\quad\CatMes\; &\longrightarrow \;\CatMark
+\end{align*}
+它把可测空间$(X,\mathcal{A})$映射到自身（作为$\CatMark$的对象）；把可测映射$f\in\CatHom_{\CatMes}((X,\mathcal{A}),(Y,\mathcal{B}))$映射到瞬元核：
+\begin{align*}
+\delta(f):\quad X\times\mathcal{B}\; &\longrightarrow \;[0,1] \\
+(x,B)\;\; &\longmapsto \;\mathbf{1}_{f^{-1}(B)}(x) = \delta_{f(x)}(B)
+\end{align*}
+即$\delta(f)(x,B) = 1$当且仅当$f(x)\in B$。验证映畴性质：
+\begin{itemize}
+\item 保持恒等映元：$\delta(e_X)(x,A) = \mathbf{1}_A(x)$，正是$\CatMark$中$(X,\mathcal{A})$的恒等映元。
+\item 保持复合：设$g\circ f$为复合可测映射，则
+\[\delta(g\circ f)(x,C) = \mathbf{1}_{(g\circ f)^{-1}(C)}(x) = \mathbf{1}_{f^{-1}(g^{-1}(C))}(x) = \delta(g)(f(x),C).\]
+而$\CatMark$中的复合为
+\[\CatCom_{\CatMark}(\delta(f),\delta(g))(x,C) = \int_Y \delta(f)(x,\di{y})\,\delta(g)(y,C) = \delta(g)(f(x),C).\]
+故$\delta(g\circ f) = \CatCom_{\CatMark}(\delta(f),\delta(g))$。
+\end{itemize}
+因此$\delta$是正变映畴。它把确定性的可测映射嵌入为概率性的变迁核。
+\end{ex}
+
+\begin{ex}[潜序范畴之间的映畴]
+设$(P,\preceq)$，$(Q,\preceq)$是潜序集，分别对应潜序范畴$\CatOrd_P$，$\CatOrd_Q$。一个正变映畴$F:\CatOrd_P\to\CatOrd_Q$恰好就是一个保序映射$\varphi: P\to Q$。
+
+具体来说，映畴$F$在对象上的作用给出映射$\varphi: P\to Q$（将$P$的元素映为$Q$的元素）。映畴要求：若$\CatHom_{\CatOrd_P}(a,b)\neq\varnothing$（即$a\preceq b$），则$\CatHom_{\CatOrd_Q}(\varphi(a),\varphi(b))\neq\varnothing$（即$\varphi(a)\preceq\varphi(b)$）。这正是保序性。反之，任何保序映射$\varphi: P\to Q$都唯一决定一个映畴$F:\CatOrd_P\to\CatOrd_Q$。恒等律和结合律在潜序范畴中自动满足，无需额外验证。
+\end{ex}
+
+\begin{ex}[单对象范畴之间的映畴]
+设$X$，$Y$是单对象范畴，其唯一对象分别为$*_X$，$*_Y$。由前文，$X$的映元集合$\CatHom_X(*_X,*_X)$在复合运算下构成屮$M$，$Y$的映元集合$\CatHom_Y(*_Y,*_Y)$构成屮$N$。
+
+一个正变映畴$F:X\to Y$在对象上的作用只有唯一选择：$F(*_X) = *_Y$。在映元上的作用是一个映射$\phi^{\cathom}: M\to N$，满足：
+\begin{itemize}
+\item 保持恒等映元：$\phi^{\cathom}(e_{*_X}) = e_{*_Y}$，即$\phi^{\cathom}$把$M$的恒等元映为$N$的恒等元。
+\item 保持复合：$\forall\, m_1,m_2\in M$，$\phi^{\cathom}(\CatCom_X(m_1,m_2)) = \CatCom_Y(\phi^{\cathom}(m_1),\phi^{\cathom}(m_2))$，即$\phi^{\cathom}$保持二元运算。
+\end{itemize}
+这恰好就是屮同态的定义。因此，单对象范畴之间的映畴就是屮同态。
+\end{ex}
+
+% \begin{tm}[映畴保持同构]
+%     若范畴$X$的两个对象$A,B$之间有可逆映元$f$，那么从$X$到$Y$的正变映畴$\phi$将其映射到$\phi^{\catobj}(A)$到$\phi^{\catobj}(B)$的可逆映元$\phi^{\cathom}(f)$，且$\phi^{\cathom}(f^{-1}) = \phi^{\cathom}(f)^{-1}$。
+% \end{tm}
+
+\begin{tm}[映畴保持同构]
+若范畴$X$的两个对象$A,B$之间有可逆映元$f$，那么从$X$到$Y$的正变映畴$\phi$将其映射到$\phi^{\catobj}(A)$到$\phi^{\catobj}(B)$的可逆映元$\phi^{\cathom}(f)$，且$\phi^{\cathom}(f^{-1}) = \phi^{\cathom}(f)^{-1}$。
+\end{tm}
+\begin{proof}
+设$f\in\CatHom_X(A,B)$是可逆映元，其逆映元为$g\in\CatHom_X(B,A)$。按定义：
+\[\CatCom_X(f,g) = e_A, \qquad \CatCom_X(g,f) = e_B.\]
+对$\CatCom_X(f,g) = e_A$施加$\phi^{\cathom}$，由映畴保持复合和保持恒等：
+\[\CatCom_Y(\phi^{\cathom}(f),\,\phi^{\cathom}(g)) = \phi^{\cathom}(\CatCom_X(f,g)) = \phi^{\cathom}(e_A) = e_{\phi^{\catobj}(A)}.\]
+同理，对$\CatCom_X(g,f) = e_B$施加$\phi^{\cathom}$：
+\[\CatCom_Y(\phi^{\cathom}(g),\,\phi^{\cathom}(f)) = \phi^{\cathom}(\CatCom_X(g,f)) = \phi^{\cathom}(e_B) = e_{\phi^{\catobj}(B)}.\]
+因此，$\phi^{\cathom}(g)$是$\phi^{\cathom}(f)$的逆映元，即$\phi^{\cathom}(f)$是$\CatHom_Y(\phi^{\catobj}(A),\phi^{\catobj}(B))$中的可逆映元。由逆映元的唯一性，$\phi^{\cathom}(f)$的逆映元唯一，故：
+\[\phi^{\cathom}(f)^{-1} = \phi^{\cathom}(g) = \phi^{\cathom}(f^{-1}).\]
+\end{proof}
+
+这个定理说明：映畴把范畴中的“结构等价”关系映射为目标范畴中的“结构等价”关系。同构是范畴论中最核心的等价概念，而映畴必然保持这种等价。
+
+\begin{tm}[反变映畴保持同构]
+若$\phi: X\to Y$是反变映畴，$f\in\CatHom_X(A,B)$是可逆映元，则$\phi^{\cathom}(f)\in\CatHom_Y(\phi^{\catobj}(B),\phi^{\catobj}(A))$也是可逆映元，且$\phi^{\cathom}(f)^{-1} = \phi^{\cathom}(f^{-1})$。
+\end{tm}
+\begin{proof}
+设$g = f^{-1}\in\CatHom_X(B,A)$。由反变映畴保持复合（次序反转）：
+\[\CatCom_Y(\phi^{\cathom}(g),\,\phi^{\cathom}(f)) = \phi^{\cathom}(\CatCom_X(f,g)) = \phi^{\cathom}(e_A) = e_{\phi^{\catobj}(A)},\]
+\[\CatCom_Y(\phi^{\cathom}(f),\,\phi^{\cathom}(g)) = \phi^{\cathom}(\CatCom_X(g,f)) = \phi^{\cathom}(e_B) = e_{\phi^{\catobj}(B)}.\]
+注意$\phi^{\cathom}(f)\in\CatHom_Y(\phi^{\catobj}(B),\phi^{\catobj}(A))$，$\phi^{\cathom}(g)\in\CatHom_Y(\phi^{\catobj}(A),\phi^{\catobj}(B))$。上两式恰好说明$\phi^{\cathom}(g)$是$\phi^{\cathom}(f)$的逆。由唯一性得$\phi^{\cathom}(f)^{-1} = \phi^{\cathom}(f^{-1})$。
+\end{proof}
+
+% 映畴把映元集合映射到映元集合。我们可以考察这个映射的性质——它是否单、是否满、是否双射。这给出映畴的三种基本性质。
+
+% \begin{df}[分边单映畴]
+% 设$\phi: X\to Y$是映畴。若$\forall\,A,B\in\CatObj_X$，映元映射
+% \[\phi^{\cathom}:\quad \CatHom_X(A,B)\longrightarrow \CatHom_Y(\phi^{\catobj}(A),\phi^{\catobj}(B))\]
+% 是单射，即$\forall\,f,g\in\CatHom_X(A,B)$，$\phi^{\cathom}(f) = \phi^{\cathom}(g)\Rightarrow f = g$，则称$\phi$是\textbf{分边单映畴}。
+% \end{df}
+
+% 分边单映畴的含义是：$X$中两个不同的映元，经过$\phi$映射后在$Y$中仍然不同。换言之，$\phi$不会把不同的映元“合并”。
+
+% \begin{df}[分边满映畴]
+% 设$\phi: X\to Y$是映畴。若$\forall\,A,B\in\CatObj_X$，映元映射
+% \[\phi^{\cathom}:\quad \CatHom_X(A,B)\longrightarrow \CatHom_Y(\phi^{\catobj}(A),\phi^{\catobj}(B))\]
+% 是满射，即$\forall\,g\in\CatHom_Y(\phi^{\catobj}(A),\phi^{\catobj}(B))$，$\exists\,f\in\CatHom_X(A,B)$，使得$\phi^{\cathom}(f) = g$，则称$\phi$是\textbf{分边满映畴}。
+% \end{df}
+
+% 分边满映畴的含义是：$Y$中从$\phi^{\catobj}(A)$到$\phi^{\catobj}(B)$的每一个映元，都“来自”$X$中某个映元。换言之，$\phi$在映元层面没有遗漏。
+
+% \begin{df}[分边双映畴]
+% 若映畴$\phi: X\to Y$既是忠实的又是满的，即$\forall\,A,B\in\CatObj_X$，$\phi^{\cathom}:\CatHom_X(A,B)\to\CatHom_Y(\phi^{\catobj}(A),\phi^{\catobj}(B))$是双射，则称$\phi$是\textbf{分边双映畴}。
+% \end{df}
+
+% 分边双映畴在映元层面是完全“保真”的：$X$中$A$到$B$的映元与$Y$中$\phi^{\catobj}(A)$到$\phi^{\catobj}(B)$的映元之间一一对应。但注意，分边双映畴并不要求对象层面的映射是完全的满射——$Y$中可能存在不在$\phi^{\catobj}$的像中的对象。
+
+% \begin{df}[充足映畴]
+% 设$\phi: X\to Y$是映畴。若$\forall\,C\in\CatObj_Y$，$\exists\,A\in\CatObj_X$，使得$\phi^{\catobj}(A)\cong C$（即$\phi^{\catobj}(A)$与$C$在$Y$中同构），则称$\phi$是\textbf{充足映畴}。
+% \end{df}
+
+% 充足映畴的含义是：$Y$中的每个对象都“本质上”是$X$中某个对象的像——不要求严格相等，只要求同构。这比要求$\phi^{\catobj}$是满射要弱，但在范畴论中更为自然，因为范畴论关心的是同构意义下的性质。
+
+% \begin{ex}
+% 遗忘映畴$\forget:\CatGrp\to\CatSet$是分边单映畴，但不是分边满映畴。
+
+% 分边单：若两个群同态$\varphi,\psi: G\to H$作为集合映射相等（即$\forall\,g\in G$，$\varphi(g) = \psi(g)$），则它们作为群同态也相等。故$\forget^{\cathom}$是单射。
+
+% 分边不满：设$G = (\mathbb{Z}, +)$，$H = (\mathbb{Z}, +)$。集合映射$f: \mathbb{Z}\to\mathbb{Z}$，$f(n) = n + 1$不是群同态（因为$f(0) = 1 \neq 0$），故不在$\forget^{\cathom}$的像中。因此$\forget$不是分边满映畴。
+% \end{ex}
+
+% \begin{ex}
+% 设$Y$是范畴$X$的\textbf{满子范畴}，即$\CatObj_Y\subseteq \CatObj_X$，且$\forall\,A,B\in\CatObj_Y$，$\CatHom_Y(A,B) = \CatHom_X(A,B)$。则含于映畴$\iota: Y\hookrightarrow X$是分边双映畴。
+
+% 若进一步$\CatObj_Y = \CatObj_X$，则$\iota$还是充足的（实际上是恒等映畴）。
+
+% 若$Y$是$X$的子范畴但不要求映元集合相等（即$\CatHom_Y(A,B)\subseteq \CatHom_X(A,B)$），则含于映畴$\iota: Y\hookrightarrow X$仍是分边单映畴，但一般不是分边满映畴。
+% \end{ex}
+
+% \begin{ex}
+% 基本群映畴$\pi_1: \CatTop_*\to\CatGrp$既不是分边单映畴，也不是分边满映畴。
+
+% 分边不单：存在不同的保持基点连续映射诱导相同的基本群同态。例如，$\mathbb{R}^2$是单连通的，$\pi_1(\mathbb{R}^2, 0) = \{e\}$。任何保持基点的连续映射$(\mathbb{R}^2, 0)\to(\mathbb{R}^2, 0)$都诱导平凡群$\{e\}$上的恒等同态，但这些连续映射可以彼此不同。
+
+% 分边不满：注意$\pi_1$是本质满的——每个群都是某个拓扑空间的基本群（例如由群的生成元和关系构造二维胞腔复合体）。但并非每个群同态都由保持基点的连续映射诱导。例如，恒等同态$\mathrm{id}:\mathbb{Z}/2\to\mathbb{Z}/2$不是任何保持基点的连续映射$(\mathbb{RP}^3,*)\to(\mathbb{RP}^2,*)$诱导的。理由如下：$\mathbb{RP}^3$由$\mathbb{RP}^2$粘贴一个三维胞腔而成，粘贴映射是二重覆叠$q:S^2\to\mathbb{RP}^2$。若有连续映射$f:\mathbb{RP}^3\to\mathbb{RP}^2$诱导$\pi_1$的同构，由于粘贴三维胞腔不改变$\pi_1$，其限制在二维骨架上的映射$g = f|_{\mathbb{RP}^2}:\mathbb{RP}^2\to\mathbb{RP}^2$也诱导$\pi_1$的同构。这样的$g$在$\pi_2(\mathbb{RP}^2)\cong\mathbb{Z}$上的作用是乘以奇数（提升到万有覆叠$S^2$上，$g$的提升$\tilde g$满足$\tilde g(-x) = -\tilde g(x)$，其次数必为奇数）。而$q$给出$\pi_2(\mathbb{RP}^2)$的生成元，故$g\circ q$在$\pi_2(\mathbb{RP}^2)$中非零，不是零伦的，无法延拓到三维胞腔上，矛盾。而零同态可由常值映射诱导，所以$\pi_1$在$(\mathbb{RP}^3,*)$、$(\mathbb{RP}^2,*)$这一对对象上不是满的。
+% \end{ex}
+
+% \begin{df}[范畴通构]
+% 设$X$，$Y$是范畴。若映畴$\phi: X\to Y$是充足的分边双映畴，就称$\phi$为\textbf{范畴的通构}，称$X$与$Y$以$\phi$\textbf{通构}，记为$X\simeq Y$。
+% \end{df}
+
+% 范畴通构是范畴论中"两个范畴本质相同"的正确表述。它比范畴同构（要求对象映射和映元映射都是严格双射）更自然，因为它允许同构意义下的自由。
+
+% \begin{tm}[范畴通构的刻画]
+% 映畴$\phi: X\to Y$是范畴通构，当且仅当存在映畴$\psi: Y\to X$，使得：
+% \[\psi\circ\phi \cong e_X, \qquad \phi\circ\psi \cong e_Y,\]
+% 其中$\cong$表示映畴之间的自然同构（后续章节定义）。
+% \end{tm}
+
+% 即$\phi$有"同构意义下的逆"。这与集合论中双射有逆映射类似，但将“相等”放宽为“自然同构”。
+
+% \begin{ex}[范畴通构与范畴同构]
+% 设$\CatVec_{\mathbb{K}}^{\mathrm{fd}}$是有限维$\mathbb{K}$-平直空间范畴。考虑映畴：
+% \begin{align*}
+% \phi:\quad \CatVec_{\mathbb{K}}^{\mathrm{fd}} &\longrightarrow \mathbb{N}\text{-}\CatSet \\
+% \mathbb{V} &\longmapsto \dim(\mathbb{V})
+% \end{align*}
+% 这里$\mathbb{N}\text{-}\CatSet$表示以自然数为对象、以$\CatHom(m,n)$为$n\times m$矩阵的范畴（即单对象范畴的推广）。$\phi$把平直空间映射到其维数，把线性映射映射到（选定基底后的）矩阵。
+
+% 此映畴是分边双映畴的（线性映射由矩阵完全决定），也是充足映畴（每个自然数都是某个平直空间的维数）。但$\phi$不是范畴同构，因为$\phi^{\catobj}$不是单射（同维数的平直空间都映射到同一个自然数）。这说明通构比同构更宽松。
+% \end{ex}
+
+% \begin{ex}[分边双映畴可以不充足]
+% 含于映畴$\iota: \CatGrp\hookrightarrow\CatMon$（群范畴到幺半群范畴）是分边双映畴，但不是充足映畴。
+
+% 分边双：群同态就是保持群运算的映射，作为幺半群同态来看完全相同，映元集合不变。
+
+% 不充足：存在幺半群（如$(\mathbb{N}, +, 0)$）不与任何群同构（因为它没有逆元），故不在$\iota$的本质像中。
+% \end{ex}
+
+\section{通态}
+
+映畴把一个范畴对应到另一个范畴上，来说明范畴之间的关系。这种对应也不是唯一的。类比我们熟悉的概念，如果把范畴看作代数结构，映畴就好比保持结构的同态。那么同样把一个范畴对应到另一个范畴的不同映畴之间，又有怎样的关联呢？
+
+\begin{df}[通态]
+    设$X,Y$是范畴，$\phi,\psi$是两个$X$到$Y$的正变映畴。我们说从$\phi$到$\psi$\textbf{相通}，是指能为$X$的任意对象$A$指派一个$Y$中的映元：$\eta(A)\in\CatHom_Y(\phi^{\catobj}(A),\psi^{\catobj}(A))$，并满足
+    $$\forall \,A,B\in\CatObj_X,\;\forall \,f\in\CatHom_X(A,B),\quad\CatCom_Y(\eta(A),\psi^{\cathom}(f)) = \CatCom_Y(\phi^{\cathom}(f), \eta(B)).$$
+    以上指派的映元总体称为从$\phi$到$\psi$的\textbf{通态}，记为$\eta$。$\eta(A)$称为$\eta$在$A$处的\textbf{组件}。
+\end{df}
+
+这个定义看起来很抽象。可以用以下插图来理解。首先要理解通态描述的是映畴“效果”的关系，所以针对的是范畴$Y$相关的内容。下图描述了$\phi$和$\psi$的映照效果通过$\eta$转换的方式：
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\dsx{20}
+        \def\dsy{10}
+        \def\px{0.6}
+        \def\py{0.8}
+
+        \coordinate (A) at (0,  \dy);
+        \coordinate (B) at (0,  0);
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+        \node[right] at ($(A)!0.5!(B)$) {$f$}; 
+        \draw[dashed] (-2*\px,-\py) rectangle (\px,\dy+\py);
+        \node at (-2*\px+0.4,\dy+0.6*\py) {$X$};
+        \begin{scope}[shift={(10,0)}]            
+            \coordinate (A) at (0,  \dy);
+            \coordinate (B) at (0,  0);
+            \node at (A) {$A$};
+            \node at (B) {$B$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+            \node[left] at ($(A)!0.5!(B)$) {$f$}; 
+            \draw[dashed] (-\px,-\py) rectangle (2*\px,\dy+\py);
+            \node at (2*\px-0.4,\dy+0.6*\py) {$X$};
+        \end{scope}
+        \begin{scope}[shift={(5-0.5*\dx+0.25*\px,0)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \node at (A1) {$\phi^{\catobj}(A)$};
+            \node at (B1) {$\phi^{\catobj}(B)$};
+            \node at (A2) {$\psi^{\catobj}(A)$};
+            \node at (B2) {$\psi^{\catobj}(B)$};
+            \draw[->, RoyalBlue, shorten <=\dsx,shorten >=\dsx] (A1) -- node[midway, above] {$\eta(A)$} (A2);
+            \draw[->, RoyalBlue, shorten <=\dsx,shorten >=\dsx] (B1) -- node[midway, below] {$\eta(B)$} (B2);
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\phi^{\cathom}(f)$}; 
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A2) -- (B2);
+            \node[right] at ($(A2)!0.5!(B2)$) {$\psi^{\cathom}(f)$}; 
+            \draw[dashed] (-2.5*\px,-\py) rectangle (2*\px+\dx,\dy+\py);
+            \node at (-2.5*\px+0.4,\dy+0.6*\py) {$Y$};
+        \end{scope}
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,0)--(5-0.5*\dx+0.25*\px,0);
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,\dy)--(5-0.5*\dx+0.25*\px,\dy);
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (0,0.5*\dy)--(5-0.5*\dx+0.25*\px,0.5*\dy);
+        \draw[-Stealth,dashed,OrangeRed,shorten <=0.5*\dsx,shorten >=\dsx] (10,0)--(5+0.5*\dx+0.25*\px,0);
+        \draw[-Stealth,dashed,OrangeRed,shorten <=0.5*\dsx,shorten >=\dsx] (10,\dy)--(5+0.5*\dx+0.25*\px,\dy);
+        \draw[-Stealth,dashed,OrangeRed,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (10,0.5*\dy)--(5+0.5*\dx+0.25*\px,0.5*\dy);
+        \node[BrickRed] at (2.5-0.5*\dx+0.25*\px,\dy+\py+0.5) {$\phi$};
+        \node[OrangeRed] at (7.5+0.5*\dx-0.25*\px,\dy+\py+0.5) {$\psi$};
+        \node[RoyalBlue] at (5+0.25*\px,\dy+\py+0.5) {$\eta$};
+    \end{tikzpicture}
+\end{figure}
+\vspace{8pt}
+
+可以看到，$\eta$的组件$\eta(A),\eta(B)$要满足的条件是很自然的。从$A$到$B$的映元$f$，通过$\phi$对应到从$\phi^{\catobj}(A)$到$\phi^{\catobj}(B)$的映元$\phi^{\cathom}(f)$；通过$\psi$则对应到从$\psi^{\catobj}(A)$到$\psi^{\catobj}(B)$的映元$\psi^{\cathom}(f)$。通态$\eta$就是要求：如果从$\phi^{\catobj}(A)$（左上方）出发，走到$\psi^{\catobj}(B)$（右下方），那么既可以先走“$f$通道”（$\phi^{\cathom}(f)$）到“$B$那一边”，再走“$\eta$通道”（$\eta(B)$）到达；也可以先走“$\eta$通道”（$\eta(A)$）到“$\psi$那一边”，再走“$f$通道”（$\psi^{\cathom}(f)$）到达。两种复合方法不仅到达同一个地方，而且结果相等。
+
+按等路图来描述更清晰简单：从左上到右下，先往下后往右，和先往右后往下，到达同一个目标，两个路径的复合结果相等。原本左右不相通的$\phi,\psi$，被$\eta$的组件“打通”了。这就是通态的性质，可以简记为“\textbf{先通再后映等于先映后通}”。这个性质如果对任意的对象$A,B$以及任意的映元$f$都成立，就说明$\phi,\psi$之间以$\eta$相通。
+
+\textbf{注意}：$\eta$的组件是$Y$自身的映元，是$Y$已有的部分，$\eta$只是选择了这些部分，指出可以用它们打通$\phi,\psi$。$\eta$并不构建新的内容。因此$\phi,\psi$相通是两者（以及范畴$X,Y$）固有的性质，并不依赖$\eta$。$\eta$只是揭露这个固有性质。
+
+通态和同态有类似的地方，都是保持了某种结构的对应性质。同态描述的是两个代数结构之间的对应性质，而通态描述的是两个映畴之间的对应性质。
+
+以上定义针对正变映畴，但对$\phi,\psi$为反变映畴的情形也可以定义。这时改变的是“$f$通道”的方向，而$\eta(A),\eta(B)$要满足的条件则相应变为：
+\[\CatCom_Y(\eta(B),\psi^{\cathom}(f)) = \CatCom_Y(\phi^{\cathom}(f), \eta(A))\]
+可以用以下插图说明：
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\dsx{20}
+        \def\dsy{10}
+        \def\px{0.6}
+        \def\py{0.8}
+
+        \coordinate (A) at (0,  \dy);
+        \coordinate (B) at (0,  0);
+        \node at (A) {$A$};
+        \node at (B) {$B$};
+        \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+        \node[right] at ($(A)!0.5!(B)$) {$f$}; 
+        \draw[dashed] (-2*\px,-\py) rectangle (\px,\dy+\py);
+        \node at (-2*\px+0.4,\dy+0.6*\py) {$X$};
+        \begin{scope}[shift={(10,0)}]            
+            \coordinate (A) at (0,  \dy);
+            \coordinate (B) at (0,  0);
+            \node at (A) {$A$};
+            \node at (B) {$B$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+            \node[left] at ($(A)!0.5!(B)$) {$f$}; 
+            \draw[dashed] (-\px,-\py) rectangle (2*\px,\dy+\py);
+            \node at (2*\px-0.4,\dy+0.6*\py) {$X$};
+        \end{scope}
+        \begin{scope}[shift={(5-0.5*\dx+0.25*\px,0)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \node at (A1) {$\phi^{\catobj}(A)$};
+            \node at (B1) {$\phi^{\catobj}(B)$};
+            \node at (A2) {$\psi^{\catobj}(A)$};
+            \node at (B2) {$\psi^{\catobj}(B)$};
+            \draw[->, RoyalBlue, shorten <=\dsx,shorten >=\dsx] (A1) -- node[midway, above] {$\eta(A)$} (A2);
+            \draw[->, RoyalBlue, shorten <=\dsx,shorten >=\dsx] (B1) -- node[midway, below] {$\eta(B)$} (B2);
+            \draw[<-, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\phi^{\cathom}(f)$}; 
+            \draw[<-, shorten <=\dsy,shorten >=\dsy] (A2) -- (B2);
+            \node[right] at ($(A2)!0.5!(B2)$) {$\psi^{\cathom}(f)$}; 
+            \draw[dashed] (-2.5*\px,-\py) rectangle (2*\px+\dx,\dy+\py);
+            \node at (-2.5*\px+0.4,\dy+0.6*\py) {$Y$};
+        \end{scope}
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,0)--(5-0.5*\dx+0.25*\px,0);
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,\dy)--(5-0.5*\dx+0.25*\px,\dy);
+        \draw[-Stealth,dashed,BrickRed,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (0,0.5*\dy)--(5-0.5*\dx+0.25*\px,0.5*\dy);
+        \draw[-Stealth,dashed,OrangeRed,shorten <=0.5*\dsx,shorten >=\dsx] (10,0)--(5+0.5*\dx+0.25*\px,0);
+        \draw[-Stealth,dashed,OrangeRed,shorten <=0.5*\dsx,shorten >=\dsx] (10,\dy)--(5+0.5*\dx+0.25*\px,\dy);
+        \draw[-Stealth,dashed,OrangeRed,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (10,0.5*\dy)--(5+0.5*\dx+0.25*\px,0.5*\dy);
+        \node[BrickRed] at (2.5-0.5*\dx+0.25*\px,\dy+\py+0.5) {$\phi$};
+        \node[OrangeRed] at (7.5+0.5*\dx-0.25*\px,\dy+\py+0.5) {$\psi$};
+        \node[RoyalBlue] at (5+0.25*\px,\dy+\py+0.5) {$\eta$};
+    \end{tikzpicture}
+\end{figure}
+\vspace{8pt}
+
+可以看到这时候通态性质变为从左下到右上了：先往上后往右，等于先往右后往上。通态组件并不变，只是“打通”的方式改变了。即通态的关键是“打通左右”。
+
+\textbf{注意}：如果$\phi,\psi$一个是正变映畴，另一个是反变映畴，就无法按上面的方法定义通态了。这时两个“$f$通道”方向相反，想要“打通左右”，要么要连接对角，要么组件要反向。合理的处理方法是用反范畴把“$f$通道”方向转成同向，然后再讨论。
+
+通态之间也可以复合。两个通态的复合本质是打通三个映畴，说明三个映畴可以按上面的方法相通。给定三个$X$到$Y$的映畴$\phi_1,\phi_2,\phi_3$，如果$\phi_1$和$\phi_2$以$\eta_{1,2}$相通，$\phi_2$和$\phi_3$以$\eta_{2，3}$相通，那么$\phi_1$和$\phi_3$就相通（通态记为$\eta_{1,3}$）。具体来说，对$X$中的对象$A$，通态$\eta_{1,3}$在$A$处的组件为$\eta_{1,2}(A)$和$\eta_{2,3}(A)$复合的结果：
+\[\eta_{1,3}(A) = \CatCom_Y(\eta_{1,2}(A),\eta_{2,3}(A)).\]
+它是$Y$中对象$\phi_{1}^{\catobj}(A)$到$\phi_{3}^{\catobj}(A)$的映元，其存在性由范畴的复合映射保证。
+
+用等路图可以更清晰更简便地说明：
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\dsx{20}
+        \def\dsy{10}
+        \def\px{0.6}
+        \def\py{0.8}
+        \begin{scope}  %[shift={(5-0.5*\dx+0.25*\px,0)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \coordinate (A3) at (2*\dx,\dy);
+            \coordinate (B3) at (2*\dx,0);
+            \node at (A1) {$\phi_1^{\catobj}(A)$};
+            \node at (B1) {$\phi_1^{\catobj}(B)$};
+            \node at (A2) {$\phi_2^{\catobj}(A)$};
+            \node at (B2) {$\phi_2^{\catobj}(B)$};
+            \node at (A3) {$\phi_3^{\catobj}(A)$};
+            \node at (B3) {$\phi_3^{\catobj}(B)$};
+            \draw[->, RoyalBlue, shorten <=\dsx,shorten >=\dsx] (A1) -- node[midway, above] {$\eta_{1,2}(A)$} (A2);
+            \draw[->, RoyalBlue, shorten <=\dsx,shorten >=\dsx] (B1) -- node[midway, below] {$\eta_{1,2}(B)$} (B2);
+            \draw[->, MidnightBlue, shorten <=\dsx,shorten >=\dsx] (A2) -- node[midway, above] {$\eta_{2,3}(A)$} (A3);
+            \draw[->, MidnightBlue, shorten <=\dsx,shorten >=\dsx] (B2) -- node[midway, below] {$\eta_{2,3}(B)$} (B3);
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\phi_1^{\cathom}(f)$}; 
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A2) -- (B2);
+            \node[right] at ($(A2)!0.5!(B2)$) {$\phi_2^{\cathom}(f)$}; 
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A3) -- (B3);
+            \node[right] at ($(A3)!0.5!(B3)$) {$\phi_3^{\cathom}(f)$}; 
+        \end{scope}
+    \end{tikzpicture}
+\end{figure}
+\vspace{8pt}
+
+两个通态复合后，从最左到最右完全打通，可以用不同方法从左上方走到右下方，映元复合效果都相等。具体写法有三种，可以按图写出来，这里不赘述。
+
+% 例子：行列式
+
+% 例子：双重对偶
+
+% 例子：自由函子和遗忘函子的自然变换，以及余单位
+
+% 例子：Hom求值
+
+% 链映射诱导同调映射：函子性 vs 自然性
+
+% 例子：潜序范畴中的自然变换
+
+% 例子：单对象范畴中的自然变换就是共轭
+
+% 例子：常函子之间的自然变换
+
+% 例子：变迁核中的自然变换
+
+如果通态的每个组件都是可逆映元，即“打通”的映元之间都同构，就说两个映畴\textbf{同构}，通态是其\textbf{通构}。
+
+用映畴同构可以定义范畴之间比同构弱一些的等价关系。
+
+\begin{tm}[范畴的同构和通构]
+给定范畴$X,Y$以及映畴$\phi: X\to Y$，如果有映畴$\psi: Y\to X$，使得：
+\[\psi\circ\phi = e_X, \qquad \phi\circ\psi = e_Y,\]
+就说范畴$X,Y$\textbf{同构}。如果有映畴$\psi: Y\to X$，使得：
+\[\psi\circ\phi \overset{\eta}{\cong} e_X, \qquad \phi\circ\psi \overset{\xi}{\cong} e_Y,\]
+就说范畴$X,Y$\textbf{通构}，其中$\cong$表示映畴之间的同构，$\eta,\xi$是对应的通构。
+\end{tm}
+
+用图表（\textbf{不是}等路图）可以更清晰地表达这个区别。范畴的同构表示为：
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\dsx{20}
+        \def\dsy{10}
+        \def\px{0.6}
+        \def\py{0.8}
+        % \def\sy{4.5}
+        \def\sx{4.5}
+
+        \begin{scope}[shift={(0,0)}]
+            \coordinate (A) at (0,  \dy);
+            \coordinate (B) at (0,  0);
+            \node at (A) {$A$};
+            \node at (B) {$B$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+            \node[right] at ($(A)!0.5!(B)$) {$f$}; 
+            \draw[dashed] (-2*\px,-\py) rectangle (\px,\dy+\py);
+            \node at (-2*\px+0.4,\dy+0.6*\py) {$X$};
+            \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,0)--(\sx,0);
+            \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,\dy)--(\sx,\dy);
+            \draw[-Stealth,dashed,BrickRed,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (0,0.5*\dy)--(\sx,0.5*\dy);
+            \node[BrickRed] at (0.5*\sx-0.75*\px,\dy+\py) {$\phi$};
+        \end{scope}
+        \begin{scope}[shift={(\sx,0)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \node at (A1) {$\phi^{\catobj}(A)$};
+            \node at (B1) {$\phi^{\catobj}(B)$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\phi^{\cathom}(f)$}; 
+            \draw[dashed] (-2.5*\px,-\py) rectangle (2.5*\px,\dy+\py);
+            \node at (2.5*\px-0.4,\dy+0.6*\py) {$Y$};
+            \draw[-Stealth,dashed,RoyalPurple,shorten <=0.5*\dsx,shorten >=\dsx] (0.5*\px,0)--(0.75*\px+\sx+0.25*\dx,0);
+            \draw[-Stealth,dashed,RoyalPurple,shorten <=0.5*\dsx,shorten >=\dsx] (0.5*\px,\dy)--(0.75*\px+\sx+0.25*\dx,\dy);
+            \draw[-Stealth,dashed,RoyalPurple,shorten <=0.5*\dsx,shorten >=\dsx] (-0.75*\px,0.5*\dy)--(0.4*\px+\sx+0.25*\dx,0.5*\dy);
+            \node[RoyalPurple] at (0.5*\sx+0.25*\px+0.125*\dx,\dy+\py) {$\psi$};
+        \end{scope}
+        \begin{scope}[shift={(2*\sx+0.25*\dx,0)}]
+            \coordinate (A) at (0,  \dy);
+            \coordinate (B) at (0,  0);
+            \node at (A) {$A$};
+            \node at (B) {$B$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+            \node[left] at ($(A)!0.5!(B)$) {$f$}; 
+            \draw[dashed] (-2*\px,-\py) rectangle (\px,\dy+\py);
+            \node at (-2*\px+0.4,\dy+0.6*\py) {$X$};
+        \end{scope}
+    \end{tikzpicture}
+\end{figure}
+\vspace{8pt}
+
+即$\forall A,B\in\CatObj_X$，$\psi^{\catobj}\left(\phi^{\catobj}(A)\right) = A$，$\psi^{\catobj}\left(\phi^{\catobj}(B)\right) = B$。$\forall f\in\CatHom(A,B)$，$\psi^{\cathom}\left(\phi^{\cathom}(f)\right) = f$。而范畴的通构则表示为：
+
+\vspace{4pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \def\dx{2.5}
+        \def\dy{2}
+        \def\dsx{20}
+        \def\dsy{10}
+        \def\px{0.6}
+        \def\py{0.8}
+        % \def\sy{4.5}
+        \def\sx{5}
+
+        \begin{scope}[shift={(0,0)}]
+            \coordinate (A) at (0,  \dy);
+            \coordinate (B) at (0,  0);
+            \node at (A) {$A$};
+            \node at (B) {$B$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A) -- (B);
+            \node[right] at ($(A)!0.5!(B)$) {$f$}; 
+            \draw[dashed] (-2*\px,-\py) rectangle (\px,\dy+\py);
+            \node at (-2*\px+0.4,\dy+0.6*\py) {$X$};
+            \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,0)--(\sx-0.5*\px,0);
+            \draw[-Stealth,dashed,BrickRed,shorten <=0.5*\dsx,shorten >=\dsx] (0,\dy)--(\sx-0.5*\px,\dy);
+            \draw[-Stealth,dashed,BrickRed,shorten <=0.6*\dsx,shorten >=1.7*\dsx] (0,0.5*\dy)--(\sx-0.5*\px,0.5*\dy);
+            \node[BrickRed] at (0.5*\sx-\px,\dy+\py) {$\phi$};
+        \end{scope}
+        \begin{scope}[shift={(\sx-0.25*\dx+0.5*\px,0)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \node at (A1) {$\phi^{\catobj}(A)$};
+            \node at (B1) {$\phi^{\catobj}(B)$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\phi^{\cathom}(f)$}; 
+            \draw[dashed] (-2.5*\px,-\py) rectangle (2.5*\px,\dy+\py);
+            \node at (2.5*\px-0.4,\dy+0.6*\py) {$Y$};
+            \draw[-Stealth,dashed,RoyalPurple,shorten <=0.5*\dsx,shorten >=\dsx] (0.5*\px,0)--(2*\px+\sx,0);
+            \draw[-Stealth,dashed,RoyalPurple,shorten <=0.5*\dsx,shorten >=\dsx] (0.5*\px,\dy)--(2*\px+\sx,\dy);
+            \draw[-Stealth,dashed,RoyalPurple,shorten <=0.5*\dsx,shorten >=\dsx] (-0.75*\px,0.5*\dy)--(0.4*\px+\sx,0.5*\dy);
+            \node[RoyalPurple] at (0.5*\sx+0.6*\px,\dy+\py) {$\psi$};
+        \end{scope}
+        \begin{scope}[shift={(2*\sx+0.5*\dx,0)}]
+            \coordinate (A1) at (0,  \dy);
+            \coordinate (B1) at (0,  0);
+            \coordinate (A2) at (\dx,\dy);
+            \coordinate (B2) at (\dx,0);
+            \node at (A1) {$\psi^{\catobj}\left(\phi^{\catobj}(A)\right)$};
+            \node at (B1) {$\psi^{\catobj}\left(\phi^{\catobj}(B)\right)$};
+            \node at (A2) {$A$};
+            \node at (B2) {$B$};
+            \draw[<->, RoyalBlue, shorten <=\dsx+\dsy,shorten >=0.7*\dsy] (A1) -- (A2);
+            \draw[<->, RoyalBlue, shorten <=\dsx+\dsy,shorten >=0.7*\dsy] (B1) -- (B2);
+            \node[RoyalBlue] at (0.66*\dx,\dy+0.35) {$\eta(A)$};
+            \node[RoyalBlue] at (0.66*\dx,-0.35) {$\eta(B)$};
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A1) -- (B1);
+            \node[left] at ($(A1)!0.5!(B1)$) {$\psi^{\cathom}\left(\phi^{\cathom}(f)\right)$}; 
+            \draw[->, shorten <=\dsy,shorten >=\dsy] (A2) -- (B2);
+            \node[right] at ($(A2)!0.5!(B2)$) {$f$}; 
+            \draw[dashed] (-4*\px,-\py) rectangle (\px+\dx,\dy+\py);
+            \node at (-4*\px+0.4,\dy+0.6*\py) {$X$};
+        \end{scope}
+    \end{tikzpicture}
+\end{figure}
+\vspace{8pt}
+
+可以看出，通构比同构宽松，映畴$\phi$只需有“同构意义下的逆”$\psi$。准确来说，就是$\psi\circ\phi$作为$X$到$X$的映畴，和恒等映畴$e_X$同构。即$\psi\circ\phi$和$e_X$只差一个（映畴之间的）可逆通态$\eta$。$X$中的对象和映元经过$\psi\circ\phi$，离完全等于自身还差一点。但$\eta$提供了“回归通道”，双向打通了$\psi\circ\phi$和对象和映元本体的联系，于是连成回路。
+
+更完整的表示为：
+
+\vspace{12pt}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        line width=0.7pt,
+        line cap=round,
+        line join=round
+    ]
+    % ==============================
+    % Parameters
+    % ==============================
+    \def\OctaRadius{2.4}     % Distance from center to vertex
+    % Projection parameters
+    \def\Azimuth{20}         % Horizontal viewing angle
+    \def\Elevation{68}       % Vertical viewing angle
+    \def\h{0.4}
+    \fill[LimeGreen!40,opacity=0.2] (-4,-2.5) rectangle (-1,2.5);
+    \fill[Yellow!60,opacity=0.2] (1,-2.5) rectangle (3.8,2.5);
+    \node[PineGreen!30!black] at (-4+\h,2.5-\h) {$X$};
+    \node[Brown!60!black] at (3.8-\h,2.5-\h) {$Y$};
+    \begin{scope}[shift={(6,0.7)}]
+        \def\dx{1.75}
+        \node at (\dx,0) {$\psi$};
+        \node at (\dx,1) {$\phi$};
+        \node at (\dx,-1) {$\xi$};
+        \node at (\dx,-2) {$\eta$};
+        \draw[-Stealth,densely dashed,RoyalPurple] (0,0) -- (1,0);
+        \draw[-Stealth,densely dashed,BrickRed] (0,1) -- (1,1);
+        \draw[<->,Brown] (0,-1) -- (1,-1);
+        \draw[<->,RoyalBlue] (0,-2) -- (1,-2);
+    \end{scope}
+    % ==============================
+    % 3D projection
+    % ==============================
+    \tdplotsetmaincoords{\Elevation}{\Azimuth}
+
+    \begin{scope}[tdplot_main_coords, scale=\OctaRadius]
+        \def\dm{0.7}
+        \def\ds{8}
+        \def\dsm{2}
+        \def\dz{0.5}
+        % Six vertices
+        \coordinate (A1) at (-1,\dm,\dz);
+        \coordinate (B1) at (-1,\dm,-\dz);
+        \coordinate (A2) at (-1,-\dm,\dz);
+        \coordinate (B2) at (-1,-\dm,-\dz);
+        \coordinate (Am1) at (-1,\dm,0);
+        \coordinate (Am2) at (-1,-\dm,0);
+        \coordinate (C1) at (1,\dm,\dz);
+        \coordinate (D1) at (1,\dm,-\dz);
+        \coordinate (C2) at (1,-\dm,\dz);
+        \coordinate (D2) at (1,-\dm,-\dz);
+        \coordinate (Cm1) at (1,\dm,0);
+        \coordinate (Cm2) at (1,-\dm,0);
+
+        % % Edges
+        \node at (B1) {$B$};
+        \draw[->,shorten <=\ds, shorten >=\ds] (A1) --node[midway, left] {} (B1);
+        \draw[->,shorten <=\ds, shorten >=\ds] (A2) --node[midway, left] {} (B2);
+        \draw[->,shorten <=\ds, shorten >=\ds] (C1) --node[midway, right] {} (D1);
+        \draw[->,shorten <=\ds, shorten >=\ds] (C2) --node[midway, right] {} (D2);
+        \draw[-Stealth,BrickRed,densely dashed,shorten <=\ds, shorten >=\ds] (A1) --node[midway, above] {} (C1);
+        \draw[-Stealth,BrickRed,densely dashed,shorten <=\ds, shorten >=\ds] (B1) --node[midway, above] {} (D1);
+        \draw[-Stealth,BrickRed,densely dashed,shorten <=\dsm, shorten >=\dsm] (Am1) -- (Cm1);
+        \draw[-Stealth,BrickRed,densely dashed,shorten <=\dsm, shorten >=\dsm] (Am2) -- (Cm2);
+        \draw[-Stealth,BrickRed,densely dashed,shorten <=\ds, shorten >=\ds] (A2) --node[midway, above] {} (C2);
+        \draw[-Stealth,BrickRed,densely dashed,shorten <=\ds, shorten >=\ds] (B2) --node[midway, above] {} (D2);
+        \draw[-Stealth,RoyalPurple,densely dashed,shorten <=\ds, shorten >=\ds] (C1) --node[midway, above] {} (A2);
+        \draw[-Stealth,RoyalPurple,densely dashed,shorten <=\ds, shorten >=\ds] (D1) --node[midway, above] {} (B2);
+        \draw[-Stealth,RoyalPurple,densely dashed,shorten <=\dsm, shorten >=\dsm] (Cm1) --node[midway, above] {} (Am2);
+        \draw[<->,RoyalBlue,shorten <=\ds, shorten >=\ds] (A1) --node[midway, left] {} (A2);
+        \draw[<->,RoyalBlue,shorten <=\ds, shorten >=\ds] (B1) --node[midway, left] {} (B2);
+        \draw[<->,Brown,shorten <=\ds, shorten >=\ds] (C1) --node[midway, right] {} (C2);
+        \draw[<->,Brown,shorten <=\ds, shorten >=\ds] (D1) --node[midway, right] {} (D2);
+         
+        \node at (A1) {$A$};
+        \node at (C1) {$C$};
+        \node at (D1) {$D$};
+        \node at (A2) {$A'$};
+        \node at (B2) {$B'$};
+        \node at (C2) {$C'$};
+        \node at (D2) {$D'$};
+
+    \end{scope}
+
+    \end{tikzpicture}
+    \caption{\texttt{按$\phi,\psi$在$X,Y$之间“往返”后产生“偏移”，但可以用可逆通态双向打通。}}
+    \label{fig:equivalence-explanation-3d}
+\end{figure}
+
+可以看到，$A,B$按映畴$\phi,\psi$在$X,Y$之间“往返”后无法准确回到自身，产生“偏移”，变成$A',B'$，但可以用可逆通态$\eta$双向打通。同样，$C,D$按映畴$\psi,\phi$“往返”后变成$C',D'$，但可以用可逆通态$\xi$双向打通。这说明范畴$X,Y$通构。如果$X,Y$同构，$A',B'$就是$A,B$，$C',D'$就是$C,D$，上图中的长方体将“塌缩”为矩形。
+
+% 通态的另一种复合方式是打通相通映畴的复合。设$X,Y,Z$是三个范畴，$\phi_1,\psi_1$是$X$到$Y$的正变映畴，而$\phi_2,\psi_2$是$Y$到$Z$的正变映畴，那么可以构建出$X$到$Z$的映畴$\phi_{1,2}$。它一方面将$X$的对象先按$\phi_1^{\catobj}$对应到$Y$，然后按$\phi_2^{\catobj}$对应到$Z$；另一方面将$\CatHom_X(A,B)$中的映元先按$\phi_1^{\cathom}$对应到$\CatHom_Y(\phi_1^{\catobj}(A),\phi_1^{\catobj}(B))$，再按$\phi_1^{\cathom}$对应到$\CatHom_Z(\left(\phi_1^{\catobj}\CatFCom\phi_2^{\catobj}\right)(A),\left(\phi_1^{\catobj}\CatFCom\phi_2^{\catobj}\right)(B))$\footnote{$\phi\CatFCom \psi$表示先经过映畴$\phi$，再经过映畴$\psi$}。
+
+\chapter{可表映畴}
+
+范畴论是讨论关系的理论。因此，我们希望用关系来理解范畴本身。用图的语言来说，范畴由节点和边构成。边就代表了节点之间的关系。我们已经讨论过如何用边来刻画节点，即遍一性质。现在我们来讨论如何用边来刻画范畴之间的关系——映畴。
+\begin{df}[可表映畴]
+    设有范畴$X$以及从$X$到集合范畴的映畴$\phi$。如果$\phi$同构于$X$的某个对象$A$对应的取映映畴，就称$X$为\textbf{可表映畴}——即可被$A$对应的取映映畴代表。
+\end{df}
+为了理解可表映畴，首先来复习什么是“$A$对应的取映映畴”。给定$X$的对象$A$，$A$对应的取映映畴$\gamma_A$把$X$的对象$B$对应到到$X$的映元集合$\CatHom(A,B)$。因此它是从$X$到集合范畴的映畴。它把$X$的对象对应到$X$的映元集合，而把$X$的两对象之间的映元映射到一个“延长路径”的映射（即集合范畴里的映元）：
+\begin{align*}
+    \gamma_A^{\cathom} :\quad \CatHom(B,C) &\longrightarrow \left(\CatHom(A,B) \rightarrow \CatHom(A,C)\right) \\
+    f &\longmapsto \; h \mapsto h\catcom f
+\end{align*}
+即对于任意映元$f:\,B\to C$，取映映畴$\gamma_A$把它对应到一个把$A$到$B$的任意映元都按$f$“延长一截”，变成$A$到$C$的映元的映射。
+
+我们可以把取映映畴理解为一个从$A$处观测其他对象的体系。$X$中任何对象都被对应为$A$与它的关系的总和。$X$中任何对象之间的关系，都被对应为它们与$A$的关系的变化，即$A$与它们的关系经过它们之间后，改变了多少。
+
+如果这样的取映映畴和$X$本身同构，就说明$X$可以通过从$A$出发的观测来“理解”。$A$称为$X$的代表对象，$A$通过$\gamma_A$代表$X$。
+
+
+\chapter{极限与余极限}
+
+
+
+% Yoneda引理
+
+% \chapter{终章}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                         %
+%                 正文结束                 %
+%                                         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{appendices} 
+% 1. 将章编号改为中文数字（一、二、三...）
+\renewcommand{\thechapter}{\chinese{chapter}}
+% 2. 将章标题前缀从“第...章”改为“附录”
+\ctexset{chapter/name = {附录,}}
+
+\clearpage
+
+\chapter{本书符号记法常例}
+
+% \renewcommand{\arraystretch}{2}
+\setlength{\extrarowheight}{3pt}
+\begin{longtable}{ m{15em} m{15em} }
+    $a = b$ & $a$等于$b$ \\
+    $a \neq b$ & $a$不等于$b$ \\
+    $\{x \, | \, x\mbox{是偶数}\}$ & 偶数的集合 \\  
+    $x\in A$ & $x$属于集合$A$ \\
+    $x\notin A$ & $x$不属于集合$A$ \\
+    $A \subseteq B$ & $A$是$B$的子集 \\
+    $A \subset B$ & $A$是$B$的真子集 \\
+    $\varnothing$ & 空集 \\
+    $|A|$ & 集合$A$的势 \\
+    & \\
+    $\CatObj$ & 范畴的对象类，简写为$\catobjfull$ \\
+    $\CatHom$ & 范畴的映元类，简写为$\cathomfull$ \\
+    $\CatCom$ & 范畴的复合映射，简写为$\catcomfull$ \\
+    $X^{\CatOpp}$ & 范畴$X$的反范畴，简写为$\catoppfull$（$X^{\catopp}$） \\
+    $\CatFCom$ & 映畴的复合 \\
+    & \\
+    $A\cap B$ & $A$和$B$的交集 \\
+    $A\cup B$ & $A$和$B$的并集 \\
+    $f:\; \mathbb{Z} \rightarrow \mathbb{R}$ & $f$是从$\mathbb{Z}$到$\mathbb{R}$的对应关系 \\
+    $x\mapsto x+1$ & 把$x$对应到$x+1$的映射 \\
+    $f(x)$ & $x$经$f$对应的结果 \\
+    $f\circ g$ & 映射$f$复合$g$，$(f\circ g)(x) = f(g(x))$ \\
+    $\forall x \in A$ & 对集合$A$的任一元素$x$ \\
+    $\exists x \in A$ & 集合$A$中至少有一元素$x$ \\
+    & \\
+    $a^{-1}$ & $a$的（乘法）逆元 \\
+    $\displaystyle\sum_{x\in S}$ & 当$x$遍历集合$S$的求和 \\
+    $\displaystyle\prod_{x\in S}$ & 当$x$遍历集合$S$的求积 \\
+    % & \\
+    % $\text{\texttt{大}}(x, y)$ & $x$和$y$的较大者 \\
+    % $\text{\texttt{小}}(x, y)$ & $x$和$y$的较小者 \\
+    $\square$ & 证明完毕 \\
+
+% (\(|\[)([^,\)\$]+?),([^,\\]+?)(\)|\])
+
+\end{longtable}
+
+\chapter{术语对照表}
+
+以下是本书涉及的核心术语及其与主流中文、英文、法文术语的对照，并附上部分术语的命名释义。
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{3cm} >{\raggedright\arraybackslash}p{3cm} >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{4.1cm}}
+\hline
+\textbf{术语} & \textbf{中文} & \textbf{英文} & \textbf{法文} \\
+\hline
+\endfirsthead
+
+\multicolumn{4}{c}%
+{{\bfseries \tablename\ \thetable{} -- 续前页}} \\
+\hline
+\textbf{术语} & \textbf{中文} & \textbf{英文} & \textbf{法文} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{r}{{续下页}} \\
+\endfoot
+
+\hline
+\endlastfoot
+\hline
+映元 & 态射 & morphism & morphisme \\
+\hline
+映畴 & 函子 & functor & foncteur \\
+\hline
+正变映畴 & 共变函子、协变函子 & covariant functor & foncteur covariant \\
+\hline
+反变映畴 & 逆变函子、反变函子 & contravariant functor & foncteur contravariant \\
+\hline
+通态 & 自然变换 & natural transformation & transformation naturelle \\
+\hline
+契义 & 良定义的 & well-defined & bien défini \\
+\hline
+\end{longtable}
+
+\textbf{部分术语命名解释}
+
+\begin{itemize}
+\item \textbf{“映畴”和“函子”}：“函子”是“functor”的翻译。映射相关的词汇，是较为混乱的。这里树立一个原则：遵循中文本位的短语构词原则。现代汉语的词是文言或近古短语的浓缩定型结果，因此有偏正、动宾、主谓等结构。构造新词时，必须遵循中文内在的构词原则，而不能破坏构词原则。“函数”是一个动宾短语定型而成的词。“函”通“含”，即把数$x$含在$f(x)$中。因此，“函”是动词，但本身无力表达“function”这个词的完整意涵，要通过和“数”结合。而“函子”的构词法是“子”后缀，如“骗子”、“垫子”、“哨子”这样，“子”表示“具备此功能的东西”，把动作或技能转为对象。但单纯的“函”（或“含”）并不足以表达“映射”、“对应”这样丰富的意涵，所以“函子”的意思实际上只能通过“函数”来猜测。我们将其重命名为“映畴”，取“映射”的“映”和“范畴”的“畴”。这个词的好处在于：“映射”是一个并列短语，“映”本身就有“对应”、“呈现关系”的含义，比“函”更有力。而“映畴”的构词法和“函数”一样是动宾，表达“把范畴映为另一个范畴”，这个表达就好理解多了。另外“映射”的“射”说明对应到的应变量是唯一的，就好比射箭的标的一样，只会射到一个地方。而“映”则是一个整体、有机的动作，比如把整个景象都映照出来。因此“映”在表达非局限于function的对应关系（比如范畴之间的对应乃至函子之间的变换）都是足够有力的用语。
+\item \textbf{“映元”和“态射”}：“态射”是“morphism”的翻译。使用“态”多半是因为“morphism”本身有“形态”的意思。前面已经分析了，“映射”的“射”说明对应到的应变量是唯一的，就好比射箭的标的一样，只会射到一个地方。而“态”不是动词，因此“态射”无论是并列，还是偏正结构，都指向“射”作为属性概念，即它是“某种射”，这就产生了误解的空间。我们将其命名为“映元”，因为范畴论讨论的是抽象的关系，morphism只是单纯的“箭头”，没有作为“映射”的意义了。因此，用“元”能更贴切表示它的属性。而“映”则表明它抽象前的属性，即“原本是映射、对应”。
+\item \textbf{“自然变换”和“通态”}：“自然变换”是“natural transformation”的字面翻译。natural transformation来自代数几何等领域早期的观察，即不同的结构里自然地蕴含着某种变换规则，而这种规则在范畴概念确立后，抽象为函子之间的变换。因此，“natural”这个词更多是历史的遗留，而非范畴论语言中的精确描述。关键是：natural transformation并非一个主动的操作，而是对两个functor之间的关系的描述。并不是说对任意两个functor都能构建两者间的natural transformation，而是说某些条件下两者之间有natural transformation的关系。natural transformation更接近同态、同构等观念，而不是“变换”、“映射”、“算子”这样的观念。所以我们类比“同态”，重新命名为“通态”。“通态”表示两个functor之间有某种关联，能够通过某种方法转化形态。“通态”听起来就是比“同态”更“弱”、更“泛”的说法，符合natural transformation的性质。
+\end{itemize}
+
+\end{appendices}
+
+\end{document}

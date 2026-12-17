@@ -1,0 +1,197 @@
+% 范畴部分
+\usetikzlibrary{calc, shapes.geometric, arrows.meta, positioning}
+
+
+\newcommand{\CatObj}{    % 对象集合
+    \tikz[baseline=0ex, scale=1,line width=1pt]{
+    \def\d{0.6em}
+    \def\r{0.15em}
+    \coordinate (A) at (0,\d);
+    \coordinate (B) at (\d,\d);
+    \coordinate (C) at (0,0);
+    \coordinate (D) at (\d,0);
+
+    \foreach \p in {A,B,C,D}
+        \filldraw[fill=white,line width=1pt] (\p) circle (\r);
+}}
+
+\newcommand{\CatHom}{    % 态射集合
+    \tikz[baseline=0ex, scale=1,line width=1pt]{
+    \def\d{0.6em}
+    \def\r{0.15em}
+    \coordinate (A) at (0,\d);
+    \coordinate (B) at (\d,\d);
+    \coordinate (C) at (0,0);
+    \coordinate (D) at (\d,0);
+
+    \draw (A) -- (C);
+    \draw (A) -- (B);
+    \draw (A) -- (D);
+    \draw (B) -- (C);
+    \draw (C) -- (D);
+    \draw (B) -- (D);
+
+    \foreach \p in {A,B,C,D}
+        \filldraw[fill=white,line width=1pt] (\p) circle (\r);
+}}
+
+\newcommand{\CatCom}{    % 范畴的复合运算
+    \tikz[baseline=0ex, scale=1,line width=1pt]{
+    \def\d{0.6em}
+    \def\r{0.15em}
+    \coordinate (A) at (0.5*\d,0.816*\d);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (\d,0);
+
+    \draw (A) -- (C);
+    \draw (A) -- (B);
+
+    \foreach \p in {A,B,C}
+        \filldraw[fill=white,line width=1pt] (\p) circle (\r);
+}}
+
+\newcommand{\CatFCom}{    % 函子乃至更高阶的复合
+    \tikz[baseline=-0.4ex, trim left=-0.1em, line width=0.5pt,trim right=0.8em]{
+    \def\d{0.36em}
+    \def\x{0.18em}
+    \coordinate (A) at (0.5*\d,0.816*\d);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (\d,0);
+    \coordinate (D) at (0.5*\d,-0.408*\d);
+
+    \draw (0,0) -- (\d+\x,0);
+    \draw (0.5*\d,0.816*\d) -- (\d,0) -- (0.5*\d,-0.816*\d);
+    \draw (0.5*\d+\x,0.816*\d) -- (\d+\x,0) -- (0.5*\d+\x,-0.816*\d);
+
+}}
+
+\newcommand{\catobj}{  % 对象集合简记
+    \tikz[baseline=0ex, line width=0.4pt, scale=1]{
+    \def\d{0.25em}
+    \coordinate (A) at (0,\d);
+    \coordinate (B) at (\d,\d);
+    \coordinate (C) at (0,0);
+    \coordinate (D) at (\d,0);
+
+    \draw (A) -- (C) -- (D) -- (B) -- (A);
+
+}}
+
+\newcommand{\cathom}{  % 态射集合简记
+    \tikz[baseline=0ex, line width=0.4pt, scale=1]{
+    \begin{scope}
+        \def\d{0.3em}
+        \coordinate (A) at (0,\d);
+        \coordinate (B) at (\d,\d);
+        \coordinate (C) at (0,0);
+        \coordinate (D) at (\d,0);
+
+        \draw (A) -- (C) -- (B) -- (D) -- (A) -- (B);
+    \end{scope}
+}}
+
+\newcommand{\catcom}{  % 复合运算简记
+    \tikz[baseline=-0.5ex, trim left=-0.2em, line width=0.5pt,trim right=0.6em]{
+    \def\d{0.35em}
+    \coordinate (A) at (0.5*\d,0.408*\d);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (\d,0);
+    \coordinate (D) at (0.5*\d,-0.408*\d);
+
+    \draw (A) -- (B) -- (D) -- (C) -- cycle;
+}}
+
+\newcommand{\forget}{  % 遗忘函子
+    \tikz[baseline=0ex, line width=1pt, scale=1]{
+    \def\d{0.6em}
+    \def\r{0.25em}
+
+    \draw (0,0) -- (\r,\r) (\d-\r,\d-\r) -- (\d,\d) (\d-\r,\r) -- (\d,0) (\r,\d-\r)--(0,\d);
+
+}}
+
+\newcommand{\grow}{   % 自由函子
+    \tikz[baseline=0ex, line width=0.7pt, scale=1]{
+    \def\d{0.6em}
+    \def\r{0.13em}
+    \draw (0,0) -- (\d,\d) (\d,0) -- (0,\d);
+    \draw (\r,0) arc (-90:180:\r);
+    \draw (\d,\r) arc (0:270:\r);
+    \draw (\d-\r,\d) arc (90:360:\r);
+    \draw (0,\d-\r) arc (-180:90:\r);
+
+}}
+
+% \setCJKfamilyfont{littei}{LiSu} % 定义字体
+% \newcommand{\liti}{\CJKfamily{littei}} % 创建一个命令，方便调用
+
+\newcommand{\CatOpp}{  % 反操作
+    \tikz[baseline=-0.6ex, line width=0.6pt, scale=1]{
+        \def\a{0.12em}
+        \def\b{0.66}
+        \def\c{1.9}
+        \def\d{0.9}
+        \draw ({(\c-\d)*\a},0)--(\c*\a,0)--(\c*\a,-\a)--(0,-\a)--(0,-{\a*(1+\b)})--({-0.816*\a*(1+2*\b)},-0.5*\a)--(0,\a*\b)--(0,0)--({0.816*\a*(1+2*\b)},{(0.5+\b)*\a})--(0,{\a*(1+2*\b)})--(0,{\a*(1+\b)})--(-\c*\a,{\a*(1+\b)})--(-\c*\a,\a*\b)--({(\d-\c)*\a},\a*\b);
+}}
+
+\newcommand{\catopp}{  % 反操作简记
+    \tikz[baseline=-0.6ex, line width=0.5pt, scale=1]{
+        \def\a{0.2em}
+        \def\b{0.5}
+        \draw ({\a-\b*\a},\b*\a) -- (\a,0) --(-\a,0) -- ({-\a+\b*\a},-\b*\a);
+}}
+
+\newcommand{\catobjfull}{  % 对象集合简记
+    \tikz[baseline=0ex, line width=0.5pt, scale=1]{
+    \def\d{0.6em}
+    \coordinate (A) at (0,\d);
+    \coordinate (B) at (\d,\d);
+    \coordinate (C) at (0,0);
+    \coordinate (D) at (\d,0);
+
+    \draw (A) -- (C) -- (D) -- (B) -- (A);
+
+}}
+
+\newcommand{\cathomfull}{  % 态射集合简记
+    \tikz[baseline=0ex, line width=0.5pt, scale=1]{
+    \begin{scope}
+        \def\d{0.6em}
+        \coordinate (A) at (0,\d);
+        \coordinate (B) at (\d,\d);
+        \coordinate (C) at (0,0);
+        \coordinate (D) at (\d,0);
+
+        \draw (A) -- (C) -- (B) -- (D) -- (A) -- (B);
+    \end{scope}
+}}
+\newcommand{\catcomfull}{  % 复合运算简记
+    \tikz[baseline=-0.4ex, trim left=-0.2em, line width=0.5pt,trim right=0.6em]{
+    \def\d{0.6em}
+    \coordinate (A) at (0.5*\d,0.408*\d);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (\d,0);
+    \coordinate (D) at (0.5*\d,-0.408*\d);
+
+    \draw (A) -- (B) -- (D) -- (C) -- cycle;
+}}
+\newcommand{\catoppfull}{  % 反操作简记演示版
+    \tikz[baseline=-0.6ex, line width=0.5pt, scale=1]{
+        \def\a{0.3em}
+        \def\b{0.5}
+        \draw ({\a-\b*\a},\b*\a) -- (\a,0) --(-\a,0) -- ({-\a+\b*\a},-\b*\a);
+}}
+\newcommand{\CatSet}{\texttt{集}}  % 集合范畴
+\newcommand{\CatGrp}{\texttt{群}}  % 群范畴
+\newcommand{\CatMon}{\texttt{屮}}  % 幺半群范畴
+\newcommand{\CatRing}{\texttt{寰}}  % 环范畴
+\newcommand{\CatMod}{\texttt{境}}  % 模范畴
+\newcommand{\CatChC}{\texttt{链}}  % 链复形范畴
+\newcommand{\CatVec}{\texttt{直}}  % 向量空间范畴
+\newcommand{\CatTop}{\texttt{邻}}  % 拓扑空间范畴
+\newcommand{\CatOrd}{\texttt{序}}  % 预序集范畴
+\newcommand{\CatSan}{\texttt{散}}  % 离散范畴
+\newcommand{\CatMes}{\texttt{测}}  % 可测空间范畴
+\newcommand{\CatMark}{\texttt{迁}}  % 马尔科夫核范畴
+
+\newcommand{\Rek}{\operatorname{Rek}}  % 余核

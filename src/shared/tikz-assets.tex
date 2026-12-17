@@ -1,6 +1,58 @@
 % 定义绘制带颜色顶点的三角形 pic (可复用组件)
-% 参数 1: 上顶点颜色, 参数 2: 左下顶点颜色, 参数 3: 右下顶点颜色
+% footprint用部件（画脚趾）超椭圆方程：(x/a)^m+(y/b)^m=1
+\newcommand{\footprinttoe}[6]{%
+    % #1=长轴长度(a)  #2=长短轴比(b/a)  #3=超椭圆指数  #4=旋转角  #5=x轴平移  #6=y轴平移
+    \begin{scope}[shift={(#5,#6)}, rotate=#4]
+        \filldraw[draw=footprintcolor, fill=footprintcolor, line width=0.5pt]
+        plot[domain=0:360, samples=181, variable=\t]
+            ({#1*sign(cos(\t))*abs(cos(\t))^(2/#3)},
+            {#1*#2*sign(sin(\t))*abs(sin(\t))^(2/#3)});
+    \end{scope}%
+}
+
 \tikzset{
+    pics/klef/.style n args={4}{
+        code={
+            \begin{scope}[x=0.6154cm,y=0.6154cm,rotate=#1,scale=#2,xscale=#3]
+            \def\s{#2}
+            \def\w{0.06154}
+            \def\r{0.25}
+            \def\d{4.5}
+            \draw[color=#4,line width=\w*\s cm] (0,0) circle (\r);
+            \draw[color=#4,line width=\w*\s cm] (0,\r) -- (0,\r+\d*\r);
+            \draw[color=#4,line width=\w*\s cm] (0,\r+\d*\r-0.5*\w*\s) -- (0.36,\r+\d*\r-0.5*\w*\s);
+            \draw[color=#4,line width=\w*\s cm] (0,\r+0.8*\d*\r-0.5*\w*\s) -- (0.28,\r+0.8*\d*\r-0.5*\w*\s);
+            \draw[color=#4,line width=\w*\s cm] (0,\r+0.6*\d*\r-0.5*\w*\s) -- (0.2,\r+0.6*\d*\r-0.5*\w*\s);
+        \end{scope}
+        }
+    },
+    % #1=整体旋转角  #2=整体缩放  #3=x镜像(+1/-1)  #4=颜色
+    pics/footprint/.style n args={4}{
+        code={
+        \colorlet{footprintcolor}{#4}
+        \begin{scope}[x=0.00772cm, y=-0.00772cm,shift={(-36.4,-47.5)},
+                        rotate=#1,
+                        scale=#2, xscale=#3]
+            % 5 个脚趾
+            \footprinttoe{12}{0.73}{2.1}{-78}{13.5}{-5.5}
+            \footprinttoe{8.4}{0.78}{2.1}{-90}{31.7}{-5.8}
+            \footprinttoe{7.2}{0.78}{2.1}{-95}{46}{-2.2}
+            \footprinttoe{6}{0.72}{2.1}{-110}{57.6}{2.6}
+            \footprinttoe{4.8}{0.72}{2.1}{-103}{64.8}{10.3}
+            % 脚主体
+            \path[draw=footprintcolor, fill=footprintcolor, line width=0.5pt]
+            (10.00,20.00)
+            .. controls (8.65,27.60) and (18.26,32.29) .. (26.00,39.00)
+            .. controls (37.46,47.80) and (35.03,67.89) .. (26.00,76.00)
+            .. controls (21.08,82.06) and (16.48,85.72) .. (17.00,94.00)
+            .. controls (17.64,104.24) and (27.12,113.36) .. (38.00,112.00)
+            .. controls (48.42,110.70) and (51.38,103.86) .. (52.00,94.00)
+            .. controls (52.75,81.98) and (53.49,70.31) .. (59.00,62.00)
+            .. controls (64.32,49.84) and (67.95,29.87) .. (60.00,18.00)
+            .. controls (47.34,4.28) and (12.53,1.94) .. (10.00,19.00);
+        \end{scope}
+        }
+    },
     pics/tri/.style n args={3}{
         code={
             % 三角形顶点坐标

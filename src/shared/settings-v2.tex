@@ -1,0 +1,444 @@
+% File settings - applied to all
+% 导入第三方库
+\usepackage[fontset=none]{ctex}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{thmtools, thm-restate}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+\usepackage{polynom}
+\usepackage{xfrac}
+\usepackage{eucal}
+\usepackage{titlesec}
+\usepackage[version=4]{mhchem}
+\usepackage{tikz-cd}
+\usepackage{tikzpagenodes}
+\usepackage{ulem}
+\usepackage{verbatim}
+\usepackage[makeroom]{cancel}
+\usepackage[toc,page]{appendix}
+\usepackage{fontspec,xunicode,xltxtra}
+\usepackage{caption}
+\usepackage[b]{esvect}
+\usepackage{pifont}
+\usepackage[perpage,symbol*]{footmisc}
+\usepackage{xparse} 
+\usepackage{tikz-3dplot}
+\usepackage{pgfplots}
+\usepackage{empheq}
+
+% 修改脚注的编号为加圈样式，并且各页单独编号
+\DefineFNsymbols{circled}{{\ding{192}}{\ding{193}}{\ding{194}}
+{\ding{195}}{\ding{196}}{\ding{197}}{\ding{198}}{\ding{199}}{\ding{200}}{\ding{201}}}
+\setfnsymbol{circled}
+
+% 自定义颜色
+\definecolor{gl}{RGB}{246, 252, 240}
+\definecolor{gd}{RGB}{236, 244, 230}
+\definecolor{bg}{RGB}{242, 244, 228}
+\definecolor{converge_blue}{RGB}{20,76,237}
+\definecolor{converge_Blue}{RGB}{55,148,251}
+
+% ==========================================
+%  定理环境色彩系统
+% ==========================================
+\definecolor{textmain}{RGB}{45, 55, 72}   % 深灰正文 (替代纯黑，降低疲劳)
+\definecolor{corecolor}{RGB}{74, 111, 165} % 靛蓝 (骨架类色条)
+\definecolor{corebg}{RGB}{247, 249, 252}   % 极浅冷灰 (骨架类底色)
+\definecolor{heucolor}{RGB}{107, 142, 123} % 黛绿 (启发类色条)
+\definecolor{heubg}{RGB}{250, 250, 248}    % 极浅暖灰 (启发类底色)
+% ==========================================
+% tcolorbox 环境样式定义
+% ==========================================
+\tcbuselibrary{theorems, skins, breakable}
+
+% 选修章节：正文标题、目录、页眉自动加星
+\makeatletter
+\newcommand{\sectionopt}[2][]{%
+  % #1 可选目录短标题，#2 正文标题
+  \def\optstar{*}%                                   % 星号
+  \def\optmark{\thesection\quad#2\optstar}%           % 页眉格式
+  % 1. 目录条目：手动写带*
+  \addcontentsline{toc}{section}{%
+    \numberline{\thesection}#2\optstar\ifx&#1&\else\space(#1)\fi}%
+  % 2. 页眉
+  \sectionmark{#2\optstar}%
+  % 3. 正文标题
+  \refstepcounter{section}%
+  \section*{\thesection\quad#2\optstar}%
+}
+\makeatother
+
+% % 定义字体
+\setCJKmainfont[
+  BoldFont=STZhongsong,
+  ItalicFont=STSong,
+  BoldItalicFont=STZhongsong,
+  SlantedFont=STSong,
+  BoldSlantedFont=STZhongsong]{STSong}  % 普通字体、粗体
+\setCJKmonofont[
+  BoldFont = simkai.ttf,
+  ItalicFont = simfang.ttf,
+  BoldItalicFont = simkai.ttf,
+  SlantedFont = simfang.ttf,
+  BoldSlantedFont = simkai.ttf]{simkai.ttf} % \texttt
+\setCJKsansfont[
+  BoldFont = simhei.ttf,
+  ItalicFont = simhei.ttf,
+  BoldItalicFont = simhei.ttf,
+  SlantedFont = simhei.ttf,
+  BoldSlantedFont = simhei.ttf]{simhei.ttf} % \textsf
+
+% 自制命令
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,topaths,shadows,positioning,arrows.meta}
+\usepgfplotslibrary{colormaps}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}  % 章节使用阿拉伯数字
+\renewcommand{\parallel}{\mathrel{/\mskip-4mu/}}  % 平行符号
+% \renewcommand{\proofname}{\indent\bf 证明}  % 自定义证明标题
+\renewcommand{\qedsymbol}{\hfill$\square$}  % 自定义证毕符号
+\renewcommand{\Pr}[1]{\mathbb{P}\left(#1\right)}
+\newcommand{\e}{\mathrm{e}}  % 自然底数
+\newcommand{\dash}{\,–}  % 短折号
+\newcommand{\hin}[2]{[\![#1,#2]\!]}  % 连续整数罗列集合 \hin{1}{n}：从1到n的整数，前n个正整数，...
+\newcommand{\tong}[1]{\;\overset{#1}{\equiv\joinrel\equiv}\;}  % 同余等号
+\newcommand{\modu}[1]{\;\;\left(\text{模}\; #1\right)}
+\newcommand{\di}[1]{\,\mathrm{d}#1}  % 微元d
+% \newcommand{\diff}{\,\mathscr{D}}  % 微元d
+\newcommand{\diff}{\,\mathrm{d}}  % 微元d
+\newcommand{\qu}[2]{\displaystyle\left(#1;#2\right)}  % 开区间
+\newcommand{\kon}[2]{\overset{\circ}{U}\left(#1,\,#2\right)}  % 去心邻域
+% 局部展开 developpements limites
+\newcommand{\oveq}[1]{\overset{#1}{=}}   % equal over
+\newcommand{\olim}[1]{\mathit{o}\left(#1\right)}  % petit o
+\newcommand{\Olim}[1]{\mathcal{O}\left(#1\right)}  % grand O
+\newcommand{\Tlim}[1]{\tau\left(#1\right)}  % grand theta
+\newcommand{\eqlim}[1]{\overset{#1}{\sim}}  % equivalence
+\newcommand{\vect}[1]{\left\langle #1 \right\rangle}  % 生成空间 generated space
+
+\newcommand{\arccot}{\operatorname{arccot}}  % 反余弦函数
+\newcommand{\dlim}[1]{^{\color{gray}\prime}#1}  % 数字分隔符
+\newcommand{\lian}[1]{  % 极限符号
+    \underset{#1}{\operatorname{lian}\,}
+}
+\newcommand{\jie}[3]{\displaystyle\left( \,#1 \,\middle\vert \,#2\,\middle\vert \,#3 \,\right)}  % 内积
+\newcommand{\nji}[2]{\displaystyle\left( \,#1 \,\middle\vert \,#2 \,\right)}  % 内积
+\newcommand{\supp}[1]{\underset{#1}{\text{\texttt{上}}}}  % 上确界
+\newcommand{\inff}[1]{\underset{#1}{\text{\texttt{下}}}}  % 下确界
+\newcommand{\maxx}[1]{\underset{#1}{\text{\texttt{大}}}}  % 最大值
+\newcommand{\minn}[1]{\underset{#1}{\text{\texttt{小}}}}  % 最小值
+\newcommand{\dangle}{  % 平面角符号
+    \mathord{
+        \tikz[baseline=(current bounding box.south), 
+          trim left=0pt, trim right=1.6em] \draw (0.8em,0ex) -- (0.3em, 0ex) -- (.6em, 1.5ex) -- (.8em, 1.5ex) -- (.5em, 0ex) -- cycle;
+    }
+}
+\newcommand{\xangle}{  % 平面角符号
+    \mathord{
+        \tikz[baseline=(current bounding box.south), 
+          trim left=0pt, trim right=1.6em] \draw (0.8em,1.5ex) -- (0.3em, 0ex) -- (.64em, 0ex) -- (.8em, .36ex) -- (.42em, .36ex) -- cycle;
+    }
+}
+\newcommand{\bu}{  % 补集符号
+  \mathord{%
+    \tikz[baseline=-0.1ex, trim left=0pt, trim right=0.8ex] {%
+      \fill (0,0) rectangle (0.8ex,0.8ex);
+      \fill[white] (0.4ex,0.4ex) circle (0.3ex);
+    }%
+  }%
+}
+\newcommand{\inv}[1]{#1^{(-1)}}  % 映射的逆映射
+\newcommand{\rectbx}{  % 长方形符号
+    \mathord{
+        \tikz[baseline=(current bounding box.south), 
+          trim left=0pt, trim right=0.7em] \draw (0,.1ex) -- (.5em,.1ex) -- (.5em,0.8em) -- (0em,0.8em) -- cycle;
+    }
+}
+\newcommand{\tr}{  % 矩阵转置符号 A^{\tr} 
+    \mathord{
+        \begin{tikzpicture}[baseline=-0.2em, line width=0.5pt]
+        \draw (-0.15em, 0.15em) -- (0.06em, -0.06em);
+        \draw (45:0.15em) arc[start angle=45, end angle=225, radius=0.15em];
+    \end{tikzpicture}
+    }
+}
+\renewcommand{\gcd}{     % 最大公约数
+    \mathord{
+        \tikz[baseline=0pt, trim left=-0.2em, trim right=0.6em] \draw (.25em,.5em) -- (0em,0em) -- (.5em,0em) -- cycle (0.25em,.5em) -- (.25em,0em);
+    }
+}
+\newcommand{\lcm}{       % 最小公倍数
+    \mathord{
+        \tikz[baseline=0pt, trim left=-0.2em, trim right=0.6em] \draw (.25em,0em) -- (0em,.5em) -- (.5em,.5em) -- cycle (.25em,0em) -- (.25em,.5em);
+    }
+}
+\newcommand{\arcangle}{\mathord{\mathpalette\doarcangle\relax}}  % 带弧的角度符号 - 交角
+\newcommand{\doarcangle}[2]{  % 
+    \hbox{%
+        \sbox0{$#1B$}%
+        \sbox2{$#1<$}%
+        \raisebox{\dimexpr\dp0+(\ht0-\ht2)/2}{%
+            $#1<\mspace{-9mu}\mathrel{)}\mspace{2mu}$%
+        }%
+    }%
+}
+\newcommand{\parasbx}{  % 平行四边形符号
+    \mathord{
+        \tikz[baseline=(current bounding box.south), 
+          trim left=0pt, trim right=1em] \draw (0,.1ex) -- (.8em,.1ex) -- (1em,1.6ex) -- (.2em,1.6ex) -- cycle;
+    }
+}
+\newcommand{\widearc}[1]{  % 可伸缩圆弧符号
+    \tikz[baseline=(wideArcAnchor.base)]{
+        \node[inner sep=0] (wideArcAnchor) {$#1$}; 
+        \coordinate (wideArcAnchorA) at ($(wideArcAnchor.north west) + (0.15em,0.1em)$);
+        \coordinate (wideArcAnchorB) at ($(wideArcAnchor.north east) + (0.0em,0.1em)$);
+        \draw[line width=0.1ex,line cap=round,out=45,in=135] (wideArcAnchorA) to (wideArcAnchorB);
+    }
+}
+\newcommand{\bino}[2]{\mathrm{C}_{#1}^{#2}}
+\NewDocumentCommand{\pilo}{m o}{%
+    \mathrm{P}_{#1}\IfValueT{#2}{^{#2}}
+}
+\NewDocumentCommand{\bmat}{m o}{%
+    \left[\,#1\,\right]\IfValueT{#2}{_{#2}}
+}
+\newcommand{\fanshe}[1]{\text{反}_{#1}}
+\newcommand{\touying}[1]{\text{投}_{#1}}
+\newcommand{\xuan}[1]{\text{旋}_{#1}}
+% 定义选学章节命令：目录和标题同步加星号
+\newcommand{\chapterext}[1]{%
+  \chapter[#1\textsuperscript{*}]{#1\textsuperscript{*}}%
+}
+\newcommand{\sectionext}[1]{%
+  \section[#1\textsuperscript{*}]{#1\textsuperscript{*}}%
+}
+\newcommand{\subsectionext}[1]{%
+  \subsection[#1\textsuperscript{*}]{#1\textsuperscript{*}}%
+}
+\newcommand{\jii}{\int\!\!\!\!\!\int}
+\newcommand{\jiil}{\mathop{\int\!\!\!\!\!\int}\limits}
+\newcommand{\jiii}{\int\!\!\!\!\!\int\!\!\!\!\!\int}
+\newcommand{\jiiil}{\mathop{\int\!\!\!\!\!\int\!\!\!\!\!\int}\limits}
+
+\renewcommand{\appendixpagename}{附录}
+\renewcommand{\appendixtocname}{附录}
+\makeatletter
+\patchcmd{\@chap@pppage}{\Huge}{\zihao{0}}{}{}
+\makeatother
+% ============================================================
+% 定理类环境统一定义（章内独立计数 + 可选标题 + \ref 正确）
+% ============================================================
+% 说明：
+%   - 使用 xparse 的 g 参数兼容大括号 {标题} 写法
+%   - 使用标准 \newcounter + \refstepcounter，不走 auto counter
+%   - \refstepcounter 放在 before 中（比 title 求值早）
+%   - 无标题时不显示空括号
+% 依赖：xparse（你已加载）、etoolbox（tcolorbox 会加载）
+
+% ---------- 计数器：章内独立编号 ----------
+\newcounter{tmcnt}[chapter]  \renewcommand{\thetmcnt}{\arabic{chapter}.\arabic{tmcnt}}
+\newcounter{dfcnt}[chapter]  \renewcommand{\thedfcnt}{\arabic{chapter}.\arabic{dfcnt}}
+\newcounter{ppcnt}[chapter]  \renewcommand{\theppcnt}{\arabic{chapter}.\arabic{ppcnt}}
+\newcounter{corcnt}[chapter] \renewcommand{\thecorcnt}{\arabic{chapter}.\arabic{corcnt}}
+\newcounter{skcnt}[chapter]  \renewcommand{\theskcnt}{\arabic{chapter}.\arabic{skcnt}}
+\newcounter{xtcnt}[chapter]  \renewcommand{\thextcnt}{\arabic{chapter}.\arabic{xtcnt}}
+\newcounter{excnt}[chapter]  \renewcommand{\theexcnt}{\arabic{chapter}.\arabic{excnt}}
+\newcounter{etcnt}[chapter]  \renewcommand{\theetcnt}{\arabic{chapter}.\arabic{etcnt}}
+
+% ---------- 公理：全书连续编号（无 [chapter]） ----------
+\newcounter{pocnt}
+\renewcommand{\thepocnt}{\arabic{pocnt}}
+
+% ---------- 公共样式（避免 9 个盒子各写一遍） ----------
+\tcbset{
+  % 骨架类（core 配色）
+  mathbox/.style={
+    enhanced, breakable,
+    frame hidden,
+    borderline west={2.5pt}{0pt}{corecolor},
+    colback=corebg, colframe=corecolor, coltitle=corecolor,
+    fonttitle=\bfseries,
+    fontupper=\normalfont\color{textmain},
+    left=8pt, right=6pt, top=6pt, bottom=4pt,
+    title style={fill=none},
+    attach boxed title to top left={xshift=14pt, yshift=2pt},
+    boxed title style={empty, size=minimal},
+    before upper={\parindent=0pt \parskip=6pt \phantomsection},
+  },
+  % 启发类（heu 配色）——继承 mathbox 再覆盖配色
+  heubox/.style={
+    mathbox,
+    borderline west={2.5pt}{0pt}{heucolor},
+    colback=heubg, colframe=heucolor, coltitle=heucolor,
+  },
+}
+
+% ---------- 生成环境的核心宏 ----------
+% \makemathbox[样式]{环境名}{计数器}{中文标签}
+%   样式默认 mathbox；环境名会另建一个 <名>box 内部盒子
+\newcommand{\makemathbox}[4][mathbox]{%
+  % 内部 tcolorbox：不再自己管计数器
+  \newtcolorbox{#2box}[1][]{%
+    #1,
+    title={#4 \csname the#3\endcsname
+           \ifstrempty{##1}{}{##1}},
+  }%
+  % 外部 xparse 环境：计数器在这里递增
+  \NewDocumentEnvironment{#2}{g}{%
+    \refstepcounter{#3}%              ← 关键：在盒子开始前递增
+    \IfNoValueTF{##1}%
+      {\begin{#2box}}%
+      {\begin{#2box}[##1]}%
+  }{%
+    \end{#2box}%
+  }%
+}
+
+% ---------- 生成各环境 ----------
+\makemathbox{tm} {tmcnt} {定理}
+\makemathbox{df} {dfcnt} {定义}
+\makemathbox{pp} {ppcnt} {命题}
+\makemathbox{cor}{corcnt}{推论}
+\makemathbox{po} {pocnt} {公理}
+\makemathbox{ex} {excnt} {例子}
+\makemathbox{et} {etcnt} {例题}
+\makemathbox[heubox]{xt}{xtcnt}{习题}
+\makemathbox[heubox]{sk}{skcnt}{思考}
+
+% ---------- 按节编号的习题/思考（不递增，显示当前节号） ----------
+% 如果你不需要这两个环境，可以删除。
+\newtcolorbox{xtsec}[1][]{%
+  heubox,
+  title={习题 \thesection\ifstrempty{#1}{}{（#1）}},
+}
+\newtcolorbox{sksec}[1][]{%
+  heubox,
+  title={思考 \thesection\ifstrempty{#1}{}{（#1）}},
+}
+
+% ==========================================
+% 证明与解答环境 (极简无框设计)
+% ==========================================
+\renewcommand{\proofname}{\bfseries 证明：\!\!\!}
+\renewcommand{\qedsymbol}{\hfill$\square$}
+\makeatletter
+\AtBeginEnvironment{proof}{\begingroup\let\@addpunct\@gobble}
+\AfterEndEnvironment{proof}{\endgroup}
+\makeatother
+% 【修正】不再完全重写 proof，而是通过 etoolbox 注入设置，保留 amsthm 的 \qedhere 功能
+\AtBeginEnvironment{proof}{%
+  \normalfont\color{textmain}%
+  \parindent=0pt \parskip=6pt%
+}
+
+% 解答环境 (无编号无背景，无框，段首不缩进)
+\newenvironment{so}[1][\bfseries 解答：\!\!\!\!\!\!]{
+  \par\normalfont\color{textmain}
+  \trivlist
+  \item[\hskip\labelsep #1\hskip\labelsep]
+  \parindent=0pt \parskip=6pt
+}{
+  \endtrivlist
+}
+
+% ==========================================
+% 6. 多问/多解答专用列表环境
+% ==========================================
+% 子问题环境 (用于定理、命题内部)
+\newlist{subq}{enumerate}{2}
+\setlist[subq]{
+  label=\textbf{(\arabic*)}, % 编号样式：(1), (2)
+  labelindent=0pt, leftmargin=*, itemsep=4pt, parsep=0pt, topsep=6pt
+}
+
+% 子解答环境 (用于解答内部，与 subq 对应)
+\newlist{suba}{enumerate}{2}
+\setlist[suba]{
+  label=\textbf{(\arabic*)}, 
+  labelindent=0pt, leftmargin=*, itemsep=4pt, parsep=0pt, topsep=6pt
+}
+
+% 题目列举环境（两层嵌套）
+\newlist{problemlist}{enumerate}{2}
+% 第一层：题目列举环境（斜体数字 + 句号）
+\setlist[problemlist,1]{
+  label=\textit{\arabic*}.,           % 仅让数字本身斜体
+  font=\normalfont,                   % 【修复】强制标签整体使用正体，防止继承外层斜体
+  before=\normalfont,                 % 【修复】强制列表内部的正文段落使用正体
+  leftmargin=*,                        % 自动左边界
+  labelindent=0pt,                     % 标签缩进
+  itemsep=8pt,                         % 项目间距
+  parsep=6pt,                          % 段落间距
+  topsep=8pt,                          % 顶部间距
+  partopsep=0pt,                       % 顶部额外间距
+%   resume=problemlist                   % 允许跨环境继续编号
+}
+% 第二层：小问列举环境（正体数字 + 圆括号）
+\setlist[problemlist,2]{
+  label=\textup{(\arabic*)},          % 【核心修复】使用 \textup 强制括号和数字为正体
+  font=\normalfont,                   % 【修复】强制标签整体使用正体
+  before=\normalfont,                 % 【修复】强制列表内部的正文段落使用正体
+  leftmargin=*,
+  labelindent=0pt,
+  itemsep=4pt,
+  parsep=4pt,
+  topsep=4pt,
+  partopsep=0pt
+}
+% 为例子、例题环境提供单独的列举系统（不跨环境连续编号）
+\newlist{examplelist}{enumerate}{2}
+\setlist[examplelist,1]{
+  label=\textit{\arabic*}.,           % 仅让数字本身斜体
+  font=\normalfont,                   % 【修复】强制标签整体使用正体，防止继承外层斜体
+  before=\normalfont,                 % 【修复】强制列表内部的正文段落使用正体
+  leftmargin=*,
+  labelindent=0pt,
+  itemsep=8pt,
+  parsep=6pt,
+  topsep=8pt,
+  partopsep=0pt
+}
+\setlist[examplelist,2]{
+  label=\textup{(\arabic*)},          % 【核心修复】使用 \textup 强制括号和数字为正体
+  font=\normalfont,                   % 【修复】强制标签整体使用正体
+  before=\normalfont,                 % 【修复】强制列表内部的正文段落使用正体
+  leftmargin=*,
+  labelindent=0pt,
+  itemsep=4pt,
+  parsep=4pt,
+  topsep=4pt,
+  partopsep=0pt
+}
+% ==========================================
+% 插图兼容性设置
+% ==========================================
+% 确保在列举环境中插图不会破坏排版
+\setkeys{Gin}{width=\linewidth}  % 图片默认宽度为行宽
+
+\setlength{\intextsep}{2pt}%
+\setlength{\columnsep}{2pt}%
+% 列举环境
+\setlist[itemize]{label=\textbullet}
+% 列举环境行间距
+\setenumerate[1]{itemsep=0pt,partopsep=0pt,parsep=0pt,topsep=0pt}
+\setenumerate[2]{itemsep=0pt,partopsep=0pt,parsep=\parskip,topsep=0pt}
+\setitemize[1]{itemsep=0pt,partopsep=0pt,parsep=0pt,topsep=0pt}
+\setdescription{itemsep=0pt,partopsep=0pt,parsep=0pt,topsep=0pt}
+% 章节间距
+\setlength\parskip{8pt}
+% 文本框间距
+\setlength{\fboxsep}{12pt}
+% 章节字体大小
+\titleformat{\section}{\zihao{-2}\bfseries}{ \thesection }{16pt}{}
